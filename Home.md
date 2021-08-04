@@ -505,10 +505,43 @@ default:
 
 --IMPORTANTE. Los meses en Dart comienza en 1, en otros lenguajes como Java o Javascript comienzan en 0
 
+-La clase DateTime tiene gran cantidad de propiedades y funciones. Para más info https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fbc0e64e8f136025ed8e2ac&lesson=5fc193ace8f136025ed8e4c9
 
+### Funciones Lambda
+-Las funciones lambda nos permite simplificar la creación de funciones. Nos permiten ahorrarnos las llaves y la palabra return y sustituirlo por =>
 
+-Ejemplo de una función lambda
+int getCurrentYear() => DateTime.now().year;
+-Este sin usar lambda sería así:
+int getCurrentYear(){
+return DateTime.now().year;
+}
 
+### Comentarios en Dart.
+-Comentarios de una sóla línea
+//nuestro comentario en una línea
+-Comentarios en varias líneas
+/*
+Esto sería un comentario en varias líneas
+*/
 
+-Usar comentariso para dar una descripción sobre una función o método. Para documentar esto usamos ///
+--Esto es un comentario de documentación
+/// Suma de dos números
+`void sum(){`
+`print(9+9);`
+`}`
+
+/// suma de dos números
+///para documentar los parámetros de la función usamos[variable] 
+///
+///si dejamos un /// vacío vamos a tener un salto de línea en la documentación
+///en caso de tener parámetros opcionales también usamos [] ///para documentarlos
+/// [num1] y [num2] deben ser los números enteros a sumar
+///[return] la suma de [num1] [num2] como un entero
+`void sum(int num1, int num2, {bool isGreat}){`
+`print(int1+int2);`
+`}`
 
 
 
