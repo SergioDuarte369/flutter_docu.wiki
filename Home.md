@@ -200,6 +200,47 @@ myVehiculo.placa = "2424XXX";
 myVehiculo.modelo = "Ibiza";
 myVehiculo.anio = "2020";
 
+-Para asignar los valores de forma más fácil, tenemos que crear un constructor dentro de la clase.
+-En el constructor de la clase estamos igualando los parámetros que pasamos en la función con los parámetros que tenemos en la clase. Para ello podemos usar diferentes nombres en los parámetros. O también podemos usar this.placa = placa (placa hace referencia al parámetro y this.placa hace referencia a placa como propiedad de la clase Vehiculo)
+`class Vehiculo {`
+`String placa;`
+`String modelo;`
+`String anio;`
+
+`Vehiculo(String placa, String modelo, String anio){`
+  `this.placa = placa;`
+  `this.modelo = modelo;`
+  `this.anio =  anio;`
+`};`
+
+`}`
+
+-Crear una instancia de la clase
+Vehiculo myVehiculo = Vehiculo("1818XXX","Ibiza","2020");
+
+---Tenemos otra forma más eficiente de crear el constructor de la clase
+`Vehiculo(this.placa, this.modelo, this.anio);`
+_-Esto es lo mismo que lo que hemos realizado anteriormente usando Vehiculo(this.placa = placa); pero de forma más eficiente_
+
+---Tenemos otra forma más legible para crear el constructor de la clase. Llmada **named constructor** Usando {} envolviendo el los parámetros de las clases. 
+
+Vehiculo({this.placa, this.modelo, this.anio});
+
+-Instanciamos la clase de la siguiente forma:
+`Vehiculo miVehiculo = Vehiculo(`
+`placa : "1818XXX",`
+`modelo : "Ibiza",`
+`anio: "2020",`
+`);`
+
+---RECOMENDABLE USAR {}  para usar los nombres de las variables y hacer más legible el código.
+
+
+
+
+
+
+
 
 
 
