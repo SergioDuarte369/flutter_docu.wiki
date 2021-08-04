@@ -376,6 +376,23 @@ print("ADIOS");
 }
 
 
+---Bucles while y do-while
+-Estos ejecutarán algo mientras que se cumple la condición que le asignemos al while, cuando no se cumpla dejarán de ejecutarse.
+while(i < 18){
+print(i);
+i++;
+}
+
+-Tenemos que tener cuidado, si no aumentasemos el valor de i, en while entraría en un bucle infinito, y nunca saldría de esa condición.
+
+---Bucle do-while. Este se ejecuta al menos una vez. A diferencia de while que puede que nunca se ejecute.
+
+do{
+print(i);
+i++;
+} while(i < 10);
+
+
 
 
 
