@@ -178,6 +178,29 @@ _**---TIP**_
 
 -RECOMENDADO usar {} para PARAMETROS OPCIONALES, ya que es más legible en las llamadas y mayor facilidad en la creación sin usar todos los parámetros.
 
+### Clases en Dart
+-Crear clases en dart:
+-1-Usamos la palabra class
+-2-creamos el nombre de la variable, debe ir en mayúsculas. 
+-3-Para hacer la clase privada, añadimos _ antes del nombre de la clase. Para que sea pública no añadimos nada delante de esta.
+-4-Abrimos {} para crear el cuerpo de la clase.
+-5-Usamos notación camelCase para cuando tenemos varias palabras en el nombre de la clase
+-6-Definimos las propiedades de la clase dentro de {}
+`class Vehiculo {`
+`String placa;`
+`String modelo;`
+`String anio;`
+`}`
+-Para instanciar la clase usamos:
+var myVehiculo = Vehiculo();
+-También podemos crearla usando el nombre de clase (Recomendado)
+Vehiculo myVehiculo = Vehiculo();
+-PAra asignar valores a las instancias de la clase
+myVehiculo.placa = "2424XXX";
+myVehiculo.modelo = "Ibiza";
+myVehiculo.anio = "2020";
+
+
 
 
 
