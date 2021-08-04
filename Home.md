@@ -83,6 +83,63 @@ Aquí estamos creando una variable dinámica, a la que podemos asignarle diferen
 -Los datos DYNAMIC son necesarios por ejemplo para el consumo de una api, ya que cuando hacemos la petición a esta api y usamos una libreria para haceer las peticiones. Esta librería al no conocer el tipo de dato, esto nos va a devolver el tipo de dato como dinámico.
 -Cuando realicemos llamados DEBEMOS convertir los datos que recibimos de la llamada a un tipo de dato en específico para facilitar el manejo de estos datos. Al usar el tipo de dato concreto, nos va a permitir acceder a los métodos de cada tipo de dato.
 
+### Nombrando variables
+-NO:
+---Podemos empezar variables con números
+---Podemos usar caracteres especiales al inicio de una variable (Excepto _)
+
+`String name = "pepe";`
+
+---VARIABLES DE VARIAS PALABRAS
+-Usaremos camelCase(Recomendado por Dart)
+-Usaremos _ entre varias palabras
+-Podemos usar números entre palabras o al final.
+
+### Funciones en Dart
+Cómo crear una función:
+-1-Antes del nombre de la Función indicamos el tipo de dato que va a retornar la función.
+-2- Después nombramos nuestra función
+-3- Usamos paréntesis, en los cuales definimos los parámetros en caso de haberlos
+-4-Usamos llaves para definir el cuerpo de la función
+
+Ejemplo de una Función 
+`void printdate(){`
+`print(DateTime.now());`
+`}`
+---Tras crearla tendremos que llamar a esta función en alguna parte de nuestro código, esto lo haremos de la siguiente forma:
+`printDate();`
+
+MAS EJEMPLOS DE FUNCIONES:
+
+`int sum(int num1, int num2){`
+`int value = num1 + num2;`
+`return value;`
+`}`
+
+---LLAMANDO esta función con parámetros
+(Estamos llamado a la función tras asignarla a una variable)
+`int total = sum(10,2);`
+`var total = sum(10,2);` --> Podríamos usar var, esto asignaría automáticamente en tipo de dato que estamos retornando en la función como tipo de dato de la variable var
+`print("la suma es $total");`
+
+-----
+`int sum(int num1, int num2, String message){`
+`print("Sumando");`
+`int value = num1 + num2;`
+`return value;`
+`}`
+
+-LLAMAMOS a la función
+`var total  = sum(10,5,"Sumando 10 + 5");`
+`print("la suma es $total");`
+
+------En caso de no DEFINIR EL VALOR DE RETORNO de una Función, el compilador le aplicará el tipo de retorno Dynamic. 
+-ES RECOMENDABLE siempre especificarlo, void si no retorna nada o el tipo en concreto de lo que retorne.
+
+
+
+
+
 
 
 
