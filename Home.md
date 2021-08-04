@@ -430,6 +430,22 @@ _Aquí tendríamos el cuerpo de la función anónima_
 });
 
 
+---Break y Continue
+-Break dentendrá la ejecución de nuestro programa.
+List<int> numbers = [1,2,3,4,5,6];
+
+for(int i = 0; i < numbers.length; i++){
+print(numbers[i]);
+if(numbers[i] == 28){
+break;
+}
+}
+
+print("FIN");
+
+-Continue, hará que la ejecución del programa continúe
+
+
 
 
 
