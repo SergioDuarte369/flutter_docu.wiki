@@ -432,20 +432,78 @@ _Aquí tendríamos el cuerpo de la función anónima_
 
 ---Break y Continue
 -Break dentendrá la ejecución de nuestro programa.
-List<int> numbers = [1,2,3,4,5,6];
+`List<int> numbers = [1,2,3,4,5,6];`
 
-for(int i = 0; i < numbers.length; i++){
-print(numbers[i]);
-if(numbers[i] == 28){
-break;
-}
-}
+`for(int i = 0; i < numbers.length; i++){`
+`print(numbers[i]);`
+`if(numbers[i] == 28){`
+`break;`
+`}`
+`}`
 
 print("FIN");
 
--Continue, hará que la ejecución del programa continúe
+-Continue, hará que la ejecución del programa continúe, en lugar de forzar a la salida del bucle
+
+`for(int i = 0; i < numbers.length; i++){`
+`print(numbers[i]);`
+`if(numbers[i] % 2 != 0){`
+`continue;`
+`}`
+`}`
+
+---Switch case
+-Switch es equivalente a hacer un gran número de else if, en un if else.
+if(action == "OPEN"){
+} else if(condicion){
+}else if(condicion){
+}else if(condicion){
+}else{
+}
+
+-Esto podemos hacerlo de forma más fácil con un Switch:
+
+switch(action){
+case "OPEN":
+//aquí escribimos la acción
+  break;
+case "CLOSE":
+//aquí escribimos la acción
+  break;
+case "SEND":
+//aquí escribimos la acción
+  break;
+case "SWITCH-OFF":
+//aquí escribimos la acción
+  break;
+default:
+//aquí escribimos la acción por defecto
+}
 
 
+---El operador Ternario
+
+//condition ? expresion1 : expresion2;
+
+`double price = isFree ? 0.00 : 9.99;`
+
+-También podemos encontrarnos un operador ternario dentro de otro operador ternario, aunque es algo poco común.
+
+`double finalPrice = day == 1 ? (normalPrice/2 < minPrice ? minPrice : normalPrice/2) : normalPrice;`
+
+### Fechas en Dart
+-Tenemos la clase DateTime para trabjar con fechas en Dart.
+
+`DateTime currentDate = DateTime.now();`
+
+`print(currentDate);`
+
+-Para acceder al año
+
+`int year = currentDate.year;`
+`int month = currentDate.month;`
+
+--IMPORTANTE. Los meses en Dart comienza en 1, en otros lenguajes como Java o Javascript comienzan en 0
 
 
 
