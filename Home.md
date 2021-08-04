@@ -155,6 +155,29 @@ MAS EJEMPLOS DE FUNCIONES:
 -Al trabajar con parámetros opcionales NO es importante el orden en que pasamos los parámetros a la hora de llamar a la función
 -IMPORTANTE -- Después de escribir parámetros opcionales no puedo escribir nada más detrás del cierre de {} que indica que los parámetros son opcionales
 
+_**---TIP**_
+-usar , al final de los parámetros de las funciones, así como de las clases para que se formatee el código de manera automática.
+
+---Función completado con parámetros opcionales
+`void printDate({String message, String name});`
+
+-LLAMADA a la función
+`printDate(message:"Hola",name: "Antonio");`
+
+---OTRA FORMA DE DEFINIR PARAMETROS OPCIONALES
+-USando []
+`void printDate([String message, String name]);`
+--LLAMADA A LA FUNCION
+-Cuando usamos corchetes no es necesario escribir el nombre del parámetro antes de pasarle el valor
+-Cuando usamos [] en lugar de llaves, SI es importante el orden de los parámetros, debemos pasarlos en el orden requerido de los parámetros opcionales, caso contrario tendremos un error
+`printDate("Hola", "Antonio");`
+-Caso especial USANDO []. Al crear una función como esta:
+`int sum(int num1, int num2[String message, DateTime date]){cuerpo de la función};`
+-En la LLAMADA a la función, tendríamos que hacer lo siguiente. Aunque no queramos pasar el tercer parámetro tenemos que pasar null para evitar errores, ya que usando [], es importante la posición de cada uno de los parámetros en la llamada a la función.
+`var total = sum(10,5,null,DateTime.now())`;
+
+-RECOMENDADO usar {} para PARAMETROS OPCIONALES, ya que es más legible en las llamadas y mayor facilidad en la creación sin usar todos los parámetros.
+
 
 
 
