@@ -314,6 +314,49 @@ anio: $anio
 """;
 }
 
+### Modificadores acceso en clases de Dart
+-Para convertir en privada una clase, usamos _ antes del nombre de la clase.
+-Cuando usamos clases privadas sólo podemos instancar dicha clase dentro de ese archivo
+-También podemos convertir en _ privadas alguna propiedad dentro de una clase en donde tenemos propiedades públicas.
+---CREANDO E INICIALIZANDO una clase privada con una propiedad privada
+-Aquí no puedo usar final en kilometraje, ya que si lo hiciera no podría inicializar la variable de la forma que necesitamso hacerlo
+
+class _Vehiculo{
+final String placa;
+final String marca;
+int _kilometraje;
+}
+
+_Vehiculo({
+this.placa,
+this.marca,
+int kilometraje
+}){
+this._kilometraje = kilometraje;
+}
+
+---VAMOS a instanciar nuestra clase
+_Vehiculo miVehiculo = _Vehiculo(
+placa: "1818XXX",
+marca: "ibiza",
+kilometraje : 0
+)
+
+---Podemos usar la propiedad _kilometraje dentro de la misma clase. Por ejemplo podrías crear una método y usar la propiedad _kilometraje dentro de ella.
+---Aquí si quisiéramos crear el método como privado, tan sólo tendríamos que añadir _enNuevo(). Y nuestro método sería privado y no podríamos acceder a él desde fuera de la clase en donde fue creada
+`bool esNuevo(){`
+`return _kilometrajo == 0;`
+`}`
+
+--Aquí vamos a usar el método que hemos creado
+print("es nuevo ${miVehiculo.esNuevo()}");
+
+### Estructuras de control en Dart
+
+
+
+
+
 
 
 
