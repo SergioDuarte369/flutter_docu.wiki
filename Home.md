@@ -352,6 +352,30 @@ kilometraje : 0
 print("es nuevo ${miVehiculo.esNuevo()}");
 
 ### Estructuras de control en Dart
+-Creamos un if (condicional) y dentro la condición creamos una condición que en caso de cumplirse se ejecutará lo que esté dentro de los {}
+
+`if(number < 1){`
+ `print("HOLA");`
+`}`
+
+-Creamos if else. En caso de no cumplirse la primera condición se ejecuta la segunda parte del condicional
+
+if (number < 1){
+  print("HOLA");
+} else {
+  print("ADIOS");
+}
+
+-Podemos añadir más condiciones con if, else if (podemos crear tantos como necesitemos), en último lugar creamos else 
+if (number > 1 ){
+print("HOLA");
+} else if (number == 0){
+print("Como estas");
+} else {
+print("ADIOS");
+}
+
+
 
 
 
