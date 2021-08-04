@@ -392,6 +392,48 @@ print(i);
 i++;
 } while(i < 10);
 
+---Bucles For
+-Usamos los bucles for para recorrer una lista. También podemos usarlo para recorrer un String.
+
+`for (int i = 0; i < name.lenght; i++){`
+`print(name[i])`
+`};`
+
+-Esto aplica igual para listas. Aquí vamos a recorrer la lista
+`List<int> numbers = [1,2,3,4,5,6];`
+
+`for (int i = 0; i < numbers.lenght; i++){`
+`print(numbers[i])`
+`};`
+
+-Vamos a recorrer la lista de forma invertida
+`List<int> numbers = [1,2,3,4,5,6];`
+
+for (int i = numbers.length - 1; i >= 0; i--){
+print(numbers[i]);
+}
+
+---También podemos usar forIn para iterar sobre una lista
+for(int item in numbers){
+print(item);
+}
+
+---También podemos iterar usando forEach
+
+numbers.forEach((int item){
+print(item);
+})
+
+---Función Anónima. En el forEach estamos viendo un caso de función anónima, eso es una función dentro de otra función la cual no tiene nombre
+-Así crearíamos una función anónima dentro de nuestro forEach((_Esto serían los parámetro de la funición anónima_){
+_Aquí tendríamos el cuerpo de la función anónima_
+});
+
+
+
+
+
+
 
 
 
