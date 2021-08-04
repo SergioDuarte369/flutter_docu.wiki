@@ -75,10 +75,18 @@ Variables que pueden modificar su valor a lo largo de la aplicación. Podemos ca
 `name = "Santiago;` --> Esto es correcto
 `name = false;`     --> Esto no es Incorrecto
 
-Aquí estamos creando una variable dinámica, a la que podemos asignarle diferentes tipos de daots, así como cambiar el tipo de dato de String a int, sin tener ningún error.
+Aquí estamos creando una variable dinámica, a la que podemos asignarle diferentes tipos de datos, así como cambiar el tipo de dato de String a int, sin tener ningún error.
 `dynamic myVar = 12;`
 `myVar = true;` --> Esto es correcto
 `myVar = "Pepe;` --> Esto es correcto
+---Con valores dynamic podemos usar todo tipo de datos, incluso lista, pero debemos tener cuidado con los métodos que usamos para evitar errores. NO ES RECOMENDABLE USARLOS
+-Los datos DYNAMIC son necesarios por ejemplo para el consumo de una api, ya que cuando hacemos la petición a esta api y usamos una libreria para haceer las peticiones. Esta librería al no conocer el tipo de dato, esto nos va a devolver el tipo de dato como dinámico.
+-Cuando realicemos llamados DEBEMOS convertir los datos que recibimos de la llamada a un tipo de dato en específico para facilitar el manejo de estos datos. Al usar el tipo de dato concreto, nos va a permitir acceder a los métodos de cada tipo de dato.
+
+
+
+
+
 
 
 
