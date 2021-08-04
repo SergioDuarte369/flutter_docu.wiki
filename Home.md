@@ -235,6 +235,95 @@ Vehiculo({this.placa, this.modelo, this.anio});
 
 ---RECOMENDABLE USAR {}  para usar los nombres de las variables y hacer más legible el código.
 
+### Clases en Dart parte 2
+
+-Podemos crear las propiedades de nuestra clase como final para que no se puedan modificar los valores de dichas propiedades.
+
+`class Vehiculo {`
+`final String placa;`
+`final String modelo;`
+`final String anio;`
+
+`Vehiculo(String placa, String modelo, String anio){`
+  `this.placa = placa;`
+  `this.modelo = modelo;`
+  `this.anio =  anio;`
+`};`
+
+`}`
+
+--Usando final antes del tipo de dato no podemos modificar después estas propiedades. Solo leerlas.
+
+--Para poder crear variables finales y después poder MODIFICARLAS, haremos uso de un método dentro de la clase que nos devuelva la clase pero con ciertas modificaciones.
+Este Método es GENERALMENTE LLAMADO copyWith(){}.
+-La aplicación sería de la siguiente forma.
+
+`class Vehiculo {`
+`final String placa;`
+`final String modelo;`
+`final String anio;`
+
+`Vehiculo(String placa, String modelo, String anio){`
+  `this.placa = placa;`
+  `this.modelo = modelo;`
+  `this.anio =  anio;`
+`)};`
+
+`Vehiculo copyWith({`
+`String placa,`
+`String modelo, `
+`String anio,`
+`}){`
+`return Vehiculo(`
+`placa: placa ?? this.placa,`
+`modelo: modelo ?? this.modelo,`
+`anio:anio ?? this.anio,`
+`)}`
+
+`}`
+
+-El método copyWith nos devulve una instancia igual de la clase pero modifica los parámetros en caso de que haya cambiado su valor, en caso contrario, nos devuelve el valor que tenía inicialmente en la instancia creada.
+-Usamos ?? (null conditional). Esto comprueba si es null la propiedad, si no es null toma el valor del parámetro. En caso de ser null le agrega el valor que tenía inicialmente. Es decir si el valor del parámetro cambia le asigna el valor cambiado, en caso de no haber cambiado, le asigna el valor que tenía incialmente el parámetro.
+-Para usar este método, usamos la variables usada para almacenar la instancia original y la igualamos a una instancia que llama a copyWith.
+`miVehiculo = miVehiculo.copywith(placa: "0000ZZZ");`
+-Haciendo esto vamos a tener la misma instancia que teníamos inicialmente, pero con el parámetro de placa modificado.
+
+---IMPORTANTE. Cuando las propiedades son final, tenemos que crear el método copyWith para poder modificar alguno o todas las propiedades dentro de dicha clase.
+
+### Sobreescribiendo el método toString
+-Este método pertenece a la clase padre de todas las clases en Dart. **La clase padre es Object();**
+-Esta nos ayuda a convertir en String diferentes tipos de datos como int, double,etc.
+---Toda instancia, toda clase tiene una super instancia que hereda de Object(). Por esto tenemos toString() por defecto sin crearlo
+-Los bol, int ,etc... sobreescriben el método toString de la clase Object().
+---Nosotros también podemos sobreescribir el método toString de la siguiente forma:
+
+@override (usamos esta anotación para sobreescribir la clase padre)
+
+-Los haríamos de la siguiente forma:
+@override 
+String toString(){
+ return "lalala";
+}
+-Usándolo para mostrar el contenido de nuestra clase
+@override 
+String toString(){
+return """
+placa: $placa,
+marca: $marca,
+anio: $anio
+""";
+}
+
+
+
+
+
+
+
+
+
+
+
 
 
 
