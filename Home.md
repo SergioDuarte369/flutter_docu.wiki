@@ -137,7 +137,23 @@ MAS EJEMPLOS DE FUNCIONES:
 ------En caso de no DEFINIR EL VALOR DE RETORNO de una Función, el compilador le aplicará el tipo de retorno Dynamic. 
 -ES RECOMENDABLE siempre especificarlo, void si no retorna nada o el tipo en concreto de lo que retorne.
 
+### Funciones con Parámetros opcionales
+-Para crear parámetros opcionales en las funciones tenemos que envolver entre {} los parámetros que quremos convertir en opcionales
 
+`int sum(int num1, int num2, {String message}){`
+`print("Sumando");`
+`int value = num1 + num2;`
+`return value;`
+`}`
+
+-Cuando usamos parámetros opcionales, cuando llamamos a la función tenemos que hacerlo de la siguiente forma. Tenemos que escribir el nombre del parámetro, después : y el parámetro en cuestión.
+---LLAMANDO A LA FUNCION
+`var total = sum(10,5 message: "mensaje");`
+
+-Podemos crear como parámetros opcionales uno, varios o todos los parámetros de la función.
+-Esto nos evita tener que crear todos los parámetros de forma obligatoria en la llamada a la función
+-Al trabajar con parámetros opcionales NO es importante el orden en que pasamos los parámetros a la hora de llamar a la función
+-IMPORTANTE -- Después de escribir parámetros opcionales no puedo escribir nada más detrás del cierre de {} que indica que los parámetros son opcionales
 
 
 
