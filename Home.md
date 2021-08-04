@@ -543,6 +543,11 @@ Esto sería un comentario en varias líneas
 `print(int1+int2);`
 `}`
 
+### Operador de acceso condicional
+-Esto es usar ? en instancias que nosotros podemos pensar que tendrán un valor de null, para evitar tener errores en tiempo de ejecución.
+Usando ? evitamos el error en tiempo de ejecución
+
+
 
 
 
