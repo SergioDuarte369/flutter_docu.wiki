@@ -27,12 +27,12 @@ Pasando condiciones dentro de un print
 
 !!!Podemos imprimir variables sin llaves(Dentro de un print de tipo String) cuando no llamen a un método
 
-`print("$name emoji");` -->Esto funciona
+`print("$name texto");` -->Esto funciona
 
-`print("$name $number.runTimeType emoji");` ---> Esto No imprime correctamente number.runTimeType---> para que lo imprima correctamente tenemos que hacerlo así
-`print("$name ${number.runTimeType} emoji");`
+`print("$name $number.runTimeType texto");` ---> Esto No imprime correctamente number.runTimeType---> para que lo imprima correctamente tenemos que hacerlo así
+`print("$name ${number.runTimeType} texto");`
 
-###Variables
+### Variables
 
 
 
