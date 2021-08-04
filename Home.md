@@ -33,6 +33,54 @@ Pasando condiciones dentro de un print
 `print("$name ${number.runTimeType} texto");`
 
 ### Variables
+`int number = 18;`
+`int number;`  --> En caso de no inicializar una variable Dart le asignará un valor null por defecto
+`String frase= "Hola Mundo;`
+`bool isOk = true`
+---Para tener múltiples líneas en una variable
+`String phrase = '''
+Hello world $number
+Hello world $number
+Hello world $number
+''';`
+---También podemos definir las variables usando:
+-var:
+---Es mejor la definición de variables indicando el tipo de dato, ya al usar var podemos crear una variable int y después intentar asignarla a otro tipo de dato y nos causará un error. **Es mejor usar el tipo de dato para crear las variables**
+`var name;`
+`var name = "Pepe;` --> el compilador le asigna el tipo de dato de forma automática
+
+### Variables inmutables
+-Cuando creamos una variable de esta forma (int age = 18;) podemos cambiar su valor después haciendo (age = 45;)
+---Para evitar que se pueda modificar el valor de una variable después de crearla tenemos que hacerlo de la siguiente manera:
+-Usando final al principio de la declaración de la variable
+`final int age = 18;`
+`var name;`
+-NO podemos usar `final var`. Ya que implicitamente al usar final, el compilador de aplica el tipo de dato. 
+-SI podemos especificar el tipo de dato.
+`final int age = 18;`
+-NO podemos crear una variable marcada como final sin usar un valor inicial.
+`final int age;` --> Esto estaría mal
+-``SOLEMOS usar final cuando el valor se calcula en TIEMPO DE EJECUCION``_.
+`final DateTime date = DateTime.now();`
+`final date = DateTime.now();`
+-USAMOS const cuando el valor no va a cambiar en toda la aplicación. Solemos usarlo para urls o datos inmutables a lo largo de toda la aplicación. Conocemos el valor y sabemos que no va a cambiar.
+`const int age = 18;` --> Esto es posible
+`const String apiHost = "https://miapi.com";`
+`const date = DateTime.now();` --> esto no es posible poruqe DateTime.now() es una asignación en TIEMPO DE EJECUCION- ESto no es posible realizarlo con const
+
+### Variables dinámicas
+
+Variables que pueden modificar su valor a lo largo de la aplicación. Podemos cambiar el valor de la variable, pero una vez que se agina el tipo de dato, no podemos cambiar el valor de la variable a otro tipo de dato.
+`var name = "Pepe;`
+`name = "Santiago;` --> Esto es correcto
+`name = false;`     --> Esto no es Incorrecto
+
+Aquí estamos creando una variable dinámica, a la que podemos asignarle diferentes tipos de daots, así como cambiar el tipo de dato de String a int, sin tener ningún error.
+`dynamic myVar = 12;`
+`myVar = true;` --> Esto es correcto
+`myVar = "Pepe;` --> Esto es correcto
+
+
 
 
 
