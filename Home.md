@@ -122,7 +122,8 @@ MAS EJEMPLOS DE FUNCIONES:
 `var total = sum(10,2);` --> Podríamos usar var, esto asignaría automáticamente en tipo de dato que estamos retornando en la función como tipo de dato de la variable var
 `print("la suma es $total");`
 
------
+-MAS EJEMPLOS DE FUNCIONES
+
 `int sum(int num1, int num2, String message){`
 `print("Sumando");`
 `int value = num1 + num2;`
