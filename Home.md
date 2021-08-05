@@ -547,6 +547,15 @@ Esto sería un comentario en varias líneas
 -Esto es usar ? en instancias que nosotros podemos pensar que tendrán un valor de null, para evitar tener errores en tiempo de ejecución.
 Usando ? evitamos el error en tiempo de ejecución
 
+---Ejemplo de uso
+-Aquí estaríamos declarando una variable basándonos en la edad de un animal pero en caso de estar creadas esa variable  y para evitar un error en la ejecución de la aplicación, haríamos usado dee operador de acceso condicional
+`int age = animal?.age;`
+
+---Otro ejemplo
+-Gracias a usar el operado de acceso condicional vamos a evitar que tengamos un error en tiempo de ejecución, ya que dicha variable es null
+`DataTime currentDate; ` --> Esto es null, al no estar inicializado
+
+`currentDate?.isAfter(DateTime(2020,10,1));`
 
 
 
