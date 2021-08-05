@@ -290,6 +290,21 @@ Este Método es GENERALMENTE LLAMADO copyWith(){}.
 
 ---IMPORTANTE. Cuando las propiedades son final, tenemos que crear el método copyWith para poder modificar alguno o todas las propiedades dentro de dicha clase.
 
+### Clases Abstractas en Dart
+-Las clases abstractas no pueden ser INSTACIADAS, unicamente pueden ser HEREDADAS.
+-Las clases abstractas pueden tener método sin un cuerpo
+-Generalmente cuando una clase es abstracta, lo ideal es que los métodos no tengan ningún cuerpo para que las clases que hereden de esta puedan implementar su uso de este método. Después cuando vayamos a hacer la implementación de esta clase Abstracto tenemos que usar el keyword `implement`. Para implementar los métodos tenemos que hacer `@override` de los métodos de la clase padre abstracta.
+-Una clase puede implementar `(implements) n` cantidad de clases
+-En JAVA usamos interface para crear interfaces, en Dart esto se consiguen haciendo lo siguiente
+`abstract class AuthenticationRepository{}`
+
+-Para crear una clase abstracta, tenemos que añadir el keyword `abstract `delante de `class`
+-Ejemplo
+`abstract class Vehiculo {}`
+
+
+[Clases Abstractas en Dart](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fbc0e64e8f136025ed8e2ac&lesson=5fc1943fe8f136025ed8e4d3)
+
 ### Sobreescribiendo el método toString
 -Este método pertenece a la clase padre de todas las clases en Dart. **La clase padre es Object();**
 -Esta nos ayuda a convertir en String diferentes tipos de datos como int, double,etc.
@@ -313,6 +328,15 @@ marca: $marca,
 anio: $anio
 """;
 }
+
+### Mixins 
+-Los Mixins son una forma de reutilizar código de una clase en múltiples jerarquías de clase.
+
+[Mixins](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fbc0e64e8f136025ed8e2ac&lesson=5fc1944cd7b0e7025d16e12e)
+[Mixin Medium](https://medium.com/comunidad-flutter/dart-qu%C3%A9-son-los-mixins-5f2ab880a4ce)
+
+
+
 
 ### Modificadores acceso en clases de Dart
 -Para convertir en privada una clase, usamos _ antes del nombre de la clase.
@@ -505,7 +529,8 @@ default:
 
 --IMPORTANTE. Los meses en Dart comienza en 1, en otros lenguajes como Java o Javascript comienzan en 0
 
--La clase DateTime tiene gran cantidad de propiedades y funciones. Para más info https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fbc0e64e8f136025ed8e2ac&lesson=5fc193ace8f136025ed8e4c9
+-La clase DateTime tiene gran cantidad de propiedades y funciones. Para más info 
+[Fechas en Dart](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fbc0e64e8f136025ed8e2ac&lesson=5fc193ace8f136025ed8e4c9)
 
 ### Funciones Lambda
 -Las funciones lambda nos permite simplificar la creación de funciones. Nos permiten ahorrarnos las llaves y la palabra return y sustituirlo por =>
@@ -564,6 +589,8 @@ Usando ? evitamos el error en tiempo de ejecución
 -Dart no soporta herecia multiple, una clase sólo puede extends de otra clase, NO de varias clases.
 
 [Herencia en Dart]( https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fbc0e64e8f136025ed8e2ac&lesson=5fc1942fe8f136025ed8e4d1)
+
+
 
 
 
