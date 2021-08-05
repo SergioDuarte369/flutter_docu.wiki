@@ -558,6 +558,12 @@ Usando ? evitamos el error en tiempo de ejecución
 `currentDate?.isAfter(DateTime(2020,10,1));`
 
 
+### Herencia en Dart
+-Cuando una clase hereda de otra clase, esto le otorga a la clase hija el acceso a las propiedades y métodos de la clase padre
+-Para realizar herencia en Dart usamos el keyword extends.
+-Dart no soporta herecia multiple, una clase sólo puede extends de otra clase, NO de varias clases.
+
+[Herencia en Dart]( https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fbc0e64e8f136025ed8e2ac&lesson=5fc1942fe8f136025ed8e4d1)
 
 
 
