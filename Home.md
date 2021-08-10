@@ -654,6 +654,8 @@ numbers.addAll([3,6,9]);
 ### La clase Map
 En java tenemos Map y hashmap, esto no existe en js.
 
+[Clase Map - parte 1](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fbc0e64e8f136025ed8e2ac&lesson=5fc1946ad7b0e7025d16e132)
+
 Para crear un Map, tenemos que asignar el tipo de valores que vamos a usar. Los map están compuesto por un par de llave : valor. Entre <>, definimos el tipo de dato para la lleva y para el valor.
 
 `Map<String, String> data = {`
@@ -719,18 +721,82 @@ Para crear un Map, tenemos que asignar el tipo de valores que vamos a usar. Los 
 -Aquí vamos a mostrar el precio de un curso para android
 `print(apiResponse["data"["items"][0]["price"]);`
 
+--Para cambiar un valor dentro de nuestro Map, hacemos lo siguiente
+
+`apiResponse["status"] = 500;`
+`apiResponse["data"]["message"] = "Hello World";`
+`apiResponse["data"]["items"][0]["productName"] = "Curso de Node";`
+`apiResponse.remove("status");`
+`apiResponse["data"].remove("message");`
+
+-También podemos hacer un casting.
+`final deleted = (apiResponse["data"] as Map).remove("items");`
+
+--Otra forma de crear un Map:
+-Esta es la forma que vimos anteriormente, esto se puede simplificar.
+`Map<String, dyanamic> data = Map();`
+-Así vamos a simplificarlo:
+`Map<String, dynamic> data = {};`
+
+-Después para agregar elementos a un Map vacío:
+data["product"] = 200;
+
+-Si queremos vaciar todos los datos de un Map, vamos a asignar a nuestro Map un Map vacío, de esta forma vaciará todos los elementos que hay dentro:
+`data = {};`
+
+`data.forEach((String, int){`
+`print("key: $key, value: $value");`
+`});`
+
+-Otra forma de recorrer un Map sin usar forEach, es usando un for
+
+--Si no usamos data.keys, vamos a tener un fallo, porque esto espera que se comporte como una List, y para eso tenemos que hacer .keys
+`for(String item in data.keys){`
+  `print("key: $key, value: ${data[key]}");`
+`}`
+
+### Valores por defecto en Parámetros opcionales
+-Creamos valores por defecto en parámetros opcionales. Aquí estamos creando parámetros opcionales
+
+`double getPrice(double normalPrice, {int discount}) {`
+ `if(discount != null){`
+ `return normalPrice - normalPrice * discount / 100;`
+`}`
+`return normalPrice;`
+`}`
+
+`final price = getPrice(400, discount:50);`
+
+`print(price)`
+
+-Ahora vamos a crear parámetros opcionales con valores por defecto.
+
+`double getPrice(double normalPrice, {int discount = 10}){`
+ `return normalPrice - normalPrice * discount / 100;`
+`}`
+
+`final price = getPrice(400);`
+
+`print(price);`
+
+-Cuando queramos modificar el valor por defecto, hacemos lo siguiente:
+
+`final price = getPrice(400, discount:40);`
+
+`print(price);`
+
+--También podemos definir parámetros por defecto usando corchetes, pero al usar corchetes en la llamada al método no usamos el nombre del parámetro:
+
+`double getPrice(double normalPrice, [int discount = 10]){`
+ `return normalPrice - normalPrice * discount / 100;`
+`}`
+
+`final price = getPrice(400, 40);`
+
+`print(price);`
 
 
-
-
-
-
-
-
-
-
-
-
+### Código Asíncrono
 
 
 
