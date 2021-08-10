@@ -32,4 +32,13 @@
 
 [Código básico App Flutter](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fd4f2ead7b0e7025d16e61d&lesson=5fd4f390d7b0e7025d16e624)
 
+### Entrypoint y breakpoints
+-El método main de nuestras aplicaciones en Dart, se le conoce como el entrypoint, ya que es el método necesario para poder correr nuestras aplicaciones en Flutter
+
+-En caso de no crear el método main, sería imposible ejecutar nuestras aplicaciones en Flutter.
+
+-Usando comandos en la temrinal para correr la aplicación en lugar de correr la aplicaciónd desde VScode consume menos recursos. Al usar VScode para correr la aplicación, así como hot reload,etc... este proceso consume más recursos
+
+[Entrypoints y Breakpoints](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fd4f2ead7b0e7025d16e61d&lesson=5fd4f3a7d7b0e7025d16e626)
+
 
