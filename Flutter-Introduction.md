@@ -39,6 +39,9 @@
 
 -Usando comandos en la temrinal para correr la aplicación en lugar de correr la aplicaciónd desde VScode consume menos recursos. Al usar VScode para correr la aplicación, así como hot reload,etc... este proceso consume más recursos
 
+-Para poder usar los **breakpoints** en nuestras aplicaciones tenemos que correr nuestra aplicación en modo Debug, de lo contrario, estos breakpoints serán ignorados.
+
 [Entrypoints y Breakpoints](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fd4f2ead7b0e7025d16e61d&lesson=5fd4f3a7d7b0e7025d16e626)
+
 
 
