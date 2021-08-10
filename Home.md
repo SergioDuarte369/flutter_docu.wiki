@@ -797,6 +797,23 @@ data["product"] = 200;
 
 
 ### Código Asíncrono
+[Código Asíncrono](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fbc0e64e8f136025ed8e2ac&lesson=604e86d9d7b0e7025d1705bd)
+
+-Cuando creamos una función que va a tardar o tomar tiempo en realizarse, para evitar que se bloqueé la ejecución del código usamos código asíncrono. 
+
+Para indicar que una función va a tardar en realizarse y que en el futuro retornará algo, usamos Future antes del nombre de la función. Entre <> podmeos indicar el tipo de dato que va a contener la respuesta.
+
+Para poder usar await(esto indica que tenemos que esperar a que se termine de ejecutar esa variable, función antes de continuar con el código), tenemos que marcar nuestra función o método con async. Después del nombre de la función tenemos que usar async, para marcarla como asyncrona, esto nos va a dar la posibilidad de usar await dentro de dicho método o función.
+
+Al haber marcado el tipo de retorno como String, el valor que debe retornar nuestra función es de tipo String.
+
+`Future<String> pickContact() async{`
+ `///vamos a simular que la respuesta tardar unos segundo en llegar`
+`await Future.delayed(Duration(seconds:3));`
+`return "phone";`
+`}`
+
+-Cuando trabajamos con datos de tipos Future, podemos usar then(), esto va a 
 
 
 
