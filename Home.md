@@ -813,22 +813,118 @@ Al haber marcado el tipo de retorno como String, el valor que debe retornar nues
 `return "phone";`
 `}`
 
--Cuando trabajamos con datos de tipos Future, podemos usar then(), esto va a 
+-Cuando trabajamos con datos de tipos Future, podemos usar then(), esto va a ejecutar una acción cuando la función dentro del result se haya terminado de ejecutar. Esto quedaría de la siguiente forma:
+
+`final result = pickContact();`
+`result.then((String phone){`
+`print(phone);`
+`})`
+
+--No todas las funciones asíncronas retornar un Future, muchas de estas no van a retornar nada, y simplemente usamos async function para poder manejar las llamadas o la ejecución de funciones para no bloquear o tener errores en nuestras aplicaciones.
+
+-También podemos hacer uso directamente de .then() en la llamada a una función o método.
+
+-Aquí estamos haciendo uso de then, y el parámetro onError para capturar los errores, en caso de no usarlo vamos a provocar un fallo en nuestra aplicación.
+
+`pickContact((int value){`
+ 
+`}, onError:(e){`
+`print(e);`
+`})`
+
+--También podemos usar try y catch cuando trabajamos con async await para capturar los errores y evitar fallos en la ejecución de nuestra aplicación
+
+`void main() async {`
+ `try{`
+///en caso de tener un error en la llamada, este error será capturada en el catch
+ `final phone = await pickContact();`
+`} catch(e,s){`
+`  print(e);`
+///Al usar s, para el parámetro stactTrace, esto nos va a ayudar a capturar mejor el error, ya que nos dará mayor información de dicho error
+ `print(s);`
+`}`
+`}`
+
+--Ahora vamos a ver cómo es el código **sincrono**
+-Este código se ejecuta en el momento de la ejecución del código. En el mismo instante de la llamada a este método sin ninguna dilación o retraso.
+
+`int parse(String value){`
+ `return int.parse(value);`
+`}`
+
+`parse("2s");`
+
+-Al ejecutar la función de esta forma, si tenemos un error, esto provocará un crash en nuestra aplicación. Para evitar esto, y para una mejor gestión de lo errrores en nuestra aplicaciones podemos implementar try y catch también con código síncrono. 
 
 
+`try{`
+`parse("2s");`
+`} catch {`
+ `print(e);`
+`}`
+
+--try & catch puede ser usado tanto con código **Síncrono **como con código **Asíncrono**.
+
+--Podemos usar código Síncrono y Asíncrono dentro de un mismo try y catch. Vamos a usar await en pick, ya que dicha función en su creación fue creada como async, de no ser así no podríamos usar await en dicha función.
+
+`try{`
+`await pick();`
+`parse("2s");`
+`} catch(e){`
+`print(e);`
+`}`
+
+### Spread Operator
+[Spread operator](https://www.woolha.com/tutorials/dart-using-triple-dot-spread-operator-examples).
+
+Usado para agregar elementos a una lista de forma sencilla, podemos usar en este caso numbers.addAll, pero también podemos hacer uso del spread operator, lo que hace la tarea más sencilla.
+
+`List<int> numbers = [0,1,2,3];`
+
+//Aquí vamos a añadir número a nuestra lista original de numbers
+`numbers = [...numbers, 12,24];`
+
+-Esta operación previa añadiría los elementos de numbers de forma previa a los elementos que vamos a añadir después, para añadir los elementos nuevos al principio, lo realizamos así:
+
+`numbers = [12,24 ...numbers];`
+
+--El Spread operator también funciona cuando trabajamos con Maps. Para añadir nuevos keys: values a nuestro Map, lo podemos hacer de la siguiente forma.
+
+`Map<String, dynamic> json = {`
+ `"name" : "Sergio",`
+ `"lastName" : "Duarte",`
+`}`
+
+///Aquí vamos a añadir nuevos keys:values a nuestro Map
+
+`json["age"]  = 27;`
+`json["country] = "España";`
+
+--Esta operación la podemos realizar de forma más sencilla de la siguiente forma, gracias al spread operator.
+
+json = {
+ ...json,
+ "age" : 27,
+ "country" : "Ecuador",
+};
 
 
+--Podemos usar el Spread operator con list:
+
+List<String> list = ["hola","adios"];
+
+list = [...list, "123"];
 
 
+### Castings
+[Castings en Dart](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fbc0e64e8f136025ed8e2ac&lesson=604e875cd7b0e7025d1705c1)
 
+-Para hacer casting usamos la keyword as. Para convertir algún tipo de dato en otro usamos as.
 
-
-
-
-
-
-
-
+String age = "18";
+///Ahora para trabajar con age como un entero hacemos el casting
+int ageInt = age as int;
+//Ahora tenemos en nueestra variable ageInt, nuestra edad que en un primer momento era un String convertida en un int. Esto nos brinda el acceso a todos los métodos y propiedades que tienen los tipos de datos enteros.
 
 
 
