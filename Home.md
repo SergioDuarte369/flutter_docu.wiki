@@ -926,6 +926,11 @@ String age = "18";
 int ageInt = age as int;
 //Ahora tenemos en nueestra variable ageInt, nuestra edad que en un primer momento era un String convertida en un int. Esto nos brinda el acceso a todos los métodos y propiedades que tienen los tipos de datos enteros.
 
+### Dart Keywords
+-Aquí tenemos una lista de todas las keywords que usamos en Dart.
+
+[Dart Keyword](https://dart.dev/guides/language/language-tour#keywords)
+
 
 
 
