@@ -335,6 +335,31 @@ anio: $anio
 [Mixins](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fbc0e64e8f136025ed8e2ac&lesson=5fc1944cd7b0e7025d16e12e)
 [Mixin Medium](https://medium.com/comunidad-flutter/dart-qu%C3%A9-son-los-mixins-5f2ab880a4ce)
 
+Los mixins son definidos implícitamente a traves de declaraciones de clase ordinarias:
+
+`class Walker {`
+  `void walk() {`
+    `print("I'm walking");`
+  `}`
+`}`
+
+Para evitar que el mixin sea instanciado o extendido, puedes definirlo así:
+
+`abstract class Walker {`
+  `// This class is intended to be used as a mixin, and should not be`
+  `// extended directly.`
+  `factory Walker._() => null;`
+
+  `void walk() {`
+    `print("I'm walking");`
+  `}`
+`}`
+
+Para usar un mixin, use la palabra clave with seguido de uno o más nombres de mixin:
+
+`class Cat extends Mammal with Walker {}`
+
+`class Dove extends Bird with Walker, Flyer {}`
 
 
 
@@ -589,6 +614,113 @@ Usando ? evitamos el error en tiempo de ejecución
 -Dart no soporta herecia multiple, una clase sólo puede extends de otra clase, NO de varias clases.
 
 [Herencia en Dart]( https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fbc0e64e8f136025ed8e2ac&lesson=5fc1942fe8f136025ed8e4d1)
+
+### Listas en Dart
+-Creando listas en Dart
+--Aquí estamos inicializando una lista vacía
+List<int> numbers = List();
+--también podemos inicializar una lista vacía con corchetes:
+List<int> numbers = [];
+
+-Para añadir elementos podemos hacerlo con:
+numbers.add(0);
+numbers.add(6);
+
+-También es posible inicializar los valores iniciales de la lista dentro de los corchetes:
+List<int> numbers = [0,3,6];
+
+-Para agregar a una lista otra lista:
+numbers.addAll([3,6,9]);
+
+-Para encontrar el elemento cuyo valor es igual a un valor int
+`int index = numbers.indexWhere((int e){`
+ `return e == 4;`
+`});`
+`print("index $index = ${numbers[index]}");`
+
+---Para obtener los elementos de la lista que son pares
+`final filteredList = numbers.where((int e){`
+ `return e % 2 == 0;`
+`});`
+
+`print(filteredList.runtimeType);`
+
+-En iterable no puedo acceder de esta forma al elemento en una determinada posición
+`print(filteredList[0]);`
+-Para hacer eso tendría que hacer
+`print(filteredList.elementAt(1));`
+-También podemos convertir en una lista
+
+### La clase Map
+En java tenemos Map y hashmap, esto no existe en js.
+
+Para crear un Map, tenemos que asignar el tipo de valores que vamos a usar. Los map están compuesto por un par de llave : valor. Entre <>, definimos el tipo de dato para la lleva y para el valor.
+
+`Map<String, String> data = {`
+`"name":"Sergio",`
+`"lastName":"Duarte",`
+`"age":"18",`
+`}`
+
+-Después para imprimir el valor dentro de nuestro Map. Por ejemplo para imprimir el valor de nuestra llave "lastName". Lo haríamos de la siguiente forma:
+`print(date["lastName]);`
+
+-Para crear Maps que puedan tener diferentes tipos de datos, usamos dynamic para que esto se pueda lograr:
+`Map<String, dynamic> data = {`
+`"name":"Sergio",`
+`"lastName":"Duarte",`
+`"age":18,`
+"isMale": true
+`}`
+
+-Podemos definir Maps dentro de otro Maps, usando el tipo correspondiente de dato, por ejemplo:
+
+`Map<int, dynamic> products = {`
+`123: {`
+ `"id":123,`
+ `"productName" : "Curso Android",`
+ `"price":9.99`
+`},`
+`124: {`
+ `"id":124,`
+ `"productName" : "Curso iOS",`
+ `"price":1.99`
+`},`
+`} `
+
+ -Podemos tener gran variedad de tipos de datos dentro de un Map, al aceptar valores dynamics podemos pasarle todo tipo de datos
+
+`Map<int, dynamic> products = {`
+`123: {`
+ `"id":123,`
+ `"productName" : "Curso Android",`
+ `"price":9.99`
+`},`
+`124: {`
+ `"id":124,`
+ `"productName" : "Curso iOS",`
+ `"price":1.99`
+`},`
+`345: false,`
+`} `
+
+-Podemos crear un Map dentro de otro Map, esto podría ser una respuesta a una llamada a una API:
+`Map<int,Map<String,dynamics>> apiResponse = {`
+ `"status": 200,`
+ `"data": {`
+ `"message" : "ok",`
+ `"items": [`
+ `{"id":212, "productName":"Curso Android", "price":0.0},`
+ `{"id": 213, "productName":"Curso iOS} : "price" : 29.99}`
+`]`
+`};`
+`}`
+
+-Aquí vamos a mostrar el precio de un curso para android
+`print(apiResponse["data"["items"][0]["price"]);`
+
+
+
 
 
 
