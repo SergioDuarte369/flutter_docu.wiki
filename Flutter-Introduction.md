@@ -23,3 +23,13 @@
 `flutter create -i swift -a java --androidx --org=app.meedu hello_world`
 
 [Proyecto con línea de comandos](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fd4f2ead7b0e7025d16e61d&lesson=5fd4f334d7b0e7025d16e622)
+
+### Estructura de un proyecto Flutter
+
+[Estructura de un proyecto Flutter](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fd4f2ead7b0e7025d16e61d&lesson=5fd4f366e8f136025ed8e98c)
+
+### Explicación Código básico de una app en Flutter
+
+[Código básico App Flutter](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fd4f2ead7b0e7025d16e61d&lesson=5fd4f390d7b0e7025d16e624)
+
+
