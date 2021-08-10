@@ -1,1 +1,25 @@
-test
+# Flutter Introduction
+## Primeros pasos con Flutter
+
+### Creando un proyecto con Android Studio
+
+-Aquí veremos cómo crear un proyecto desde Android Studio, vamos a tener explicación de cómo nombrar el package, así como selección de lenguaje tanto para Android como para iOS.
+
+
+[https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fd4f2ead7b0e7025d16e61d&lesson=5fd4f305d7b0e7025d16e61e](Creando proyecto con Android Studio)
+
+### Creando un proyecto con Visual Studio Code
+
+[Flutter con Visual Studio Code](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fd4f2ead7b0e7025d16e61d&lesson=5fd4f31bd7b0e7025d16e620)
+
+### Creando un proyecto con línea de comandos
+
+-Abrimos terminal y navegamos al directorio donde queremos crear el proyecto. 
+-**Tip**. Podemos arrastar la carpeta en donde queremos crear el proyecto al terminal para facilitar y agilizar la navegación al directorio que quremos usar para la creación del proyecto.
+
+--Usamos el comando:
+`flutter create "nombre del proyecto"`
+--Para especificar el lenguaje para Android e iOS, así como el soporte para windows 10, así como el package name o el bundleId ejecutamos el siguiente comando:
+`flutter create -i swift -a java --androidx --org=app.meedu hello_world`
+
+[Proyecto con línea de comandos](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fd4f2ead7b0e7025d16e61d&lesson=5fd4f334d7b0e7025d16e622)
