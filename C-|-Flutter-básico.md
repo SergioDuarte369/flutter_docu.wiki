@@ -111,3 +111,15 @@ Ejemplos Checkbox, Button.
 
 [Teorías de Widgets](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=60021385d7b0e7025d16f0e3)
 
+### StateFulWidget
+[StatefulWidget](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=60035d00e8f136025ed8f485)
+
+-Dentro de StatefulWidget, no solemos usar final en las variables. Debido a que estas suelen ser mutables.
+-Es recomendable crear las variables usando el tipo de dato(String, int, double). Esto es mejor que usar var para crear las variables.
+
+-Los StatefulWidget están formados por dos clases. La primera debe extender de StatefulWidget y debe sobreescribir el método createState y debe retornar una instancia de State.
+ 
+La segunda clase debe extender de State y será el estado de nuestro statefulWidget. Debe sobreescribir el método build que retornará nuestro widget para construir nuestra aplicación. 
+Dentro de esta clase podemos tener las propiedades que van a simbolizar el estado de nuestro statefulWidget. También podemos tener métodos que modifiquen el valor del estado y que llamando a setState o con otros formas volverá a renderizar nuestra vista.
+
+
