@@ -19,5 +19,16 @@
 
 ### Cómo generar un apk 
 
-Generar un apk usando Android Studio.
+Generar un apk usando Android Studio y VScode.
 [apk con Android Studio](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=604f6b80e8f136025ed90a01&lesson=604fb99ce8f136025ed90a5a)
+
+-Firmando una aplicación para poder subirla a GooglePlay.
+[Firmando aplicación](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=604f6b80e8f136025ed90a01&lesson=604fb9a2e8f136025ed90a5c)
+
+-Cambiando el icono en Android.
+[Cambiar icono en Android](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=604f6b80e8f136025ed90a01&lesson=604fb9c4e8f136025ed90a5e)
+
+--Programas online para generar iconos.
+[Icon launcher](https://romannurik.github.io/AndroidAssetStudio/icons-launcher.html#foreground.type=clipart&foreground.clipart=android&foreground.space.trim=1&foreground.space.pad=0.25&foreColor=rgba(96%2C%20125%2C%20139%2C%200)&backColor=rgb(68%2C%20138%2C%20255)&crop=0&backgroundShape=square&effects=none&name=ic_launcher)
+
+
