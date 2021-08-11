@@ -96,3 +96,18 @@
 
 -Creamos nuestros Widgets reutilizables, creandolos en un archivo separado, dándoles todo lo necesario para después importalos en donde queremos usarlos y podemos pasar los parámetros que deseamos. Esto sería similar a crear componentes en React. 
 
+### Teoría de Widgets
+En flutter tenemos **StatelessWidget **y **StatefullWidget**
+
+-Los StatelessWidgets son Widgets sin estado, deben tener todas las propiedades final, consumen menos recursos que los StatefullWidgets, ya que sólo se usan para mostrar elementos. Si queremos cambiar cómo se visualizan los elementos tenemos que hacerlo desde la declaración del Widget.
+
+Ejemplos de este tipo de widgets. Text,Row, Column y Container.
+
+-Los StatefullWidgets son widgets que tienen un estado y un ciclo de vida. El estado puede cambiar durante el ciclo de vida de un widget. El estado practicamente define el comportamiento y la apariencia del Widget. Por ejemplo la app de ejemplo de Flutter, donde tenemos un botón que cambiar el estado de la pantalla. Cuando el estado del Widget se asociado con un contexto, el estado es considerado como mounted o montado.
+
+El contexto le dice a Flutter en qué parte del arbol de Widget se encuentra nuestro Widget, de esta forma sabe dónde renderizarlo. También nos permite conocer el padre de un Widget, saber si fue renderizado, navegar entre pantallas, mostrar diálogos o acceder a la configuración del widget principal o MyApp desde cualquier otro Widget. Cada Widget en Flutter tiene su propio contexto, ver imagen de Widget tree en Flutter. 
+
+Ejemplos Checkbox, Button.
+
+[Teorías de Widgets](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=60021385d7b0e7025d16f0e3)
+
