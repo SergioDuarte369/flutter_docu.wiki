@@ -127,6 +127,16 @@ Dentro de esta clase podemos tener las propiedades que van a simbolizar el estad
 
 [Trabajando con ciclo de vida y valores iniciales ](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=60035d18e8f136025ed8f489)
 
+-Podemos acceder a variables dentro de nuestro Widget usando widget.variable. Así podemos acceder a ciertas variables que tenemos en Statefulwidget desde nuestro state. Para acceder a widget. tengo que estar dentro de una función. No puedo acceder a widget. desde fuera de una función de alguna de las dos clases por las que está formada un StatefulWidget.
+
+-Cada vez que modifamos algo dentro del método build se modifica la vista. Esto hace que se vuelva a renderizar la aplicación tomando los nuevos cambios.  
+
+### Explorando algunos métodos del ciclo de vida de StatefulWidget. 
+-Trabjando con actualizaciones de vistas con condiciones sobre el Widget viejo
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=60035d1fe8f136025ed8f48b)
+
+
+
 
 
 
