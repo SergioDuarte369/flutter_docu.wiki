@@ -122,4 +122,10 @@ Ejemplos Checkbox, Button.
 La segunda clase debe extender de State y será el estado de nuestro statefulWidget. Debe sobreescribir el método build que retornará nuestro widget para construir nuestra aplicación. 
 Dentro de esta clase podemos tener las propiedades que van a simbolizar el estado de nuestro statefulWidget. También podemos tener métodos que modifiquen el valor del estado y que llamando a setState o con otros formas volverá a renderizar nuestra vista.
 
+--Modificando color de fondo pantalla, en funcíon de la pantalla que está activa.
+[Ejercicio color fondo en función de pantalla activa](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=60035d10e8f136025ed8f487)
+
+
+
+
 
