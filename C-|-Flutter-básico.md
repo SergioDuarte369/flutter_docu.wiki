@@ -78,3 +78,13 @@
 --Usando paquetes de terceros para iconos en Flutter
 [Iconos 2](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=6001f76ed7b0e7025d16f0dd)
 
+### Widget Stack
+[Stack](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=6001fea1e8f136025ed8f438)
+
+### Widget Spacer y Expanded
+[Spacer y Expanded](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=6002020de8f136025ed8f43c)
+-Spacer nos ayuda a dar espacion entre widget, este widget dará el máximo de espacio posible entre los widgets entre los que coloquemos el Widget Spacer
+-Expanded es usado para que un Widget ocupe el máximo de espacio posible. El widget que usamos como child en Expanded ocupará el máximo de espacio posible.
+
+
+
