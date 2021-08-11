@@ -135,6 +135,16 @@ Dentro de esta clase podemos tener las propiedades que van a simbolizar el estad
 -Trabjando con actualizaciones de vistas con condiciones sobre el Widget viejo
 [link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=60035d1fe8f136025ed8f48b)
 
+-Creando un cronómetro en nuestro statefulwidget
+-Trabajando con formatos para el widget Duration
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=60035d28e8f136025ed8f48d)
+
+### Imágenes en Flutter
+-ImageNetwork
+[imagenes de internet](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=60037fe2e8f136025ed8f491)
+
+-Image
+[imagenes desde nuestro escritorio](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=60037fe7e8f136025ed8f493)
 
 
 
