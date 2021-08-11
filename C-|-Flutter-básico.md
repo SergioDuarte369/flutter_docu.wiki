@@ -43,5 +43,14 @@
 
 [Entrypoints y Breakpoints](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5fd4f2ead7b0e7025d16e61d&lesson=5fd4f3a7d7b0e7025d16e626)
 
+# Layout en Flutter
+-Para instalar dependencias lo hacemos usando la página pub.dev [pub.dev](https://pub.dev/)
+
+### Widget Scaffold
+-El widget Scaffold defina la forma genérica de una pantalla creada con el estilo Material. Así como tiene integradas todas las partes necesarias para crear una pantalla. AppBar, body, BottomNavigationBar.
+[Scaffold](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=6001b749e8f136025ed8f42e)
+
+
+
 
 
