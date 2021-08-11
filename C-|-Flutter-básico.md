@@ -1,6 +1,9 @@
 # Flutter Introduction
 ## Primeros pasos con Flutter
 
+### Códigos Fuentes
+[Código fuente desde cero](https://github.com/darwin-morocho/curso-flutter-desde-cero-2021)
+
 ### Creando un proyecto con Android Studio
 
 -Aquí veremos cómo crear un proyecto desde Android Studio, vamos a tener explicación de cómo nombrar el package, así como selección de lenguaje tanto para Android como para iOS.
@@ -50,7 +53,28 @@
 -El widget Scaffold defina la forma genérica de una pantalla creada con el estilo Material. Así como tiene integradas todas las partes necesarias para crear una pantalla. AppBar, body, BottomNavigationBar.
 [Scaffold](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=6001b749e8f136025ed8f42e)
 
+### Widget Tree
+[Widget Tree](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=6001b772d7b0e7025d16f0ba)
 
+### Widget Text
+[Widget Text ](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=6001bdc1d7b0e7025d16f0c5)
 
+### Widget Container
+[Widget Container](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=6001be06e8f136025ed8f432)
 
+### Widget Row 
+[Widdget Row](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=6001bdfbe8f136025ed8f430)
+
+### Widget Column
+[Widget Column](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=6001be4dd7b0e7025d16f0c7)
+
+### Widget SafeArea
+-Nos ayuda a evitar que el contenido quede detrás del notch o de ciertas partes que pueden hacer que no se vea el contenido correctamente o que ciertas partes del contenido no se vean entero
+[Widget Safearea](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=6001be59d7b0e7025d16f0c9)
+
+### Iconos
+[Iconos](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=6001f455e8f136025ed8f434)
+
+--Usando paquetes de terceros para iconos en Flutter
+[Iconos 2](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=6001f76ed7b0e7025d16f0dd)
 
