@@ -91,4 +91,8 @@
 
 -Cuando trabajamos con botones, podemos usar los botones de Material, de Cupertino o crear nuestros propios botones.
 
+## Widgets Reutilizables
+[Creando Widgets Reutilizables](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=6002135dd7b0e7025d16f0e1)
+
+-Creamos nuestros Widgets reutilizables, creandolos en un archivo separado, dándoles todo lo necesario para después importalos en donde queremos usarlos y podemos pasar los parámetros que deseamos. Esto sería similar a crear componentes en React. 
 
