@@ -125,6 +125,7 @@ Dentro de esta clase podemos tener las propiedades que van a simbolizar el estad
 --Modificando color de fondo pantalla, en funcíon de la pantalla que está activa.
 [Ejercicio color fondo en función de pantalla activa](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=60035d10e8f136025ed8f487)
 
+[Trabajando con ciclo de vida y valores iniciales ](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=60035d18e8f136025ed8f489)
 
 
 
