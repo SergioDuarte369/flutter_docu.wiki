@@ -187,6 +187,16 @@ Dentro de esta clase podemos tener las propiedades que van a simbolizar el estad
 
 -Los ListView por defecto se van a mostrar por debajo de nuestro status bar, aunque no esté dentro de un SafeArea. para evitar esto, podemos modificar la propiedad padding y ponerla en 0. Aunque normalmente no se modifica esta propiedad del widget
 
+###GridView
+[GridView](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=600732dde8f136025ed8f659)
+
+-GridView nos sirve para crear elementos en grilla. LA forma más sencilla de usar GridView en con .count.
+
+-Para trabajar con gran cantidad de elementos tenemos que usar GridView.builder esto al igual que con ListView nos ayuda a trabajar de forma más sencilla con gran cantidad de elementos
+
+## Navegación y Dialogos
+
+
 
 
 
