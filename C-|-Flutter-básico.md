@@ -271,5 +271,7 @@ Esto será creado para asignar el nombre a cada una de las rutas. Después en pa
 -Para navegar sin context, tenemos que crear un archivo router.dart, vamos a crearla como un singleton es una clase que sólo puede ser instanciada dentro de la misma clase, esto nos garantiza que sólo tenemos una instancia de esta a lo largo de toda nuestra aplicación. Al hacer esto siempre tenemos la misma variable cuando la llamamos en lugar de tener una nueva instancia cada vez que lo llamamos. **Ver video.**
 
 
+### Alert Dialog
+[Alert Dialog](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60073368d7b0e7025d16f28f&lesson=6007510cd7b0e7025d16f29b)
 
 
