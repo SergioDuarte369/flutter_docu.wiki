@@ -146,7 +146,12 @@ Dentro de esta clase podemos tener las propiedades que van a simbolizar el estad
 -Image
 [imagenes desde nuestro escritorio](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=60037fe7e8f136025ed8f493)
 
+-Cuando agregramos archivos en pubspec.yaml, por ejemplo en el caso de los assets, tenemos que detener el proyecto y volverlo a ejecutar
 
+### Trabajando con Imágenes en caché
+[Imágenes en caché](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=60037fecd7b0e7025d16f11c)
+
+-image.network sólo es recomendado usarlo para imágenes pequeñas
 
 
 
