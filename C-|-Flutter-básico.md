@@ -249,10 +249,19 @@ Dentro de esta clase podemos tener las propiedades que van a simbolizar el estad
 
 -Al crear este archivo si sabemos el valor que le vamos a dar a nuestra variable de rutas, en caso de saberlo, es mejor usar const, en lugar de final, ya que esto nos ayuda a mejorar el rendimiento de nuestra aplicación. En esta caso usamos const al saber el valor de antemano, final calcula el valor en timepo de ejecución. Por el contrario const lo hace en el tiempo de compilación, esto nos ayuda a tener que calcular este datos en ejecución cuando realmente ya sabemos el valor que va a tener. La mejora del rendimiento proviene de que cuando vamos a ejecutar el código previamente se ha compilado, al usar valores const y asignar su valor en compilación ahorra realizar operaciones posteriormente en tiempo de ejecución, esto supone una mejora en el rendimiento de la aplicación.
 
+-Creamos también un archivo dentro de la carpeta de rutas pages.dart además de routes.dart. Ambos archivos estarán formados por clases abstractas. para evitar que se puedan instanciar y van a tener el contenido necesario para la navegación en nuestra aplicación. 
 
+-El archivo routes.dart va a estar formado por static const String variable = "/nombre ruta";
+Esto será creado para asignar el nombre a cada una de las rutas. Después en pages, vamos a relacionar el nombre de las rutas con el contenido que vamos a mostrar en cada una de estas.
 
+-En pages.dart vamos a tener una clase abstracta llamada pages compuesta por un static Map routes que va a contener el nombre de cada ruta, con el Widget o contenido que va a devolver cada una de estas rutas al ser llamada. 
 
+-Después para realizar la navegación. Usaremos NAvigator.pushNamed(context,newRouteName)
 
+### Initial Route
+[initialRoute](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60073368d7b0e7025d16f28f&lesson=600750dce8f136025ed8f678)
+
+-Cuando estamos usando namedRoutes en main dentro de return MaterialApp, cuando usamos namedRoutes en lugar de usar home:, es recomendable usar initialRoute y pasarle la ruta que queremos que sea la ruta inicial de nuestra aplicación.
 
 
 
