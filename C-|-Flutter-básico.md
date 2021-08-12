@@ -185,6 +185,9 @@ Dentro de esta clase podemos tener las propiedades que van a simbolizar el estad
 
 -Cuando tengamos un listView horizontal, tenemos que delimitar al altura que va a tener, en caso de no tenerlo vamos a tener un fallo. Si usamos Widget como SafeArea va a tomar todo el espacio que pueda. Al delimitar la altura podemos dar el tamaño que deseamos.
 
+-Los ListView por defecto se van a mostrar por debajo de nuestro status bar, aunque no esté dentro de un SafeArea. para evitar esto, podemos modificar la propiedad padding y ponerla en 0. Aunque normalmente no se modifica esta propiedad del widget
+
+
 
 
 
