@@ -212,6 +212,41 @@ Dentro de esta clase podemos tener las propiedades que van a simbolizar el estad
 ### Retornar datos de una página
 [Pasar y retornar datos de una página](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60073368d7b0e7025d16f28f&lesson=6007446fd7b0e7025d16f293)
 
+-Navigator.push retorna un dato de tipo Future<t>, esto significa que podemos usar async await al hacer llamada a  las rutas push para poder usar await para ejecutar el código en un cierto orden deseado.
+
+-En Navigator.pop también podemos pasar como segundo parámetro algún dato que deseemos. 
+
+-También podemos especificar el tipo de datos que vamos a retornar. Para hacer esto tenemos especificar en Navigator.push<String>. Para esto tendremos que especificar en todos los lugares necesarios el tipo de retorno para evitar errores.
+
+### Widget WillPopScope
+[WillPopScope](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60073368d7b0e7025d16f28f&lesson=600748e0d7b0e7025d16f297)
+
+-Por defecto en iOS el gesto de regresar a la pantalla anterior deslizando a la izquierda está deshabilitido. Es decir el parámetro onWillPop de WillPopScope está false por defecto.
+
+-Este widget es muy util para bloquear un diálogo o dar tocar en un botón para regresar y que sólo pueda regresar después de aceptar o cancelar un formulario. Usando este widget puedo detectar cuando el usuario toca en volver atrás para poder llevar a cabo ciertas acciones antes de llegar a la pantalla anterior o mientras que navega hacia la pantalla anterior.
+
+### Navigator pushAndRemoveUntil
+[Navigator pushAndRemoveUntil](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60073368d7b0e7025d16f28f&lesson=60691082d7b0e7025d17115d)
+
+-Cuando usamos pushAndRemoveUntil, lo que estamos haciendo es navegar a una página y eliminando todas las páginas anteriores del stack de navegación.
+
+-En caso que queramos que no se elimine una página en concreto de el stack de navegación no elimine esa página en concreto. 
+
+### Navigator PopUntil
+[Navigator PopUntil](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60073368d7b0e7025d16f28f&lesson=60074c13e8f136025ed8f670)
+
+-Esto eliminará todas las páginas del historial de navegación a excepción de las que le indiquemos que no lo haga
+
+### Navigator pushNamed
+[Navigator pushNamed](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60073368d7b0e7025d16f28f&lesson=60074c29e8f136025ed8f672)
+
+-Aquí vamos a navegar utilizando los nombres de las rutas. Para esto tenemos que crear en nuestro main en MaterialApp, las routes para crear las rutas de navegación de nuestra aplicación. Aquí vamos a definir el nombre de la ruta y vamos a retornar una instancia de un Widget para cada nombre de la ruta, de esta manera estamos haciendo la asociación de un nombre con un Widget para la navegación en nuestra aplicación.
+
+-Después para navegar a ciertas rutas en nuestra aplicación tenemos que usar Navigator.pushNamed(context, route); - En route vamos a pasar el nombre de la ruta
+
+
+
+
 
 
 
