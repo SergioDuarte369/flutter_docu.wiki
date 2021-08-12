@@ -153,5 +153,35 @@ Dentro de esta clase podemos tener las propiedades que van a simbolizar el estad
 
 -image.network sólo es recomendado usarlo para imágenes pequeñas
 
+-Al usar cached.image la primera vez tarda lo mismo que image.network, cuando cargamos las siguientes veces, es mucho más rápido ya que la imagen se encuentra ya en cache
+
+### SingleChildScrollView
+-ESto nos ayuda a hacer scroll en la pantalla, nos ayuda a evitar errores de overflow. ESto es util por ejemplo en formularios para poder mostrar varios campos de texto.
+
+-SingleChildScrollView debe estar dentro de una zona delimitadora. Si por ejemplo lo tenemos dentro de un column, no sabrá la zona limitadora y esto provocará un fallo de overflow, para evitar esto podemos dar una altura a nuestro column para evitar este error. También podemos envolver nuestro singleChildscrollView en un Expanded. TAmbién podemos usar un Container con una altura determinada que delimite la zona del singleChildScrollView. También podemos tenerlo dentro un SafeArea lo que mostrará toda la parte posible de la pantalla. 
+
+
+-SingleChildScrollView tiene diferentes propiedades que nos permiten determinar la dirección del scroll
+
+[SingleChildScrollView](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=6006fe4de8f136025ed8f640)
+
+
+### ListView 
+[ListView](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=60070317d7b0e7025d16f275)
+
+-Anteriomente usando list.generate, nos dimos cuenta de que perjudicaba el funcionamiento de la aplicación al cargar gran cantidad de elementos. Para mejorar el rendimiento Flutter nos proveé otro Widget para mejorarlo.
+
+-Listview nos ayuda a trabajar con listas de una forma más eficiente. Listview debe ser usado cuando voy a trabajar con gran cantidad de elementos. 
+
+-La forma más basica de un ListView es usar tan sólo ListView. Para trabajar con gran cantidad de elementos debemos usar ListView.builder, esta es la forma indicada para trabajar con gran cantidad de elementos.
+
+-ListView.builder unicamente carga los elementos que tenemos en pantalla, los demás están en memoria y sólamente van a ser renderizados en el momento necesario. Esto nos proporciona una gran mejora en el rendimiento de nuestra aplicación.
+
+-Dentro de ListView.builder tenemos propiedad como itemExtent que nos permiten mejorar el rendimiento del scroll, ya que nos permite dar la altura de cada elemento y esto permite ahorrar recursos al dispositivo al no tener que calcular la altura, esto sólo nos sirve cuando la altura de cada elemento es igual, en caso de tener una altura dinámica, no podemos usar esta propiedad
+
+
+-Midiendo el rendimiento de listview.builder vs listView
+[ListView builder](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=600732cde8f136025ed8f657)
+
 
 
