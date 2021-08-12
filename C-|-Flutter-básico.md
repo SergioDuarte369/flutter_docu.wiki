@@ -242,7 +242,13 @@ Dentro de esta clase podemos tener las propiedades que van a simbolizar el estad
 
 -Aquí vamos a navegar utilizando los nombres de las rutas. Para esto tenemos que crear en nuestro main en MaterialApp, las routes para crear las rutas de navegación de nuestra aplicación. Aquí vamos a definir el nombre de la ruta y vamos a retornar una instancia de un Widget para cada nombre de la ruta, de esta manera estamos haciendo la asociación de un nombre con un Widget para la navegación en nuestra aplicación.
 
--Después para navegar a ciertas rutas en nuestra aplicación tenemos que usar Navigator.pushNamed(context, route); - En route vamos a pasar el nombre de la ruta
+-Después para navegar a ciertas rutas en nuestra aplicación tenemos que usar Navigator.pushNamed(context, route); - En route vamos a pasar el nombre de la ruta como la hemos definido en main.
+
+--Para mejorar la navegación y nuestro código es mejor crear un archivo para crear todos los nombres de nuestras rutas, así como su asociación con los Widgets que vamos a mostrar.
+[Navigator pushNamed, archivo para rutas](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60073368d7b0e7025d16f28f&lesson=600750b4e8f136025ed8f676)
+
+-Al crear este archivo si sabemos el valor que le vamos a dar a nuestra variable de rutas, en caso de saberlo, es mejor usar const, en lugar de final, ya que esto nos ayuda a mejorar el rendimiento de nuestra aplicación. En esta caso usamos const al saber el valor de antemano, final calcula el valor en timepo de ejecución. Por el contrario const lo hace en el tiempo de compilación, esto nos ayuda a tener que calcular este datos en ejecución cuando realmente ya sabemos el valor que va a tener. La mejora del rendimiento proviene de que cuando vamos a ejecutar el código previamente se ha compilado, al usar valores const y asignar su valor en compilación ahorra realizar operaciones posteriormente en tiempo de ejecución, esto supone una mejora en el rendimiento de la aplicación.
+
 
 
 
