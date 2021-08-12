@@ -183,5 +183,9 @@ Dentro de esta clase podemos tener las propiedades que van a simbolizar el estad
 -Midiendo el rendimiento de listview.builder vs listView
 [ListView builder](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6001b72fe8f136025ed8f42d&lesson=600732cde8f136025ed8f657)
 
+-Cuando tengamos un listView horizontal, tenemos que delimitar al altura que va a tener, en caso de no tenerlo vamos a tener un fallo. Si usamos Widget como SafeArea va a tomar todo el espacio que pueda. Al delimitar la altura podemos dar el tamaño que deseamos.
+
+
+
 
 
