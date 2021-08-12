@@ -274,4 +274,11 @@ Esto será creado para asignar el nombre a cada una de las rutas. Después en pa
 ### Alert Dialog
 [Alert Dialog](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60073368d7b0e7025d16f28f&lesson=6007510cd7b0e7025d16f29b)
 
+###ListTile 
+-Es un Widget muy util para trabajarlo con ListView ya que es una especie de botón que incluye un título
+[ListTile](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60073368d7b0e7025d16f28f&lesson=6007510cd7b0e7025d16f29b)
 
+-En lugar de usar showDialog, usamos AlertDialog o CupertinoDialog, ya que estos Widgets vienen con propiedades para poder aplicar estilo de forma más fácil.
+
+### CupertinoAlertDialog
+[CupertinoAlertDialog](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60073368d7b0e7025d16f28f&lesson=60075119e8f136025ed8f67a)
