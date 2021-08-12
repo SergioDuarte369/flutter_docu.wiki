@@ -196,7 +196,21 @@ Dentro de esta clase podemos tener las propiedades que van a simbolizar el estad
 
 ## Navegación y Dialogos
 
+### Navigator push
+-Importante el vídeo del enlace para entender bien cómo funciona la navegación en Flutter
+[Navigator push](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60073368d7b0e7025d16f28f&lesson=60074422e8f136025ed8f66a)
 
+### Navigator pushReplacement y Navigator pop
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60073368d7b0e7025d16f28f&lesson=6007444fe8f136025ed8f66c)
+
+-Cuando usamos pushReplacement, esto hace que al navegar a otra página se remplace la ruta actual por la ruta a la que vamos a navegar, esto es util en caso donde queremos evitar que el usuario vuelva atrás.
+
+-Para volver a la ruta anterior usamos la clase Navigator.pop, esto elimina la página actual del stack y volvemos atrás
+
+-Si usamos Navigator.canPop, esto retorna true cuando tenemos al menos dos páginas en el historial. Si no hay al menos dos páginas no volverá atrás. Esto sirve para evitar errores cuando navegamos usando pushReplacement y después forzamos a volver atrás, esto nos devolverá una pantalla negra, ya que el stack de páginas no tiene qué renderizar.
+
+### Retornar datos de una página
+[Pasar y retornar datos de una página](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60073368d7b0e7025d16f28f&lesson=6007446fd7b0e7025d16f293)
 
 
 
