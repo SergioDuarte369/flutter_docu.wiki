@@ -322,5 +322,14 @@ Este Widget es un tipo de alerta que nos proporciona diversas opciones para eleg
 -Para cambiar una tecla de enviar o pasar al siguiente textField. Usanos textInputAction: TextInputAction.next, .go, de esta forma podemos cambiar el nombre de la tecla para que se ajuste más a lo que estamos trabajando en ese textField en concreto. 
 
 
+-Vamos a trabajar guardando datos de los campos de texto. Tenemos que usar un StatefulWidget
+
+[TextField  2](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6022cd62e8f136025ed8fe62&lesson=6022cda0e8f136025ed8fe65)
+
+-Después para asignar el valor del campo de texto a la variable de nuestro statefulWidget, en el método onChanged de nuestro Textfield, igualamos el nombre del parámetro de este método a la variable que hemos creado en nuestro statefulWidget. Por ejemplo:
+_password es el nombre de la variable privada que tenemos en nuesttro statefulwidget
+`onChanged: (String text){`
+`_password  = text;`
+`}`
 
 
