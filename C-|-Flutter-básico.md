@@ -332,4 +332,12 @@ _password es el nombre de la variable privada que tenemos en nuesttro statefulwi
 `_password  = text;`
 `}`
 
+-Después en un botón, usamos la opción de onPressed para enviar una función que va a ser la encargada de mandar los datos que tenemos dentro de nuestro TextField. En un primer momento para probar podemos hacerlo con print que muestren el contenido de los campos de texto al tocar en submit.
+
+-Para mejorar nuestros TextField, en los campos de texto usamos decoration: InputDecoration(), y usamos las propiedades de este para decorar los campos de texto. Dentro de InputDecoration podemos establecer un mensaje como label que será mostrado para ayudarnos en el campo de texto para identificar lo que tenemos que completar en este campo. Dar padding, cambiar el tipo del borde, también podemos pasar suffix-Icon para mostrar iconos al final del campo de texto, podemos mostrar un texto de ayuda con hintText.
+
+-Para poder cambiar el estilo de una página concreta, sin tener que cambiar el estilo de toda nuestra aplicación en el main, podemos usar el Widget Theme y envolver nuestro Widget con Theme, así podremos modificar el theme de esa página en concreto.
+
+
+
 
