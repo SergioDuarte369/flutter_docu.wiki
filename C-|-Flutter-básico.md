@@ -282,3 +282,34 @@ Esto será creado para asignar el nombre a cada una de las rutas. Después en pa
 
 ### CupertinoAlertDialog
 [CupertinoAlertDialog](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60073368d7b0e7025d16f28f&lesson=60075119e8f136025ed8f67a)
+
+-El CupertinoAlertDialog, es un diálogo creado con el estilo de diseño cupertino de iOS.
+
+-Por defecto cuando tocas fuera del diálogo no se cierra, para tener este comportamineto tenemos que modificar la propiedad barrierDismissible: false. Para que nos deje realizar ese comportamiento.
+
+### CupertinoActionSheet
+Este Widget es un tipo de alerta que nos proporciona diversas opciones para elegir.
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60073368d7b0e7025d16f28f&lesson=60075146e8f136025ed8f67c)
+
+-Podemos usar filter: ImageFilter.blur(sigmaX:, SigmaY:), para difuminar alguna parte de nuestra diálogo, en este caso podemos difuminar las opciones del paso anterior para centrar la atención del usuario en el popup y las opciones que hemos mostrado.
+
+### ShowModalBottomSheet
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60073368d7b0e7025d16f28f&lesson=60075158d7b0e7025d16f29d)
+
+
+## Inputs
+### TextField
+[TextField - 1](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6022cd62e8f136025ed8fe62&lesson=6022cd81e8f136025ed8fe63)
+
+-Para minimizar el keyboard después de escribir, tenemos que envolver el Widget donde esté el TextField en un GestureDetector. Después dentro del método onTap, tenemos que usar FocusScope.of(context).unFocus();
+
+-Dentro del TextFiled, tenemos el método onChanged, aquí podemos hacer print para mostrar lo que estamos ingresando en el campo de texto en cada momento
+
+-Para cambiar el tipo de teclado que tenemos, usamos la propiedad keyboardType: TextInputType. , aquí le asignamos el tipo de dato que queremos para nuestro teclado.
+
+-Para desactivar el autocorrector para un campo de texto, usamos la propiedada autocorrect: false.
+
+-Para usar un campo que sólo sea de lectura. readOnly: true.
+
+-Para campos de texto con contraseñas. Usamos la propiedad obscureText: true.
+
