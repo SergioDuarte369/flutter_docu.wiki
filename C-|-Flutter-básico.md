@@ -313,3 +313,14 @@ Este Widget es un tipo de alerta que nos proporciona diversas opciones para eleg
 
 -Para campos de texto con contraseñas. Usamos la propiedad obscureText: true.
 
+-Para no mostrar algún carácter, usamos obscuringCharacter; "Aquí pasamos los caracteres que queremos oscurecer".
+
+-Para fijar un máximo de líneas para nuestro campos de texto. maxLines: 3. Si aquí pasamos null, la altura del elemento se va calculando dinámicamente.
+
+-Para cambiar el color del teclado de claro o oscuro. keyboardAppearance: Brightness.dark
+
+-Para cambiar una tecla de enviar o pasar al siguiente textField. Usanos textInputAction: TextInputAction.next, .go, de esta forma podemos cambiar el nombre de la tecla para que se ajuste más a lo que estamos trabajando en ese textField en concreto. 
+
+
+
+
