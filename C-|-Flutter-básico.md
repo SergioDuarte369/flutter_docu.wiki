@@ -431,6 +431,17 @@ _password es el nombre de la variable privada que tenemos en nuesttro statefulwi
 
 -También podemos definir un valor mínimo y un valor máximo. Crear divisiones con la propiedad divisions. Podemos crear un label, para tener una etiqueta que al mover el slider nos proporcione el valor deseado. Con activeColor podemos modificar el color del Slider.
 
+## Keys y datos genéricos.
+###Creando un diálogo de búsqueda.
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=602455fde8f136025ed8ff48&lesson=6024566ce8f136025ed8ff49)
+
+--Vamos a crear un diálogo de búsqueda usando tipos genéricos para evitar tener que crear uno distinto para cada tipo de dato.
+
+### Generic types
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=602455fde8f136025ed8ff48&lesson=6024568ce8f136025ed8ff4b)
+
+-Vamos a crear nuestra clase con datos de tipo genérico para evitar los errores al trabajar con un tipo de dato o los inconvenientes de trabajar con dynamic.
+
 
 
 
