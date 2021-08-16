@@ -338,6 +338,17 @@ _password es el nombre de la variable privada que tenemos en nuesttro statefulwi
 
 -Para poder cambiar el estilo de una página concreta, sin tener que cambiar el estilo de toda nuestra aplicación en el main, podemos usar el Widget Theme y envolver nuestro Widget con Theme, así podremos modificar el theme de esa página en concreto.
 
+--Aunque no es recomendable trabajar con Theme, es mejor convertir el componente en un statefulWidget y después trabajar todo el estilo y todos los aspectos que deseemos en ese componente, después lo agregaremos a nuestra aplicación.
+
+### TextField - Convirtiendo un TextField a StatefulWidget para añadir más personalización
+
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6022cd62e8f136025ed8fe62&lesson=6022cdaae8f136025ed8fe67)
+
+-Dentro de TextFiled, tengo la propiedad decoration : InputDecoration. Aquí puedo pasar diferentes propriedades para modificar el estilo y el texto de ayuda que vamos a mostrar en nuestro textField. Aquí también puedo modificar el tipo de borde que vamos a usar o incluso no mostrar ningún tipo de borde.
+
+
+
+
 
 
 
