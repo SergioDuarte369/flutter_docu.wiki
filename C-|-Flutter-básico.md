@@ -421,3 +421,16 @@ _password es el nombre de la variable privada que tenemos en nuesttro statefulwi
 
 -Diferencia entre usar <void> en una función y usar Future<void>. Si necesitamos ejecutar el código después en algún otro lugar usando async, tenemos que crear la función o método como Future<void> en caso de no tener que hacer, nos basta con usar void.
 
+### Time Pickers
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6022cd62e8f136025ed8fe62&lesson=60243c30e8f136025ed8ff40)
+
+### Slider
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6022cd62e8f136025ed8fe62&lesson=60243d19d7b0e7025d16fc05)
+
+--para el value, tenemos que crear una variable o propiedad double. Para onChanged tenemos que ajustar el valor al nuevo valor, eso podemos hacerlo con setState en el onChanged.
+
+-También podemos definir un valor mínimo y un valor máximo. Crear divisiones con la propiedad divisions. Podemos crear un label, para tener una etiqueta que al mover el slider nos proporcione el valor deseado. Con activeColor podemos modificar el color del Slider.
+
+
+
+
