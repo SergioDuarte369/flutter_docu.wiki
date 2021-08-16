@@ -381,3 +381,5 @@ _password es el nombre de la variable privada que tenemos en nuesttro statefulwi
 
 ### Trabajando con list de checkbox
 [link - Trabajando con una lista de Checkbox](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6022cd62e8f136025ed8fe62&lesson=6023122ce8f136025ed8fe82)
+
+
