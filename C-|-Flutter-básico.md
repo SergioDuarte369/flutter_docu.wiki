@@ -346,6 +346,10 @@ _password es el nombre de la variable privada que tenemos en nuesttro statefulwi
 
 -Dentro de TextFiled, tengo la propiedad decoration : InputDecoration. Aquí puedo pasar diferentes propriedades para modificar el estilo y el texto de ayuda que vamos a mostrar en nuestro textField. Aquí también puedo modificar el tipo de borde que vamos a usar o incluso no mostrar ningún tipo de borde.
 
+--Cuando hemos creado nuestro componente en un archivo aparte con un StatefulWidget, ahora reemplazamos en TextField que usábamos por nuestro componente.
+
+
+
 
 
 
