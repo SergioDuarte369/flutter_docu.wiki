@@ -372,6 +372,12 @@ _password es el nombre de la variable privada que tenemos en nuesttro statefulwi
 --Aquí hemos usado textEditingController y FocusNode con nuestro TextField
 
 
+### CheckBox
+[checkbox 1](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6022cd62e8f136025ed8fe62&lesson=60231213e8f136025ed8fe80)
 
+-Dentro de Checkbox, en onChanged tenemos que actuzalir el state cada vez que tocamos en el checkbox, para esto tenemos que hacer setState cambiando el valor de nuestro tipo de dato en el checkbox.
 
+-Dentro de checkbox, podemos usar la propiedad materialTapTagetSize y hay podemos realizar cambios para cambiar la posición de este. También podemos envolver nuestro checkbox en un SizedBox y así podemos jugar mejor con las dimensiones y la posición que le vamos a asignar.
 
+### Trabajando con list de checkbox
+[link - Trabajando con una lista de Checkbox](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6022cd62e8f136025ed8fe62&lesson=6023122ce8f136025ed8fe82)
