@@ -382,4 +382,26 @@ _password es el nombre de la variable privada que tenemos en nuesttro statefulwi
 ### Trabajando con list de checkbox
 [link - Trabajando con una lista de Checkbox](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6022cd62e8f136025ed8fe62&lesson=6023122ce8f136025ed8fe82)
 
+--Aquí vamos a usar map para iterar en una lista accediendo a los datos que nos interesan. Después de iterar usando map, tenemos que usar .toList()
+
+--Map no nos permite iterar usando el index, en caso de necesitar acceder a nuestro index, tenemos que user List.generate(). 
+
+### Trabajando con Checkbox 
+[link - checkbox 3](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6022cd62e8f136025ed8fe62&lesson=60231278d7b0e7025d16fafc)
+
+--Aquí en lugar de usar Row, también podemos usar CheckBoxListTile para trabajar con una lista de respuestas checkbox para nuestra pregunta. Usando este widget podemos alinear y mejorar nuestro checkbox de forma más fácil.
+
+--Usando controlAffinity podemos dar mejor estilo, incluso trabajar en función de la plataforma que estemos usando. 
+
+### Radio
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6022cd62e8f136025ed8fe62&lesson=60242b38e8f136025ed8ff14)
+
+### Switch
+[link - Switch](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6022cd62e8f136025ed8fe62&lesson=602438a8e8f136025ed8ff39)
+
+--Importante: Tanto en los checkbox, radio, y switch no podemos pasar en value datos de tipo null, ya que esto provocaría un fallo en nuestra aplicación. Para evitar esto tenemos que dar un valor a nuestras variables cuando creamos el valor de un checkbox, radio y switch.
+
+
+
+
 
