@@ -419,3 +419,5 @@ _password es el nombre de la variable privada que tenemos en nuesttro statefulwi
 
 -Esto nos va a mostar un diálogo que nos muestre un DatePicker
 
+-Diferencia entre usar <void> en una función y usar Future<void>. Si necesitamos ejecutar el código después en algún otro lugar usando async, tenemos que crear la función o método como Future<void> en caso de no tener que hacer, nos basta con usar void.
+
