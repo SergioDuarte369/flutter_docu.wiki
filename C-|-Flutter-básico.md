@@ -402,6 +402,18 @@ _password es el nombre de la variable privada que tenemos en nuesttro statefulwi
 --Importante: Tanto en los checkbox, radio, y switch no podemos pasar en value datos de tipo null, ya que esto provocaría un fallo en nuestra aplicación. Para evitar esto tenemos que dar un valor a nuestras variables cuando creamos el valor de un checkbox, radio y switch.
 
 
+### DropdwnButton
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6022cd62e8f136025ed8fe62&lesson=60243b1fd7b0e7025d16fc03)
+
+-Aquí necesitamos una lista para pasar a nuestro parámetro items dentro de DropDownButton.
+
+-Vamos a retornar un Widget de tipo DropDownMenuItem, para cada uno de los elementos de nuestro DropDownButton.
+
+-Podmeos usar tanto map al mi list, como List.generate para generar la lista de los elementos de mi DropDownButton
+
+### CalendarDatePicker
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6022cd62e8f136025ed8fe62&lesson=60243b43e8f136025ed8ff3b)
+
 
 
 
