@@ -9,3 +9,5 @@
 
 [link - 12:00](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6022cd62e8f136025ed8fe62&lesson=6022cdaae8f136025ed8fe67)
 
+## Creando una lista de preguntas a partir de una lista de estas para generar un juego quizz con preguntas y respuestas. 
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6022cd62e8f136025ed8fe62&lesson=6023122ce8f136025ed8fe82)
