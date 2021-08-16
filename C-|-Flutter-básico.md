@@ -348,6 +348,12 @@ _password es el nombre de la variable privada que tenemos en nuesttro statefulwi
 
 --Cuando hemos creado nuestro componente en un archivo aparte con un StatefulWidget, ahora reemplazamos en TextField que usábamos por nuestro componente.
 
+--Trabajamos con FocusNode para poder realizar acciones al tocar en un campo de texto o tocar fuera. También podemos ejecutar diferentes métodos de FocusNode para realizar diferentes acciones.
+
+--Usamos el operador ternario para cambiar el color del campo de texto en función de si el FocusNode está en este campo de texto o si no está en él.
+
+-Aquí también estamos mostrando y escondiendo la contraseña cuando tocamos el suffix icon en el TextField.
+
 
 
 
