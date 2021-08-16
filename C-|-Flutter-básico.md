@@ -354,6 +354,18 @@ _password es el nombre de la variable privada que tenemos en nuesttro statefulwi
 
 -Aquí también estamos mostrando y escondiendo la contraseña cuando tocamos el suffix icon en el TextField.
 
+### TextField 
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6022cd62e8f136025ed8fe62&lesson=6022cdafe8f136025ed8fe69)
+
+--Vamos a usar el parámetro TextEditingController para poder trabajar con datos para poder mostrarlos desde el momento que ejecuto nuestra aplicación. Flutter crea automáticamente un TextEditingController para el TextField. 
+
+--TEnemos que igualar nuestro TextEditingController al controller de nuestro TextField. 
+
+--Después en nuestro initState, tenemos que usar controller.text = y le vamos a dar el valor que queremos que muestre al cargar nuestra página.
+
+--EStos controllers tengo que deshecharlos en dispose.
+
+--También podemos addListener al controller, para escuchar nuestro campo de texto cada vez que hay un cambio dentro de este.
 
 
 
