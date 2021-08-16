@@ -367,8 +367,9 @@ _password es el nombre de la variable privada que tenemos en nuesttro statefulwi
 
 --También podemos addListener al controller, para escuchar nuestro campo de texto cada vez que hay un cambio dentro de este.
 
+-Hemos creado que cuando el campo de texto no sea de tipo contraseña, hemos añadido un icono para borrar el texto dentro de este.
 
-
+--Aquí hemos usado textEditingController y FocusNode con nuestro TextField
 
 
 
