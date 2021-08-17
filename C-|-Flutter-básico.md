@@ -626,5 +626,27 @@ return false;
 `})`
 `}`
 
+### El contexto y el Scaffold
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=603d0e1ce8f136025ed904d6&lesson=603d13b3d7b0e7025d170130)
 
+-Vamos a usar el Scaffold con el contexto para mostrar un Snackbar. Esto también puede ser usado para mostrar un Drawer con el Scaffold.
 
+`void showSnackBar(){`
+`final SnackBar snackbar = SnackBar(content:Text("Testing"))`
+`Scaffold.of(context).showSnackBar(snackbar);`
+`}`
+
+--Este código va a causar un problema en tiempo de ejecución. 
+
+-El contexto aquí es usado para acceder/buscar un Widget padre que contenga un Scaffold. Al buscar y ver que el padre no es de tipo Scaffold, esto va a provocar un error en tiempo de ejecución, y no encontrar un Scaffold como padre de dicho Widget.
+
+--Para solucionar esto podemos usar un Widget Builder, que nos va a ayudar a solucionar este problema. Para poder realizar esta operación podemos hacerlor dentro del Scaffold en `floatingActionButton : Builder(`
+`builder: (_) => FloatingActionButton(`
+`onPressed: () => this._showSnackBar(_)))`
+
+-La función showSnackbar contiene el siguiente código. De la siguiente forma vamos a abrir un SnackBar y también vamos a abrir el Drawer.
+`void showSnackBar(BuildContext context){`
+`final SnackBar snackbar = SnackBar(context: Text("hi"));`
+`Scaffold.of(context).showSnackBar(snackbar);`
+`Scaffold.of(context).openDrawer()`
+`}`
