@@ -470,4 +470,38 @@ _password es el nombre de la variable privada que tenemos en nuesttro statefulwi
 
 -Para conservar el estado tenemos el Key ValueKey. 
 
+### GlobalKey
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=602455fde8f136025ed8ff48&lesson=60247aa0e8f136025ed8ff63)
+
+--Cuando definimos Keys en nuestra aplicaciones, estos tienen que ser únicos, no se pueden duplicar el número.
+
+--ValueKey, aunque compartamos el mismo ValueKey en varios Widgets, esto mantiene el estado cuando el widget cambia de posición en una lista, pero si lo usamos en varios widgets distintos, no va a mantener el estado, para esto tenemos que user GlobalKey.
+
+-Cuando usamos un GlobalKey, podemos compartir el estado entre varios Widgets distintos pero del mismo tipo.
+
+-Cuando vamos a compartir el estado de un Widget con otro Widget, estos tienen que ser del mismo tipo.
+
+-Si usamos un ValueKey para conservar el estado dentro de una lista, tenemos que tener el ValueKey al nivel del elemento padre, para que pueda conservar el estado.
+
+-Esto anterior no aplica para los GlobalKeys, para estos, necesitamos que sean Widgets del mismo tipo, pero no es necesario que el Key, está al nivel del Widget padre o el Widget de mayor nivel. 
+
+-Para poder compartir entre modo Portrait y en modo Landscape cuando quiero añadir más elementos con diferentes interfaces  y para compartir datos entre estas, para esto puedo usar un GlobalKey.
+
+### GlobalKey 2
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=602455fde8f136025ed8ff48&lesson=60247aa9e8f136025ed8ff65)
+
+-Aquí vamos a usar diferentes tipos de interfaces para mostrar como trabajan los GlobalKeys. Vamos a usar un OrientationBuilder para poder mostrar diferentes tipos de Widgets en función de la orientación de la pantalla.
+
+-Para mantener el estado entre el modo vertical y el modo landscape. Esto es util para cuando estamos en una lista y rotamos la pantalla, en estos casos es deseable que se mantenga el estado, se mantenga el lugar por el que estaba en la lista. 
+
+[link - GlobalKey 3](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=602455fde8f136025ed8ff48&lesson=60247ab2e8f136025ed8ff67)
+
+-Vamos a acceder al estado de un StatefulWidget usando un GlobalKey.
+
+-Para esto el estado del StatefulWidget, tiene que se público, si es privado no podremos hacerlo.
+
+-Vamos a abrir el Drawer usando programación, para esto tenemos que usar el GlobalKey y acceder al estado al que está relacionado. scaffolkey.currentState.openDrawer(). Para que esto funcione, tenemos que dar el tipo de dato al GlobalKey<ScaffoldState>, este es el tipo de dato en caso de ser un Scaffold. Para saber el tipo de dato, tenemos que ir a la declaración de la clase del tipo de dato para tener esta información.
+
+
+
 
