@@ -25,3 +25,22 @@ Este comportamiento está preestablecido en Android pero no en iOS, por eso debe
 [link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=602455fde8f136025ed8ff48&lesson=6025c293d7b0e7025d16fc95)
 
 return Scaffold(body: GestureDetector(onTap:() => FocusScope.of(context).unfocus()))
+
+## Calcular el tamaño de un Widget
+### Tamaño de un Widget
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=603d0e1ce8f136025ed904d6&lesson=603d1168d7b0e7025d170129)
+
+-Tengo que definir un globalKey en la clase que vamos a crear. Después tenemos que asignar este GlobalKey a el Widget que deseamos en sus propiedad Key.
+
+-Después tenemos que llamar a nuestro GlobalKey.currentContext.findRenderObject() as RenderBox(). --Esto es para que la respuesta sea de tipo RenderBox().
+
+-Después tenemos que crear una variable de tipo Size. Sería `final Size size = renderBox.size();`. Después de esto podemos hacer un print($size); para mostrar el tamaño del Widget.
+
+-Podemos crear una función de tipo: 
+`Size _getTextSize(){`
+`final RenderBox renderBox = textKey.currentContext.findRenderObject();`
+`final Size size = renderBox.size;`
+`return size;`
+`}`
+
+-Haciendo esto podemos reutilizarla de forma sencilla en distintas partes de nuestro código. 
