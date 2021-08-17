@@ -601,3 +601,30 @@ return false;
 `return false;`
 
 --Podemos usar overlay.of(context); --- De esta forma podemos ir directamente al context sin tener que estar realizando el proceso anterior de ir ascendiendo por los  diferentes child de cada uno de los Widgets.
+
+--El widget Overlay es de gran importancia para mostrar objetos flotantes.
+
+### Obtener el tamaño sin un GlobalKey
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=603d0e1ce8f136025ed904d6&lesson=603d139dd7b0e7025d17012e)
+
+-Cuando estamos dentro de un StatefulWidget podemos acceder al context desde cualquier lugar de este StatefulWidget.
+
+-Podemos usar una función así para acceder a nuestro contexto, así como al tamaño de este:
+
+---Esta función siguiente puede causar errores si la ejecutamos en iniState, en ese caso crearemos la segunda función.
+
+`Size getSize() {`
+`final RenderBox renderBox = context.findRenderObject();`
+`return renderBox.size;`
+`}`
+
+--Usando esta función nos aseguramos de no tener fallos si la vamos a llamar desde initState, addPostFrameCallback nos ayuda a evitar dicho error. 
+Size getSize() {
+WidgetBinding.instance.addPostFrameCallback((_) {
+`final RenderBox renderBox = context.findRenderObject();`
+widget.onSizeChanged(renderBox.size);
+})
+}
+
+
+
