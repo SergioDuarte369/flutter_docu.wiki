@@ -502,6 +502,13 @@ _password es el nombre de la variable privada que tenemos en nuesttro statefulwi
 
 -Vamos a abrir el Drawer usando programación, para esto tenemos que usar el GlobalKey y acceder al estado al que está relacionado. scaffolkey.currentState.openDrawer(). Para que esto funcione, tenemos que dar el tipo de dato al GlobalKey<ScaffoldState>, este es el tipo de dato en caso de ser un Scaffold. Para saber el tipo de dato, tenemos que ir a la declaración de la clase del tipo de dato para tener esta información.
 
+-Usando el GlobalKey, también podemos acceder a todos los métodos y propiedades públicas de esta clase. Usando scaffoldkey.currentState.showSnackbar
+
+### Widget Form
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=602455fde8f136025ed8ff48&lesson=6025c293d7b0e7025d16fc95)
+
+-Vamos a usar un GlobalKey para validar formularios.
+
 
 
 
