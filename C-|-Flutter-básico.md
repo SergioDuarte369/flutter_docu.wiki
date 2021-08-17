@@ -522,3 +522,36 @@ _password es el nombre de la variable privada que tenemos en nuesttro statefulwi
 
 -FormField, 
 
+
+## El Contexto en Flutter
+### Add post frame callback
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=603d0e1ce8f136025ed904d6&lesson=603d0f44e8f136025ed904d8)
+
+-Uno de los fallos más comunes al iniciar con Flutter, cuando quieren comprobar si ya hay una sesión existente en el dispositivo. Muchas veces se cae en el error de usar initState para realizar esta tarea. 
+
+-Usar initState para mostrar un diálogo, navegar a otra pantalla, va a provocar un error, ya que todavía no está renderizaddo nuestra pantalla para realizar operaciones sobre esta. 
+
+-Podemos usar un Future.delayed(milliseconds : 100), aquí le asignamos este valor y en la mayoría de los casos evitamos este error, PERO ESTA NO ES LA OPCION CORRECTA.
+
+-Usamos WidgetsBinding.instance.addPostFrameCallback((_){
+Aquí llamaríamos a el Widget que queremos mostrar
+});
+
+AddPostFrameCallback, nos garantiza que el Widget va a ser mostrado en el siguiente Frame después del renderizado de la pantalla, lo que nos ayuda a evitar dichos errores.
+
+-Cuando vamos a realizar tareas con nuestro contexto, tenemos que asegurarnos que se ha mostrando completamente para evitar errores, para esto tenemos que usar addPostFrameCallback para asegurarnos de que no tengamos errores en nuestra aplicación.
+
+### Tamaño de un Widget
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=603d0e1ce8f136025ed904d6&lesson=603d1168d7b0e7025d170129)
+
+-Tengo que definir un globalKey en la clase que vamos a crear. Después tenemos que asignar este GlobalKey a el Widget que deseamos en sus propiedad Key.
+
+-Después tenemos que llamar a nuestro GlobalKey.currentContext.findRenderObject() as RenderBox(). --Esto es para que la respuesta sea de tipo RenderBox().
+
+-Después tenemos que crear una variable de tipo Size. Sería `final Size size = renderBox.size();`. Después de esto podemos hacer un print($size); para mostrar el tamaño del Widget.
+
+
+
+
+
+
