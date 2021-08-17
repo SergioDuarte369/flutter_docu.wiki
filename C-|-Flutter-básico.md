@@ -559,5 +559,45 @@ AddPostFrameCallback, nos garantiza que el Widget va a ser mostrado en el siguie
 
 -Haciendo esto podemos reutilizarla de forma sencilla en distintas partes de nuestro código. 
 
+### Obteniendo la posición de un widget
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=603d0e1ce8f136025ed904d6&lesson=603d137bd7b0e7025d17012c)
 
+-El paquete Material tiene un widget llamado Tooltip. Este nos muestra un texto cuando presionamos sobre un Widget. Este Widget usa el conetxto para conocer la posición del widget al que va a ser usado para mostrar el texto.
 
+-Usando nuestro renderBox.localToGlobal(), podemos acceder a la posición del Widget.
+
+-Aquí vamos a añadir a la función anterior en renderBox.LocalToGlobal para acceder a la posición.
+
+`Size _getTextSize(){`
+`final RenderBox renderBox = textKey.currentContext.findRenderObject();`
+`final Size size = renderBox.size;`
+`final Offset pos =  renderBox.localToGlobal(OffSet.zero);`
+`return size;`
+`}`
+
+-Tenemos que pasar la posición en zero, en caso de pasar otro valor, esto le añadirá a la posición del Widget lo que especifiquemos en nuestros renderBox. PAra eso usamos renderBox.localToGlobal(Offset.zero) o (Offset(0,0));
+
+-Para mostrar un Widget flotante vamos a usar el Widget Overlay. Esto es un tipo de Widget Stack. 
+ 
+-Para poder acceder a un Widget ancestro o antecesor, tenemos que usar, textkey.currentContext.visitAncestorElements();
+
+-Para acceder al Widget ancestro y imprimir el tipo de Widget que es, podemos realizar lo siguiente.
+
+Size _getTextSize(){
+textKey.currentContext.visitAncestorElements(
+(element){
+print("element.widget ${elemenr.widget.runtimeType}");
+element.visitAncestorElements((element) => {
+ print("element.wdiget ${element.widget.runtimeType}");
+return false;
+});
+return false;
+});
+}
+
+--Aquí para acceder a más ancestros, tendríamos que seguir reescribiendo la parte del código:
+`element.visitAncestorElements((element) => {`
+ `print("element.wdiget ${element.widget.runtimeType}");`
+`return false;`
+
+--Podemos usar overlay.of(context); --- De esta forma podemos ir directamente al context sin tener que estar realizando el proceso anterior de ir ascendiendo por los  diferentes child de cada uno de los Widgets.
