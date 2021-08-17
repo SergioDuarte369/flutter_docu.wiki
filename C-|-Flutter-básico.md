@@ -449,4 +449,25 @@ _password es el nombre de la variable privada que tenemos en nuesttro statefulwi
 ### Generic Types
 [link - 2](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=602455fde8f136025ed8ff48&lesson=60245694e8f136025ed8ff4d)
 
+-Hemos convertido a minúscula tanto el element.label, como el query, para así no tener problemas con las búsquedas ni en mayúsculas ni en minúsculas.
+
+`    final List<SearchPickerItem<T>> filteredList = widget.items`
+        `.where((element) =>`
+            `element.label.toLowerCase().contains(_query.toLowerCase()))`
+        `.toList();`
+
+### Typedef
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=602455fde8f136025ed8ff48&lesson=602456a8e8f136025ed8ff4f)
+
+### ValueKey
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=602455fde8f136025ed8ff48&lesson=60246b23e8f136025ed8ff5d)
+
+-Todo Widget en Flutter tiene un parámetro Key. En caso de nosotros no pasar un Key, Flutter automáticamente va a pasar el key. 
+
+-Los key nos permiten conservar el estado de un Widget cuando este cambia su posición en el árbol de Widgets.
+
+-UniqueKey, nos ayuda a diferenciar los Widgets, pero no nos ayuda a conservar su estado.
+
+-Para conservar el estado tenemos el Key ValueKey. 
+
 
