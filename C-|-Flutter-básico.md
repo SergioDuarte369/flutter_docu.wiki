@@ -650,3 +650,41 @@ return false;
 `Scaffold.of(context).showSnackBar(snackbar);`
 `Scaffold.of(context).openDrawer()`
 `}`
+
+### Planteando el problema para compartir datos entre varios Widgets.
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=603d0e1ce8f136025ed904d6&lesson=603d13f7d7b0e7025d170132)
+
+### InheritedWidget
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=603d0e1ce8f136025ed904d6&lesson=603d140cd7b0e7025d170134)
+
+-Cuando usamos un InheritedWidget, todos los elementos hijos de este, incluso los hijos de los hijos, todos pueden acceder a los elementos de este, tanto propiedad como métodos. 
+
+-Creamos una clase que va a extends de InheritedWidget. Cuando extendemos de InheritedWidget, tenemos que override updateShouldNotify.
+
+-Creamos dentro de la clase InheritedMovies, el método que después queremos pasar a otros Widgets. Después en otros Widgets, usamos InheritedMovies y podemos usar el método que hemos creado anteriormente.
+
+-Después podemos acceder a los métodos de la clase padre, para ello tenemos que estar dentro de las clases hijas del elemento padre InheritedMovies. Después desde el Widget hijo para acceder tenemos que hacer:
+`context.dependOnInheritedWidgetOfExactType<InhertiedMovies>();`
+--Entre <> tenemos que dar el tipo de dato del Widget padre.
+
+--Después tenemos que hacer `inheritedMovies.deleteComment(movie.id, index);`
+
+--En la mayoría de las ocasiones se suele usar MoviesProvider en lugar de usar InheritedMovies o cualquier otro nombre que extienda de InheritedWidget.
+
+--Para facilitar el uso del InheritedWidget después en los demás Widgets en los que hagamos uso de este. Podemos crear en la clase Padre del InheritedWidget lo siguiente:
+static MoviesProvider of(BuildContext context){
+ return context.dependOnInheritedWidgetOfExactType<MoviesProvider>();
+}
+
+--Esto va a facilitar después su uso en otros lugares, ya que tan sólo tendremos que usar:
+MoviesProvider.of(context).nombre del método que queremos ejecutar.
+
+Por ejemplo:
+`MoviesProvider.of(context).deleteComment(movie.id, index);`
+
+--Debemos tener en cuanta que siempre tenemos que envolver el Scaffold o Widget de mayor jerarquía en nuestro Widget en el provider que estemos usando, en nuestro caso es MoviesPRovider, ya que de no hacer esto vamos a tener errores cuando estemos intentando usarlo, ya que nos dará errores al equivocar los diferentes contextos que estamos usando.
+
+
+### Inherited Widget en mayor profundidad
+[link - 2](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=603d0e1ce8f136025ed904d6&lesson=603d1412d7b0e7025d170136)
+ 
