@@ -619,12 +619,12 @@ return false;
 `}`
 
 --Usando esta función nos aseguramos de no tener fallos si la vamos a llamar desde initState, addPostFrameCallback nos ayuda a evitar dicho error. 
-Size getSize() {
-WidgetBinding.instance.addPostFrameCallback((_) {
-`final RenderBox renderBox = context.findRenderObject();`
-widget.onSizeChanged(renderBox.size);
-})
-}
+`void getSize() {`
+`WidgetBinding.instance.addPostFrameCallback((_) {`
+``final RenderBox renderBox = context.findRenderObject();``
+`widget.onSizeChanged(renderBox.size);`
+`})`
+`}`
 
 
 
