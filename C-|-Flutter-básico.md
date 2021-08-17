@@ -442,6 +442,11 @@ _password es el nombre de la variable privada que tenemos en nuesttro statefulwi
 
 -Vamos a crear nuestra clase con datos de tipo genérico para evitar los errores al trabajar con un tipo de dato o los inconvenientes de trabajar con dynamic.
 
+--Es recomendable que cuando una clase implementa un tipo de dato genérico <T>, la clase que dueña de esa propiedad debe implementar también el tipo de dato genérico.
 
+--También podemos en un Navigator.pop<T>, podemos darle el tipo de dato genérico.
+
+### Generic Types
+[link - 2](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=602455fde8f136025ed8ff48&lesson=60245694e8f136025ed8ff4d)
 
 
