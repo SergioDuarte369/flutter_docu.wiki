@@ -509,6 +509,16 @@ _password es el nombre de la variable privada que tenemos en nuesttro statefulwi
 
 -Vamos a usar un GlobalKey para validar formularios.
 
+-Dentro de TextFormField, podemos definir el parámetro validator para validar el input del TextFormField. En el validator tenemos que retornar un String, en caso de retornar null, esto significa que la validación ha sido válida. 
 
+-Dentro de validator podemos realizar diferentes comprobaciones, podemos eliminar los espacios en blanco del texto.
 
+-Aquí tengo que asignarle un Key al Form, dentro del cual vamos a tener nuestro TextFormField.
+
+-Vamos a crear una función encargada de submit. Dentro de esta vamos a usar el método formkey.currentState.validate() 
+
+### Widget FormField
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=602455fde8f136025ed8ff48&lesson=6025c2a0e8f136025ed90015)
+
+-FormField, 
 
