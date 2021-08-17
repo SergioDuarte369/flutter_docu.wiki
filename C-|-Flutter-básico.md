@@ -550,8 +550,14 @@ AddPostFrameCallback, nos garantiza que el Widget va a ser mostrado en el siguie
 
 -Después tenemos que crear una variable de tipo Size. Sería `final Size size = renderBox.size();`. Después de esto podemos hacer un print($size); para mostrar el tamaño del Widget.
 
+-Podemos crear una función de tipo: 
+`Size _getTextSize(){`
+`final RenderBox renderBox = textKey.currentContext.findRenderObject();`
+`final Size size = renderBox.size;`
+`return size;`
+`}`
 
-
+-Haciendo esto podemos reutilizarla de forma sencilla en distintas partes de nuestro código. 
 
 
 
