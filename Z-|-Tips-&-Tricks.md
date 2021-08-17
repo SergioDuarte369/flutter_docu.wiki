@@ -22,4 +22,6 @@
 ## Tocando fuera del teclado para cerrarlo en iOS.
 Este comportamiento está preestablecido en Android pero no en iOS, por eso debemos relizar esto cuando queramos tener ese comportamiento.
 
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=602455fde8f136025ed8ff48&lesson=6025c293d7b0e7025d16fc95)
+
 return Scaffold(body: GestureDetector(onTap:() => FocusScope.of(context).unfocus()))
