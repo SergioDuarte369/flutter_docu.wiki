@@ -219,4 +219,4 @@ usando este contexto no tenemos errores porque LoginPage, está dentro del Provi
 **--IMPORTANTE**
 -Para poder acceder al método dispose, tenemos que estar en una clase que se encuentre dentro del método create en una clase que retornar ChangeNotifierProvider. En caso de no cumplirse no podemos, acceder al método dispose.
 
-
+-No podemos acceder a initState.
