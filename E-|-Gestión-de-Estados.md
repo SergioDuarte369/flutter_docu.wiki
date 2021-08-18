@@ -229,3 +229,4 @@ usando este contexto no tenemos errores porque LoginPage, está dentro del Provi
 
 -Creando Launch Screen con Android [Launch Screen](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604946e6e8f136025ed90868)
 
+
