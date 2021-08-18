@@ -72,3 +72,8 @@ return Scaffold(body: GestureDetector(onTap:() => FocusScope.of(context).unfocus
 
 ## Crear un Launch Screen en iOS
 [link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=6049470ce8f136025ed9086c)
+
+## initialRoute en MaterialApp
+Cuando estamos trabajando con named routes, debemos crear nuestra ruta inicial en pages.dart (static const String INITIAL = Routes.ONBOARD). Ese código es aplicado a nuestro proyecto. Después en MaterialApp, tenemos que usar la propiedad initialRoute: Pages.INITIAL. 
+
+--Cuando trabajamos con named routes, no usamos home: para mostrar la primera pantalla, usamos initialRoutes y le pasamos la ruta inicial de nuestra aplicación
