@@ -66,3 +66,6 @@ return Scaffold(body: GestureDetector(onTap:() => FocusScope.of(context).unfocus
 `widget.onSizeChanged(renderBox.size);`
 `})`
 `}`
+
+## Crear una Launch Screen en Android
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604946e6e8f136025ed90868)
