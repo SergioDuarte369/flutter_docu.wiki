@@ -91,5 +91,40 @@ _-La solución usada en este caso ha sido envolver en Scaffold en un Builder, as
 final String email = context.select<LoginController, String>((c) => c.email);
 --> .select<>,en primer lugar tenemos que pasar el tipo de Controller queremos usar, el segundo el tipo de dato que queremos escuchar. Después c representa a nuestro LoginController. Después para mostrarlo en nuestra vista, al haberlo almacenado en una variable email, tan sólo tenemos que pasar email. 
 --Es importante cuando creamos las variables para usar context.select, tenemos que usar `final String(aquí tendríamos el tipo de dato) password context.select<LoginController,String>((c) => c.password);`
--NO podemos usar LoginController, porque tenemos un fallo. 
+-NO podemos usar LoginController como tipo de dato de la variablo, porque tendremos un fallo, al no ser este el tipo de dato en este caso.
 
+_**--EN RESUMEN:**_
+-Para escuchar todos los cambios en nuestro LoginController, usamos Provider.of<LoginController>(context); o context.watch<LoginController>();
+-Para escuchar unicamente los cambios en ciertas propiedades de nuestro controller usamos:
+context.select<LoginController, String>((c) => c.email);
+LoginController: tipo del controller. -String: Ttipo del dato que queremos escuchar. c representa el controller. c.email, es el dato que queremos dentro del controller.
+-Para solamente recuperar el LoginController y no escuchar sus cambios para no renderizar de forma innecesaria una vista:
+Provider.of<LoginController>(context, listen:false);
+-listen:flase nos ayuda a no volver a renderizar la vista cuando hay cambios en esta.
+
+
+**--Consumer**
+-Para evitar que se renderice nuestra pantalla cada vez que cambia, en lugar de usar context.watch, tengo que usar el Widget Consumer. Para acceder a los datos que anteriormente accedía con context.watch. Ahora hago:
+`Consumer<LoginController>(builder: )(_, controller, child){`
+`return Container(child: Text(controller.email))`
+`}`
+
+--Esto es similar a crear un Widget separado y pasarle context.watch. Usando Consumer evitamos que las partes que no necesitan hacer rebuild lo hagan, así mejoramos el rendimiento de nuestra aplicación
+
+--El parámetro child, nos permite crear un widget que después podemos pasarlo usando su nombre. Esto nos facilita la creación de Widget para poder pasarlo de forma fácil en nuestro Consumer. 
+
+-Usando Consumer estamos escuchando todos los cambios que se están produciendo en nuestro controller
+
+**--Selector**
+-Usando Selector, podemos seleccionar de forma más fácil, lo que quremos escuchar de nuestro controller, así no tenemos que escuchar todos los cambios que se producen en él.
+
+-Para usar Selector, lo hacemos de la siguiente forma:
+`       Selector<LoginController, String>(`
+       `builder: (_, email, __) {`
+       `return Text("Selector email:: $email");`
+       `}, selector: (_, controller) {`
+                        `return controller.email;`
+      `})`
+
+--El parámetro selector tenemos que usarlo para seleccionar lo que queremos mostrar en concreto de nuestro LoginController.
+--El parámetro builder tenemos que usarlos para selecionar el dato que queremos mostrar que hemos selecciondo con selector y podemos retornarlo usando Widget,etc
