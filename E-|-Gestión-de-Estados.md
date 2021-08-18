@@ -220,3 +220,11 @@ usando este contexto no tenemos errores porque LoginPage, está dentro del Provi
 -Para poder acceder al método dispose, tenemos que estar en una clase que se encuentre dentro del método create en una clase que retornar ChangeNotifierProvider. En caso de no cumplirse no podemos, acceder al método dispose.
 
 -No podemos acceder a initState.
+
+###Aquí vamos a tener varias proyectos hechos usando la Provider como gestor de estados.
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604fce44e8f136025ed90a73)
+[Github Código aplicación](https://github.com/darwin-morocho/curso-flutter-desde-cero-2021/tree/master/11_flutter_intermediate)
+
+--Apuntes creando la aplicación de comida con Provider
+
+
