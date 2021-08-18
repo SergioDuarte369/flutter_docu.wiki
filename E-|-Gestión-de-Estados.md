@@ -54,7 +54,42 @@ final _ formKey = GlobalKey<FormState>();
 
 --**IMPORTANTE**-- Cuando vayamos a pasar estas funciones a nuestro TextFormField, vamos a tener el mismo problema que tuvimos anteriormente cuando usamos la función en el FlatButton, No va a encontrar un context de un Widget por debajo de Provider y eso va a provocar un error. _**SOLUCION**_ -> Podemos envolver cada uno de nuestros TextFormField en un Widget Builder para crear el contexto necesario o podemos eliminar el Builder anterior y envolver algún Widget de mayor jerarquía en un Builder, al hacer esto tendremos contexto tanto para ambos TextFormField como para el FlatButton con la función de submit.
 
--La solución usada en este caso ha sido envolver en Scaffold en un Builder, así tenemos un contexto para todos los Widgets debajo de este, así podemos usar con traquilidad Provider
+_-La solución usada en este caso ha sido envolver en Scaffold en un Builder, así tenemos un contexto para todos los Widgets debajo de este, así podemos usar con traquilidad Provider.Usando esto ya tenemos el contexto de un Widget que se encuentra dentro del Provider, por lo cual podemos usar el contexto del Builder para acceder al LoginController que retornarmos en create_
 
+-Read es un método proveído por el paquete Provider. Este nos va a facilitar el acceso y el trabajo con Provider. Es una extensión ReadContext en BuildContext. Nosotros podemos usar read, esto nos ayuda a ahorrar código, ya que nos ayuda return un Provider del tipo T(this,listen:false)
+`  T read<T>() {`
+    `return Provider.of<T>(this, listen: false);`
+  `}`
 
+-Esto es lo mismo que usar Provider.of<>(context, listen:false), pero de manera abreviada. Debemos tener en cuenta que no podemos usar .read dentro de un build, ahí tenemos que usar .watch.
+
+--Al ser una extensión de la clase BuildContext, si no importamos el paquete Provider, no podemos hacer uso de read, ya que la clase BuildContext no tiene por defecto este método.
+
+--Cuando tenemos que reconstruir el widget o trabajamos con Widget que se reconstruyen cuando cambia el valor, tenemos que usar watch, en lugar de read. En el caso que estamos trabajando en los TextFormField, en los lugares donde tenemos que reconstruir como en TextFormField, tenemos que usar watch, de lo contrario vamos a tener un error al ejecutar la aplicación. 
+
+-Podemos realizar una prueba, imprimiento el haschode cuando hacemos submit, para saber el hashCode. Este código es única para cada una de nuestras variables o instancias. Sin embargo cuando trabajamos con Provider, y llamamos a context.read o .watch. **ESTO NOS VA A DEVOLVER SIEMPRE LA MISMA INSTANCIA QUE NOSOTROS HEMOS RETORNADO EN CREATE**.
+
+--Para acceder a nuestro datos desde otra clase, creamso un StatelessWidget, tras esto tenemos que crear una variable que contenga a nuestro Provider.
+`final LoginController controller = context.watch<LoginController>();`
+
+-De esa forma ya podemos acceder a los datos que tenemos en nuestro controller.
+
+--Hemos creado un Widget llamado DateView, el cual es un simple container con un Column para mostrar lo que hay dentro de este. Para poder mostrar el valor actualizado y notificar a las vistas automaticamente, tenemos que usar ChangeNotifier
+
+--ChangeNotifer tenemos que usanrlo como extends de la clase controller en donde queremos usarlo. Este va a notificar a gracias al método NotifyListener, a todos los widgets que usan context.watch para que se vuelvan a renderizar. Cuando extendemos de ChangeNotifier, tenemos que cambiar nuestros Provider por ChangeNotifierProvider. Si no hacemos esto, vamos a tener un error en nuestra aplicación.
+
+-Tenemos que usar notifyListeners en los método que queremos que trabajen con Changenotifier para que se actualicen de forma automática.
+
+--Para evitar que se rendericen mis pantallas de forma innecesaria, tengo que evitar los .watch cuando estoy trabajando con NotiferProvider. Para esto tendremos que volver a usar:
+`Provider.of<LoginController>(context, listen:false);`
+
+--El parámetro listen, nos permite decidir si queremos que se reconstruya cada vez que cambia nuestras pantallas, en case de ser listen: true, va a reconstruir con cualquier cambio en nuestra pantalla, si lo dejamos en false, no se va a reconstruir con cada cambio en la pantalla. Esto nos va a ayudar a optimizar nuestra aplicación, evitando renderizaciones innecesarias.
+
+**-IMPORTANTE**
+--Cuando usamos context.watch<LoginController>(); --> Estamos escuchando todos los cambios que se produzcan en nuestro controller. Para escuchar sólo ciertos cambios tenemos que usar context.select<LoginController, String>((c) => c.email);
+-- todo esto es mejor asignarlo a una variable:
+final String email = context.select<LoginController, String>((c) => c.email);
+--> .select<>,en primer lugar tenemos que pasar el tipo de Controller queremos usar, el segundo el tipo de dato que queremos escuchar. Después c representa a nuestro LoginController. Después para mostrarlo en nuestra vista, al haberlo almacenado en una variable email, tan sólo tenemos que pasar email. 
+--Es importante cuando creamos las variables para usar context.select, tenemos que usar `final String(aquí tendríamos el tipo de dato) password context.select<LoginController,String>((c) => c.password);`
+-NO podemos usar LoginController, porque tenemos un fallo. 
 
