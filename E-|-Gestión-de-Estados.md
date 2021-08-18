@@ -128,3 +128,95 @@ Provider.of<LoginController>(context, listen:false);
 
 --El parámetro selector tenemos que usarlo para seleccionar lo que queremos mostrar en concreto de nuestro LoginController.
 --El parámetro builder tenemos que usarlos para selecionar el dato que queremos mostrar que hemos selecciondo con selector y podemos retornarlo usando Widget,etc
+
+##Estados Globales con Provider
+-Importante no USAR BuildContext en archivos que manejar la lógica de la aplicación como los Controller. Esto no es una buena práctica pero también va a provocar que sea muy difícil realizar pruebas unitarias y test a nuestra aplicación.
+
+--Para tener estados globales con Provider, tengo que envolver en nuestro main.dart MaterialApp con Provider. 
+
+-El código sería de la siguiente forma:
+
+`void main() {`
+  `runApp(MyApp());`
+`}`
+
+`class MyApp extends StatelessWidget {`
+  `// This widget is the root of your application.`
+  `@override`
+  `Widget build(BuildContext context) {`
+    `return Provider<GlobalState>(`
+      `create: (_) => GlobalState(),`
+      `child: MaterialApp(`
+        `title: 'Flutter Demo',`
+        `theme: ThemeData(`
+          `primarySwatch: Colors.blue,`
+        `),`
+        `home: LoginPage(),`
+      `),`
+    `);`
+  `}`
+`}`
+
+`class GlobalState {`
+  `late User user;`
+`}`
+
+--En el return del Provider, estoy estoy pasando el tipo del Provider<GlobalState>.
+-En create, retornor una instancia de mi GlobalState.
+-En este caso hemos creado la clase GlobalState que tiene una instancia de User dentro de ella.
+
+--Después cuando queremos acceder al GlobalState, hacemos:
+Provider.of<GlobalState>(context).user;
+-Así hemos accedido a la clases Global,
+usando este contexto no tenemos errores porque LoginPage, está dentro del Provider de mi GlobalState.
+
+--Después en la clase home_page.dart vamos a usar .watch, aunque no hemos extendido en este caso the ChangeNotifier, aún al no haberlo usado podemos acceder, al trabajar con estados globales a .watch.
+
+-También podemos acceder a los datos usando context.read<GlobalState>().user;
+--De esta forma nos ahorramos usar `Provider.of<GlobalState>(context,listen:false).user;`
+
+
+##Estados Globales 
+[link - 2](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=603d27d5d7b0e7025d170139&lesson=603d5924e8f136025ed904ea)
+
+-Ahora vamos a crear un Estado Global, de un controller que extiende con un ChangeNotifier. Después para pasarlo como Estado Global, tenemos que envolver el Provider el widget de mayor rango, en esta caso vamos a pasar como child el ChangeNotifierProvider, para poder trabajar con ChangeNotifier.
+
+###MultiProvider
+-Cuando trabajamos con varios estados globales, tenemos que usar el widget MultiProvider. En lugar de retornar Provider, tenemos que retornar MultiProvider(providers: [], child);
+
+-Después tenemos que pasar neustro Provider dentro de MultiProvider. Así quedaría el MultiProvider una vez que tenemos varios estados globales dentro:
+
+`class MyApp extends StatelessWidget {`
+  `// This widget is the root of your application.`
+  `@override`
+  `Widget build(BuildContext context) {`
+    `// return Provider<GlobalState>(`
+    `//   create: (_) => GlobalState(),`
+    `//   child: ChangeNotifierProvider<CounterController>(`
+    `//     create: (_) => CounterController(),`
+    `return MultiProvider(`
+      `providers: [`
+        `Provider<GlobalState>(`
+          `create: (_) => GlobalState(),`
+        `),`
+        `ChangeNotifierProvider<CounterController>(`
+            `create: (_) => CounterController()),`
+      `],`
+      `child: MaterialApp(`
+        `title: 'Flutter Demo',`
+        `theme: ThemeData(`
+          `primarySwatch: Colors.blue,`
+        `),`
+        `home: LoginPage(),`
+      `),`
+    `);`
+  `}`
+`}`
+
+### ciclo de vida de un ChangeNotifierProvider
+-Cuando implementamos una clase que extiendes de ChangeNotifier, podemos usar dispose, para liberar los recursos que ya no necesitamos y para evitar errores en nuestra aplicación. 
+
+**--IMPORTANTE**
+-Para poder acceder al método dispose, tenemos que estar en una clase que se encuentre dentro del método create en una clase que retornar ChangeNotifierProvider. En caso de no cumplirse no podemos, acceder al método dispose.
+
+
