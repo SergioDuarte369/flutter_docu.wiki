@@ -88,4 +88,7 @@ Cuando estamos trabajando con named routes, debemos crear nuestra ruta inicial e
 
 -Si estuvieramos usando StatefulWidget, tendríamos que hacer dispose en el Widget Stateful. Como estamos trabajando con Provider, tenemos que hacer este dispose en la clase que extiende de PRovider, en este caso OnBoardController, ahí vamos a hacer dispose en caso de estar usando StatelessWidget, ya que al trabajar con provider la clase que extiende o que es de su tipo tiene acceso al método dispose
 
+--Después de este trabajo la animación no es muy fluída por lo que vamos a crear una con mayor fluidez con la ayuda del paquete **dots_indicator**
+
+-Dots indicator nos ayuda a poder crear esto de forma mucho más sencilla
 
