@@ -81,3 +81,11 @@ Cuando estamos trabajando con named routes, debemos crear nuestra ruta inicial e
 
 ## Usando puntos (dots) para mostrar la página en la que estamos
 [link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=60494753e8f136025ed90872)
+
+-Aquí también estamos viendo como trabajar con pageController para manejar nuestras páginas.
+
+-Cuando trabajamos con PageController estamos consumiendo recursos, por lo que debemos hacer dispose cuando ya no estamos trabajando con esta clase.
+
+-Si estuvieramos usando StatefulWidget, tendríamos que hacer dispose en el Widget Stateful. Como estamos trabajando con Provider, tenemos que hacer este dispose en la clase que extiende de PRovider, en este caso OnBoardController, ahí vamos a hacer dispose en caso de estar usando StatelessWidget, ya que al trabajar con provider la clase que extiende o que es de su tipo tiene acceso al método dispose
+
+
