@@ -229,4 +229,9 @@ usando este contexto no tenemos errores porque LoginPage, está dentro del Provi
 
 -Creando Launch Screen con Android [Launch Screen](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604946e6e8f136025ed90868)
 
+--Cuando trabajamos con PageView, tenemos que tenerlo dentro de un Widget que tenga sus medidas definidas, en caso contrario vamos a tener un error. Debemos usar PageView dentro de un Expanded, también podemos usarlo dentro de un Container pero tenemos que definir sus parámetros de tamaño (ancho y alto) para que al estar definido la zona que va a ocupar no tengamos un error en la ejecución de la aplicación.
 
+[pageView](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=60494747e8f136025ed90870)
+
+--Estamos mostrando imágenes usando la librería de flutter_svg
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=60494747e8f136025ed90870)
