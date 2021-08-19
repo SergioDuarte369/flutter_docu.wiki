@@ -92,3 +92,9 @@ Cuando estamos trabajando con named routes, debemos crear nuestra ruta inicial e
 
 -Dots indicator nos ayuda a poder crear esto de forma mucho más sencilla
 
+## Instalando Google Fonts
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604a6c39d7b0e7025d170424)
+
+-.También vamos a crear una configuración global para evitarnos tener que estar creando lo estilos en cada lugar en donde queremos usar nuestra fuentes. PAra esto tenemos que crearlo en theme: ThemeData, en nuestro main(Esto tenemos que hacerlo en MaterialApp, puede que tengamos MaterialApp en otra clase que no sea la clase main, debemos tener esto en cuenta).
+
+--Para manejar la lógica de las fuentes, podemos crear un archivo en utils, y después llamar a las variables que hemos creado en este archivo para definir las fuentes que vamos a usar en nuestra aplicación
