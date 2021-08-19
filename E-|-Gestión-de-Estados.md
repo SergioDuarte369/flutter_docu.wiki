@@ -236,3 +236,5 @@ usando este contexto no tenemos errores porque LoginPage, está dentro del Provi
 --Estamos mostrando imágenes usando la librería de flutter_svg
 [link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=60494747e8f136025ed90870)
 
+
+
