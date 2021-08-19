@@ -238,4 +238,3 @@ usando este contexto no tenemos errores porque LoginPage, está dentro del Provi
 
 **-- IMPORTANTE** : No es RECOMENDABLE tener un BuildContext en el archivo que maneja la lógica de nuestro estado. Esto complica mucho a la hora de realizar test en nuestra aplicaciones.
 
-
