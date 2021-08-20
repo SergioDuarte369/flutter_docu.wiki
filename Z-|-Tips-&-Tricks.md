@@ -146,3 +146,5 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 `abstract class AuthenticationRepository {`
   `Future<User> login(String email, String password);`
 `}`
+
+--Esto se le conoce como Interface en lenguajes como Java.
