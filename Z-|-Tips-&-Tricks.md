@@ -148,3 +148,6 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 `}`
 
 --Esto se le conoce como Interface en lenguajes como Java.
+
+## Implementando el patrón Repository
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604aa5fbd7b0e7025d17049c)
