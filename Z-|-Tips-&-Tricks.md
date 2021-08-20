@@ -143,6 +143,6 @@ height: size.height - padding.top - padding.bottom;
 ## Clases Abstractas
 Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 
-**abstract class AuthenticationRepository {**
-  **Future<User> login(String email, String password);**
-**}**
+`abstract class AuthenticationRepository {`
+  `Future<User> login(String email, String password);`
+`}`
