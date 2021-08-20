@@ -98,3 +98,18 @@ Cuando estamos trabajando con named routes, debemos crear nuestra ruta inicial e
 -.También vamos a crear una configuración global para evitarnos tener que estar creando lo estilos en cada lugar en donde queremos usar nuestra fuentes. PAra esto tenemos que crearlo en theme: ThemeData, en nuestro main(Esto tenemos que hacerlo en MaterialApp, puede que tengamos MaterialApp en otra clase que no sea la clase main, debemos tener esto en cuenta).
 
 --Para manejar la lógica de las fuentes, podemos crear un archivo en utils, y después llamar a las variables que hemos creado en este archivo para definir las fuentes que vamos a usar en nuestra aplicación
+
+## Layout Builder
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604a6c96d7b0e7025d17042e)
+
+-Usamos LayoutBuilder, este widget nos ayuda a calcular las dimensiones de la pantalla para evitar tener errores de OverFlow, entre otros tipos de errores. 
+LayoutBuilder(builder: (context, constraints){
+
+});
+
+--En la mayoría de casos no será necesario usar el context, por que usaremos _, en caso de no estar interesados en este parámetro. 
+
+--Después gracias al uso de constraint, podemos usar constraints.maxWidth o constraint.maxHeight para calcular la máxima altura o anchura en los parámetros de otros Widgets. 
+
+--**IMPORTANTE**
+-En lugares donde los tamaños de la altura o anchura se puedan modificar en la ejecución de la aplicación, como en el caso de teclados que se abren o se cierran, esto puede que no nos ayuda a solucionar el problema. Pero podemos usarlo en otros lugares debido a su importante funcionalidad
