@@ -112,4 +112,14 @@ LayoutBuilder(builder: (context, constraints){
 --Después gracias al uso de constraint, podemos usar constraints.maxWidth o constraint.maxHeight para calcular la máxima altura o anchura en los parámetros de otros Widgets. 
 
 --**IMPORTANTE**
--En lugares donde los tamaños de la altura o anchura se puedan modificar en la ejecución de la aplicación, como en el caso de teclados que se abren o se cierran, esto puede que no nos ayuda a solucionar el problema. Pero podemos usarlo en otros lugares debido a su importante funcionalidad
+-En lugares donde los tamaños de la altura o anchura se puedan modificar en la ejecución de la aplicación, como en el caso de teclados que se abren o se cierran, esto puede que no nos ayuda a solucionar el problema. Pero podemos usarlo en otros lugares debido a su importante funcionalidad.
+
+--En estos casos podemos usar MediaQuery para poder definir el tamaño de las variables de forma adecuada.
+
+**final Size size = MediaQuery.of(context).size;**
+
+-Después en el lugar donde queremos usar esta variable que accede a MediaQuery usamos:
+
+height: size.height;
+
+-Usando size.height, así estamos accediendo al MediaQuery de dispositivo para asignarlo a la altura, también podemos usar esto con anchura y más
