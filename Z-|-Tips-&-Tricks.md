@@ -136,3 +136,6 @@ height: size.height - padding.top - padding.bottom;
 
 --Con esto tendremos solucionado nuestro problema de overflow, cuando aparece el keyboard en pantalla.
 
+## Creando campo de texto para contraseñas.
+-Aquí vamos a mostrar y ocultar nuestra contraseña
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604a6ca1d7b0e7025d170430)
