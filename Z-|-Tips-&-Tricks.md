@@ -122,4 +122,17 @@ LayoutBuilder(builder: (context, constraints){
 
 height: size.height;
 
--Usando size.height, así estamos accediendo al MediaQuery de dispositivo para asignarlo a la altura, también podemos usar esto con anchura y más
+-Usando size.height, así estamos accediendo al MediaQuery de dispositivo para asignarlo a la altura, también podemos usar esto con anchura y más. 
+
+En caso de tener statusBar y un bottomMEnu, tenemos que tener el cuenta el tamaño de estos para poder mostrar correctamente todos nuestros widgets.
+
+En caso de tener estos, tenemos que realizar lo siguiente:
+**final MediaQueryData data = MediaQuery.of(context);**
+**final padding = data.padding;**
+
+--Después de crear esto, en el lugar donde estoy añadiendo la altura por ejemplo, tendría que realizar lo siguiente:
+
+height: size.height - padding.top - padding.bottom;
+
+
+
