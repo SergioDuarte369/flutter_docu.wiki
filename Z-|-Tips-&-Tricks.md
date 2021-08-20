@@ -134,5 +134,5 @@ En caso de tener estos, tenemos que realizar lo siguiente:
 
 height: size.height - padding.top - padding.bottom;
 
-
+--Con esto tendremos solucionado nuestro problema de overflow, cuando aparece el keyboard en pantalla.
 
