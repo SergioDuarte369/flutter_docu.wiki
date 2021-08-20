@@ -141,4 +141,8 @@ height: size.height - padding.top - padding.bottom;
 [link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604a6ca1d7b0e7025d170430)
 
 ## Clases Abstractas
-Cuando una función no tiene un cuerpo la creamos como una clase abstracta
+Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
+
+**abstract class AuthenticationRepository {**
+  **Future<User> login(String email, String password);**
+**}**
