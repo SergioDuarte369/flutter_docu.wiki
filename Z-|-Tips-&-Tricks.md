@@ -156,3 +156,51 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 
 ## Creando una clase para mostrar diálogos
 [link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604b921ee8f136025ed90939)
+
+## Creando una clase para inyección de dependencias
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604b9236e8f136025ed9093b)
+
+## Creando un TabBarView 
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604d1ed6d7b0e7025d17057d)
+
+`class HomePage extends StatelessWidget {`
+  `@override`
+  `Widget build(BuildContext context) {`
+    `return ChangeNotifierProvider<HomeController>(`
+      `create: (_) => HomeController(),`
+      `builder: (_, __) {`
+        `return Scaffold(`
+          `bottomNavigationBar: HomeBottomBar(),`
+          `body: DefaultTabController(`
+            `length: 4,`
+            `child: TabBarView(`
+              `children: [`
+                `Container(`
+                  `alignment: Alignment.center,`
+                  `child: Text("home"),`
+                `),`
+                `Container(`
+                  `alignment: Alignment.center,`
+                  `child: Text("favourites"),`
+                `),`
+                `Container(`
+                  `alignment: Alignment.center,`
+                  `child: Text("notifications"),`
+                `),`
+                `Container(`
+                  `alignment: Alignment.center,`
+                  `child: Text("more"),`
+                `),`
+              `],`
+            `),`
+          `),`
+        `);`
+      `},`
+    `);`
+  `}`
+`}`
+
+
+--Aquí tenemos la opción de usar en el bodu DefaultTabController o tenemos que crear el controller como un parámetro de otro Widget.
+
+--También podemos usar en el child del DefaultTabController otro tipo de Widget como child, esto cambiará el posicionamiento del Widget, para permitirnos crear diferentes TabBar en distintas posiciones  de nuestro pantalla.
