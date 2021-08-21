@@ -154,3 +154,5 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 
 -Usando este patrón nos facilita, el cambio al usar un tipo de provider u otro. Esto nos ayuda a realizar migraciones y moficiaciones en la fuente de donde obtenemos los datos.
 
+## Creando una clase para mostrar diálogos
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604b921ee8f136025ed90939)
