@@ -204,3 +204,7 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 --Aquí tenemos la opción de usar en el bodu DefaultTabController o tenemos que crear el controller como un parámetro de otro Widget.
 
 --También podemos usar en el child del DefaultTabController otro tipo de Widget como child, esto cambiará el posicionamiento del Widget, para permitirnos crear diferentes TabBar en distintas posiciones  de nuestro pantalla.
+
+--Creando un home indicator para nuestro TabBar
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604d1eded7b0e7025d17057f)
+
