@@ -93,7 +93,29 @@
 --> Eso nos va a marcar un error. Si quitamos la palabra const, nos dejará de marcar este error. Esto es debido a lo que explicamos anteriormente de la asignación en tiempo de ejecución vs compilación.
 
 --En lugares donde sabemos que no va a cambiar, podemos usar const para evitar la renderización innecesario de este, así mejoramos el rendimiento. Por ejemplo:
-const Text("Hello World");
+`const Text("Hello World");`
 
+--Widgets de tipo Column, Row, ListView no pueden ser const. 
 
+**TIP**
+-Para saber si puedo usar const en un Widget, tenemos que ir a la definición de este y asegurarnos que lleva const en su constructor. Además de esto que el valor que se le asigna, no se realiza en tiempo de ejecución. Si el Widget tiene una función onPressed o similar que tiene un callback, tampoco podemos usar const. Incluso si el Widget puede llevar const, pero su hijo lleva un valor que se asigna en tiempo de ejecución, no podremos usar const. Al igual cuando usamos Widget cuyos valores son calculados en tiempo de ejecución no podemos usar const.
 
+### ValueNotifier
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=604b8446d7b0e7025d1704de&lesson=604ffaa1e8f136025ed90a89)
+
+ValueNotifier, usa tipos de datos genéricos. Podemos usar el tipo de dato que queremos. En caso de crear un counter.
+`ValueNotifier<int> counter = ValueNotifier(0);`
+
+-Después para modificar el valor, usamos
+
+`counter.value = counter.value ++;`
+
+-Para imprimir o mostrar el valor, tenemos que usar:
+`counter.value`
+
+--Para evitar la renderización innecesaria de nuestra pantalla, no tenemos por qué usar setState. Cuando usamos ValueNotifier, tenemos que usar el Widget, tenemos que usar el mismo tipo de dato que hayamos definido anteriormente:
+ValueListenableBuilder<int>(
+ builder: (context, int value, widget){
+  return Text("${counter.value}")
+}
+)
