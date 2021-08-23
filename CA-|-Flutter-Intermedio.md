@@ -51,4 +51,23 @@
 
 -En caso de no cumplir alguna de las validaciones vamos a tener un error que nos dirá que "Failed assertion" en nuestra consola y nos indicará la linea donde se produjo este error
 
+--Podemos mostrar errores personalizados, en lugar de mostrar los errores por defecto, esto nos ayuda a mejorar el manejo y la solución de errores
 
+`class User {`
+  `///El tipo de dato del id depende de la base de datos que usamos, cuando usamos NoSQL, normalmente el id suele ser de tipo String`
+  `final String id, email, name, lastname;`
+  `final DateTime birthday;`
+
+  `User({`
+    `required this.id,`
+    `required this.email,`
+    `required this.name,`
+    `required this.lastname,`
+    `required this.birthday,`
+  `})  : assert(id != null,`
+            `"Aquí podemos mostrar un mensaje personalizado, en lugar de mostrar el mensaje básico de error"),`
+        `assert(email != null, "id cant be null"),`
+        `assert(name != null),`
+        `assert(lastname != null),`
+        `assert(birthday != null);`
+`}`
