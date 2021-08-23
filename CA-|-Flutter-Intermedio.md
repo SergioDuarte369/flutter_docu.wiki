@@ -122,3 +122,6 @@ ValueNotifier, usa tipos de datos genéricos. Podemos usar el tipo de dato que q
 
 --En caso de querer usar el parámetro child, tengo que definir child de nuestro builder. `child: Row()`. Después tan sólo usando child dentro del builder podré tener acceso al child que he creado en el parámetro. Al crear un widget dentro de child, no podemos volver a re-renderizar lo que hay dentro de este child, que después es llamado en el parámetro Widget. Esto no se vuelve a renderizar, por lo que debemos tenerlo en cuenta a la hora de crear nuestros widgets
 
+
+--ValueNotifier con un String y otros tipos de datos
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=604b8446d7b0e7025d1704de&lesson=604ffaa9e8f136025ed90a8b)
