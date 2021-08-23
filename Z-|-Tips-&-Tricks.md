@@ -224,3 +224,13 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 
 ## Creando una lista de categorías de comida en la parte superior de la app
 [link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604e1a10e8f136025ed909c4)
+
+## Usando el Widget AspectRatio
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604e45e6e8f136025ed909cf)
+
+## Widget Hero
+-Animaciones cuando estamos navegando a una pantalla
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604e473ee8f136025ed909d3)
+
+-Tags únicas para el Widget Hero
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604e47dae8f136025ed909d5)
