@@ -134,3 +134,14 @@ ValueNotifier, usa tipos de datos genéricos. Podemos usar el tipo de dato que q
 `data.value = copy;`
 
 ### Flutter DevTools
+
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=604b8446d7b0e7025d1704de&lesson=6050ac3ce8f136025ed90af7)
+
+--Cuando usamos el modo debug es mejor abrir las herramientas devtools en vscode debido a que esto consume menos recursos de nuestro ordenador.
+
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=604b8446d7b0e7025d1704de&lesson=6050ac45e8f136025ed90af9)
+
+-Aquí vamos a usar los devTools para identificar errores de tipo overflow
+
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=604b8446d7b0e7025d1704de&lesson=6050ac4ee8f136025ed90afb)
+
