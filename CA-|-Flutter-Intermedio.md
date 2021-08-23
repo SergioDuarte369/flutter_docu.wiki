@@ -106,7 +106,7 @@
 ValueNotifier, usa tipos de datos genéricos. Podemos usar el tipo de dato que queremos. En caso de crear un counter.
 `ValueNotifier<int> counter = ValueNotifier(0);`
 
--Después para modificar el valor, usamos
+-Después para modificar el valor, usamos:
 
 `counter.value = counter.value ++;`
 
@@ -114,8 +114,11 @@ ValueNotifier, usa tipos de datos genéricos. Podemos usar el tipo de dato que q
 `counter.value`
 
 --Para evitar la renderización innecesaria de nuestra pantalla, no tenemos por qué usar setState. Cuando usamos ValueNotifier, tenemos que usar el Widget, tenemos que usar el mismo tipo de dato que hayamos definido anteriormente:
-ValueListenableBuilder<int>(
- builder: (context, int value, widget){
-  return Text("${counter.value}")
-}
-)
+`ValueListenableBuilder<int>(`
+ `builder: (context, int value, widget){`
+  `return Text("${counter.value}")`
+`}`
+`)`
+
+--En caso de querer usar el parámetro child, tengo que definir child de nuestro builder. `child: Row()`. Después tan sólo usando child dentro del builder podré tener acceso al child que he creado en el parámetro.
+
