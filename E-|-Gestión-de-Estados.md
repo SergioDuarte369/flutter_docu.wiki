@@ -238,3 +238,5 @@ usando este contexto no tenemos errores porque LoginPage, está dentro del Provi
 
 **-- IMPORTANTE** : No es RECOMENDABLE tener un BuildContext en el archivo que maneja la lógica de nuestro estado. Esto complica mucho a la hora de realizar test en nuestra aplicaciones.
 
+--Construyendo nuestra página de home 
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604e19f0e8f136025ed909c2)
