@@ -125,3 +125,10 @@ ValueNotifier, usa tipos de datos genéricos. Podemos usar el tipo de dato que q
 
 --ValueNotifier con un String y otros tipos de datos
 [link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=604b8446d7b0e7025d1704de&lesson=604ffaa9e8f136025ed90a8b)
+
+--Cuando trabajamos con List y Maps en ValueNotifier. tenemos que crear una copia  de esta, después modificar la copia y finalmente asignar el valor de la copia modificada a nuestra copia inicial.
+
+`final copy = List<int>.from(data.value);`
+`copy.add(number);`
+`copy.add(number);`
+`data.value = copy;`
