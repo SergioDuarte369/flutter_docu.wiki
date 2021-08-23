@@ -112,3 +112,5 @@ A partir de Dart 2.12 o superior, todas las aplicaciones que usen esa versión o
 `}`
 
 --También podemos definir los parámetros de nuestra función como opcionales, pero en este caso tenemos que asignar ? como que puede ser null, o tenemos que crear un valor por defecto. 
+
+--ES importante que los valores por defecto de los parametros opcionales tienen que definirse en tiempo de compilación, si usamos uno que se define en tiempo de ejecución como DateTime date = DateTime.now(), esto nos va a provocar un error en nuestra aplicación.
