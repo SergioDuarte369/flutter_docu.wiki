@@ -16,3 +16,5 @@ A partir de Dart 2.12 o superior, todas las aplicaciones que usen esa versión o
 --Ya no necesitamos usar assert para evitar los valores null, pero podemos seguir usándolos para evitar los valores negativos en nuestras clases con assert.
 
 
+--Constructores con parámetros opcionales y null safety
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=604e84b7e8f136025ed909df&lesson=604e8552d7b0e7025d1705b3)
