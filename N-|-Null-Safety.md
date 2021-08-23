@@ -96,3 +96,8 @@ A partir de Dart 2.12 o superior, todas las aplicaciones que usen esa versión o
 
 --Funciones y Null Safety
 [link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=604e84b7e8f136025ed909df&lesson=604e8565d7b0e7025d1705b5)
+
+-Para permitir el retorno en funciones de datos null, tenemos que usar ? después del tipo de dato de la función. En caso de querer usar parámetros en la función que pueden ser null, tenemos que usar ?  después del tipo de dato del parámetro de la función. Cuando estamos accediendo o ejecutando métodos sobre retornos en funciones que pueden ser nulos, tenemos que usar ? en la variable o parámetro que puede ser null antes de usar .para invocar dicho método.
+
+
+
