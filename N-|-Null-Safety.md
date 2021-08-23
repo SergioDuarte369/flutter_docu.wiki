@@ -75,5 +75,24 @@ A partir de Dart 2.12 o superior, todas las aplicaciones que usen esa versión o
 `}`
 
 
+--Aqui usamos el mismo ejemplo pero con un valor por defecto, en caso de no definir un valor, tomará dicho valor por defecto
+
+`void main() {`
+
+`final d = User("pepe",18);`
+  `print(d.age);`
+  
+   
+`}`
 
 
+`class User{`
+  `final String name;`
+  `final int age;`
+  `final String? dni;`
+  
+  `User(this.name, this.age, [this.dni = "123"]);`
+`}`
+
+--Funciones y Null Safety
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=604e84b7e8f136025ed909df&lesson=604e8565d7b0e7025d1705b5)
