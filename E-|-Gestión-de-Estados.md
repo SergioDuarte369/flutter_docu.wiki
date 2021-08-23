@@ -247,3 +247,11 @@ usando este contexto no tenemos errores porque LoginPage, está dentro del Provi
 -Creando Horizontal Dishes
 [link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604e1a23e8f136025ed909c8)
 
+-Creando Favorites tab
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604f6c61e8f136025ed90a04)
+
+-Creando Cart page
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604f7cc2e8f136025ed90a1c)
+
+-Creando el Profile Tab
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604fb02ad7b0e7025d17065b)
