@@ -30,3 +30,4 @@
   `}`
 `}`
 
+-En caso de no cumplir alguna de las validaciones vamos a tener un error que nos dirá que "Failed assertion" en nuestra consola y nos indicará la linea donde se produjo este error
