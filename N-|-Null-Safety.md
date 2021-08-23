@@ -18,3 +18,62 @@ A partir de Dart 2.12 o superior, todas las aplicaciones que usen esa versión o
 
 --Constructores con parámetros opcionales y null safety
 [link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=604e84b7e8f136025ed909df&lesson=604e8552d7b0e7025d1705b3)
+
+-Para crear constructores con parametros opcionales, tenemos que asignar un valor por defecto para los parámetros de nuestros constructores.
+
+`void main() {`
+
+`final d = User(name: "pepe", age:18);`
+  `print(d.age);`
+   
+`}`
+
+
+`class User{`
+  `final String name;`
+  `final int age;`
+  
+  `User({ this.name = "Sergio",required this.age});`
+`}`
+
+--Un ejemplo usando valores que pueden ser null y además realizando assert a nuestro constructor:
+
+`void main() {`
+
+`final d = User(name: "pepe", age:18, dni: null);`
+  `print(d.age);`
+  `print(d.dni);`
+   
+`}`
+
+
+`class User{`
+  `final String name;`
+  `final int age;`
+  `final String? dni;`
+  
+  `User({ this.name = "Sergio",required this.age, this.dni}) : assert(age > 18);`
+`}`
+
+-Un ejemplo sin usar named parameters en el constructor de nuestra clase y con un parámetro opcional en nuestro constructor. Cuando usamos parámetros opcionales no es necerasio crear ese parámetro en las instancias que creamos con nuestro constructor si no lo deseamos.
+
+`void main() {`
+
+`final d = User("pepe",18);`
+  `print(d.age);`
+  
+   
+`}`
+
+
+`class User{`
+  `final String name;`
+  `final int age;`
+  `final String? dni;`
+  
+  `User(this.name, this.age, [this.dni]);`
+`}`
+
+
+
+
