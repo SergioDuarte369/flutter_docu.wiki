@@ -208,6 +208,12 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 --Creando un home indicator para nuestro TabBar
 [link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604d1eded7b0e7025d17057f)
 
+--Aquí también estamos usando TickerProviderStateMixin
+
 [link - 2](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604d41efe8f136025ed909af)
 
---Aquí también estamos usando TickerProviderStateMixin
+
+[link - 3](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604d41f7e8f136025ed909b1)
+
+--Usando AutomaticKeepAliveClientMixin
+[link - 4](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=6061c961d7b0e7025d170ea0)
