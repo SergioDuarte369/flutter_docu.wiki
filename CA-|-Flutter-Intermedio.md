@@ -72,4 +72,28 @@
         `assert(birthday != null);`
 `}`
 
---
+[asserts - 2](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=604b8446d7b0e7025d1704de&lesson=604fe3c3d7b0e7025d17066c)
+
+-Vamos a realizar validaciones a la hora de crear nuestros Widgets
+
+### Widgets constantes
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=604b8446d7b0e7025d1704de&lesson=604ff199d7b0e7025d170680)
+-Cuando estamos creando ciertos Widgets, podemos observar que algunos tienen delante la palabra const.
+-Reazalizando unas  pruebas, podemos comprobar que estos no se vuelven a renderizar cuando recargamos nuestra aplicación. Esto se realiza para evitar la renderización de forma innecesaria de ciertos Widgets.
+
+--Debemos recordar que en Dart existen 2 tipos de datos inmutables:
+
+-datos de tipo final: Cuyo valor es calculado en tiempo de ejecución. String aleatorio, contador que convertimos a String.
+
+-datos de tipo const: Cuyo valor es asignado en tiempo de compilación. Datos constantes API key, url,etc
+
+--IMPORTANTE-- La compilación se realiza antes que la ejecucion. Cuando usamos datos que se asignan en tiempo de ejecucion, no podemos asignarlos antes. 
+
+--Podemos realizar ciertas pruebas. Si usamos const MyTex(counter.toString());
+--> Eso nos va a marcar un error. Si quitamos la palabra const, nos dejará de marcar este error. Esto es debido a lo que explicamos anteriormente de la asignación en tiempo de ejecución vs compilación.
+
+--En lugares donde sabemos que no va a cambiar, podemos usar const para evitar la renderización innecesario de este, así mejoramos el rendimiento. Por ejemplo:
+const Text("Hello World");
+
+
+
