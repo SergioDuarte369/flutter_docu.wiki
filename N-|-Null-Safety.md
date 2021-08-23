@@ -99,5 +99,16 @@ A partir de Dart 2.12 o superior, todas las aplicaciones que usen esa versión o
 
 -Para permitir el retorno en funciones de datos null, tenemos que usar ? después del tipo de dato de la función. En caso de querer usar parámetros en la función que pueden ser null, tenemos que usar ?  después del tipo de dato del parámetro de la función. Cuando estamos accediendo o ejecutando métodos sobre retornos en funciones que pueden ser nulos, tenemos que usar ? en la variable o parámetro que puede ser null antes de usar .para invocar dicho método.
 
+-Aquí tenemos un ejemplo:
+`void main() {`
 
+  `print(DateTime.now());`
+  `print(getYear(DateTime.now()));`
+   
+`}`
 
+`int? getYear(DateTime? date){`
+  `return date?.year;`
+`}`
+
+--También podemos definir los parámetros de nuestra función como opcionales, pero en este caso tenemos que asignar ? como que puede ser null, o tenemos que crear un valor por defecto. 
