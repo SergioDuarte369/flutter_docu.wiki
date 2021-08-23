@@ -1,4 +1,32 @@
 # Flutter Intermedio
-##Validaciones y Performance
+## Validaciones y Performance
 -Vamos a ver tips para mejorar la calidad del código, evitar renderizaciones innecesarios y evitar errores al escribir código.
 
+### Asserts 
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=604b8446d7b0e7025d1704de&lesson=604fe3bde8f136025ed90a77)
+
+-Cómo realizar validaciones con Asserts para evitar valores nulos u otro tipo de validaciones que queremos evitar.
+
+-Podemos realizar la validación con el cuerpo de nuestro constructor (en clases) o usando :
+
+-Aquí tenemos un ejemplo de cómo realizar asserts en el cuerpo de la función
+`class User {
+  ///El tipo de dato del id depende de la base de datos que usamos, cuando usamos NoSQL, normalmente el id suele ser de tipo String
+  final String id, email, name, lastname;
+  final DateTime birthday;
+
+  User({
+    required this.id,
+    required this.email,
+    required this.name,
+    required this.lastname,
+    required this.birthday,
+  }) {
+    assert(id != null);
+    assert(email != null);
+    assert(name != null);
+    assert(lastname != null);
+    assert(birthday != null);
+  }
+}
+`
