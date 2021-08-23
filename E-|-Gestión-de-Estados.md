@@ -243,3 +243,7 @@ usando este contexto no tenemos errores porque LoginPage, está dentro del Provi
 
 --Creando un botón que simula ser un campo de texto
 [link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604e19f0e8f136025ed909c2)
+
+-Creando Horizontal Dishes
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604e1a23e8f136025ed909c8)
+
