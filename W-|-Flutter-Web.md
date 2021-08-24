@@ -16,3 +16,16 @@
 
 -Este comando es para correr nuestra aplicación con renderizado de html
 `flutter run -d chrome --web-renderer html`
+
+**IMPORTANTE**
+-Debemos tener en cuenta si estamos usando html o canvasKit para saber si tenemos que usar SVG.picture o Image.network.
+
+
+### Detectando si estamos usando CanvasKit o Html renderer
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=606880ddd7b0e7025d171109&lesson=60688139d7b0e7025d17110e)
+
+### SVGs con html render
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=606880ddd7b0e7025d171109&lesson=606881e5d7b0e7025d171110)
+
+### Widgets para páginas que requiren autenticación
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=606880ddd7b0e7025d171109&lesson=606881f1d7b0e7025d171112)
