@@ -149,3 +149,13 @@ A partir de Dart 2.12 o superior, todas las aplicaciones que usen esa versión o
 `DateTime? getDate({required int? year}){`
   `return DateTime(year ?? 2021);`
 `}`
+
+
+--Inicializando las variables con late
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=604e84b7e8f136025ed909df&lesson=604e85acd7b0e7025d1705b9)
+
+-Usamos la keyword late antes del tipo de dato, para indicar que no va a ser null y que va a ser inicializado después. Debemos tener cuidado porque aunque no se inicialice este valor, no vamos a tener la advertencia, aunque esto nos provocará un error en tiempo de ejecución que nos dirá que nuestra propiedad no ha sido inicializada.
+
+
+
+
