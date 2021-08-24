@@ -114,3 +114,38 @@ A partir de Dart 2.12 o superior, todas las aplicaciones que usen esa versión o
 --También podemos definir los parámetros de nuestra función como opcionales, pero en este caso tenemos que asignar ? como que puede ser null, o tenemos que crear un valor por defecto. 
 
 --ES importante que los valores por defecto de los parametros opcionales tienen que definirse en tiempo de compilación, si usamos uno que se define en tiempo de ejecución como DateTime date = DateTime.now(), esto nos va a provocar un error en nuestra aplicación.
+
+
+--Casting away nullability
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=604e84b7e8f136025ed909df&lesson=604e8578d7b0e7025d1705b7)
+
+--Esto lo usamos cuando estamos seguros que una función o variable nos va a devolver un valor diferente de null, en estos casos usamos !, para indicar que estamos seguros que ese dato no será null.
+
+--Debemos tener cuidado, ya que en caso de usar ! y después en caso de tener un valor null, esto va a provocar un error en nuestra aplicación. Sólo debemos usar ! si estamos seguros que el dato no es null.
+
+-Aquí tenemos un ejemplo:
+`void main() {`
+  
+  `final DateTime? date = getDate(year:2021);`
+  
+  `print(date!.year);`
+
+`}`
+
+`DateTime? getDate({required int? year}){`
+  `return DateTime(year ?? 2021);`
+`}`
+
+--También podemos usarlo en la llamada a métodos:
+
+`void main() {`
+`  `
+  `final DateTime date = getDate(year:2021)!;`
+  
+  `print(date.year);`
+
+`}`
+
+`DateTime? getDate({required int? year}){`
+  `return DateTime(year ?? 2021);`
+`}`
