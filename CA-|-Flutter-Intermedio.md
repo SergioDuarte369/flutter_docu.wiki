@@ -145,3 +145,15 @@ ValueNotifier, usa tipos de datos genéricos. Podemos usar el tipo de dato que q
 
 [link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=604b8446d7b0e7025d1704de&lesson=6050ac4ee8f136025ed90afb)
 
+### Simulando Notificaciones y Preferencias del dispositivo
+-Creando el código para simular notificaciones
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60577cb4e8f136025ed90e05&lesson=60577cd4e8f136025ed90e06)
+
+-Creando la pestaña para notificaciones
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60577cb4e8f136025ed90e05&lesson=60577d0be8f136025ed90e0a)
+
+-Badges 
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60577cb4e8f136025ed90e05&lesson=60577d18e8f136025ed90e0c)
+
+--SharedPreferences
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60577cb4e8f136025ed90e05&lesson=6057ab79d7b0e7025d17095f)
