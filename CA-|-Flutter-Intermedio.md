@@ -157,3 +157,6 @@ ValueNotifier, usa tipos de datos genéricos. Podemos usar el tipo de dato que q
 
 --SharedPreferences
 [link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60577cb4e8f136025ed90e05&lesson=6057ab79d7b0e7025d17095f)
+
+--**NOTA** -Los paquetes de código que trabajan con código nativo o dependencias nativas son llamados plugins, Los que no paquetes. Cuando instalamos un plugin, tenemos que detener y volver a ejecutar nuestra aplicación para evitar errores.
+
