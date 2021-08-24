@@ -255,3 +255,118 @@ usando este contexto no tenemos errores porque LoginPage, está dentro del Provi
 
 -Creando el Profile Tab
 [link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=60494636d7b0e7025d1703ed&lesson=604fb02ad7b0e7025d17065b)
+
+
+# Streams
+## Manejando el state de nuestra aplicación con Streams
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5f16fcbbe8db8411acd147c2&lesson=6053d6aad7b0e7025d170861)
+
+--Para tener nuestra función usando Streams, primero tenemos que usar Stream<tipo de dato que vamos a manejar> como el tipo de dato de retorno. Tenemos que usar async* (async generator) después del nombre de la función o método. En el cuerpo del método o función usamos la keyword yield para mostrar los eventos, los eventos tienen que ser del mismo tipo de dato que hemos declarado como el tipo de retorno, si no yield nos mostrará un error. NO podemos agregar eventos(yield) que no sean del tipo de dato que hemos marcado como retorno. Tampoco podemos usar yield delante de la declaración de una variable, debería declararla y después usar el nombre de la variable con yield delante de esta.
+
+--Para escuchar los cambios, tenemos que llamar a nuestra función.listen((int){
+ //Aquí vamos a realizar lo que deseemos con el valor que hay en nuestro Stream, eschucarlo, mostrarlo, etc..
+}
+
+
+--Aquí tenemos un ejemplo de cómo usar Streams, en este caso tenemos la clase Event, anterior a esto teníamos un contando.
+
+`import 'dart:math';`
+
+`import 'package:flutter/material.dart';`
+
+`void main() {`
+  `runApp(MyApp());`
+`}`
+
+`class MyApp extends StatelessWidget {`
+  `@override`
+  `Widget build(BuildContext context) {`
+    `return MaterialApp(`
+      `title: 'Flutter Demo',`
+      `theme: ThemeData(`
+        `primarySwatch: Colors.blue,`
+      `),`
+      `home: MyHomePage(title: 'Flutter Demo Home Page'),`
+    `);`
+  `}`
+`}`
+
+`class MyHomePage extends StatefulWidget {`
+  `MyHomePage({Key? key, required this.title}) : super(key: key);`
+  `final String title;`
+
+  `@override`
+  `_MyHomePageState createState() => _MyHomePageState();`
+`}`
+
+`class Event {`
+  `final String name;`
+  `final int value;`
+
+  `Event(this.name, this.value);`
+`}`
+
+`class _MyHomePageState extends State<MyHomePage> {`
+  `@override`
+  `void initState() {`
+    `super.initState();`
+    `_incrementCounter().listen((Event v) {`
+      `print("event ${v.name} value ${v.value}");`
+    `});`
+  `}`
+
+  `Stream<Event> _incrementCounter() async* {`
+    `int maxValue = 10;`
+    `int counter = 0;`
+    `while (counter > maxValue) {`
+      `int seconds = 1 + Random().nextInt(6);`
+      `yield Event("seconds", seconds);`
+      `await Future.delayed(Duration(seconds: seconds));`
+      `counter++;`
+      `yield Event("seconds", seconds);`
+    `}`
+  `}`
+
+  `@override`
+  `Widget build(BuildContext context) {`
+    `return Scaffold(`
+      `appBar: AppBar(`
+        `title: Text(widget.title),`
+      `),`
+      `body: Center(`
+        `child: Column(`
+          `mainAxisAlignment: MainAxisAlignment.center,`
+          `children: <Widget>[`
+            `Text(`
+              `'You have pushed the button this many times:',`
+            `),`
+          `],`
+        `),`
+      `),`
+`// This trailing comma makes auto-formatting nicer for build methods.`
+    `);`
+  `}`
+`}`
+
+--Vamos a crear un ejemplo usando Streams en una clase separada para gestionar el estado
+
+-Usando StreamBuilder
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5f16fcbbe8db8411acd147c2&lesson=6053edc3e8f136025ed90cf0)
+
+--StreamController
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5f16fcbbe8db8411acd147c2&lesson=605527ead7b0e7025d1708e6)
+
+--Debemos recordar la importancia de cerrar el StreamController cuando ya no lo necesitamos (hacer dispose) para evitar errores.
+--StreamController 2
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5f16fcbbe8db8411acd147c2&lesson=60552b4ee8f136025ed90d7d)
+
+--StreamController - 3
+-Usamos onError para capturar lo errores, también podemos usar StackTrace para mostrar mayor informacion sobre el error
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5f16fcbbe8db8411acd147c2&lesson=60552b57e8f136025ed90d7f)
+
+--StreamSubscription
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5f16fcbbe8db8411acd147c2&lesson=6055efd4e8f136025ed90dac)
+
+--Connectivity
+-Vamos a implementar la funcionalidad para que detecte si estamos conectados o no, a internet.
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5f16fcbbe8db8411acd147c2&lesson=6055efeae8f136025ed90dae)
