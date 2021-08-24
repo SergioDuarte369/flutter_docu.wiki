@@ -46,3 +46,18 @@
 -En el pasado usábamos el paquete mockito, desde Dart ha migrado a Null Safety, esto se ha complicado, por lo que tenemos que realizar unos pasos adicionales. Tambien necesitamos instalar build_runner (Esta dependencia nos permite generar código, cuando trabajamos con mob_x o json_serialization también usamos este para la generación de código)
 
 -Debido a los cambios que ha tenido este paquete y la mayor complejidad para usar mockito, vamos a realizarlos de otra forma. 
+
+### Code Coverage
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6059ede1d7b0e7025d170a0b&lesson=605f2d43e8f136025ed911e3)
+
+-El test coverage, nos dice cuanto de nuestro código hemos cubierto con nuestros test.
+
+COMANDOS:
+
+`flutter test --coverage` --> Esto va a correr nuestros test como lo hemos hecho antes, pero crea una carpeta llamada coverage con un archivo. Debemos añadir esta carpeta a -gitignore. Para visualizar el % del código que hemos cubierto, tenemos que instalar un complemento llamado lcov (para ios). En caso de windows tenemos que investigar como hacerlo.
+
+Tras esto ejecutamos el comando:
+genhtml coverage/lcov.info -o coverage/html
+
+--Tras esto vamos a ver la cantidad de líneas que hemos testeado sobre el total de líneas de nuestro código. Si tenemos la extensión live server de vscode instalada, podemos ver en línea index.html y ver en forma de gráfica la cantidad de código que hemos testeado en cada uno de nuestros archivos.
+
