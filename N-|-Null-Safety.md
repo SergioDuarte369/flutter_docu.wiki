@@ -158,4 +158,9 @@ A partir de Dart 2.12 o superior, todas las aplicaciones que usen esa versión o
 
 
 
+### Migrando una aplicación a Null Safety 
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=605243a1d7b0e7025d170798&lesson=605243b2d7b0e7025d170799)
+
+-Actualizando dependencias a Null Safety
+[link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=605243a1d7b0e7025d170798&lesson=60525605e8f136025ed90c0b)
 
