@@ -44,5 +44,8 @@
 `}`
 
 
+--Aquí estamos creando nuestros campos de texto, así como el tipo de teclado en función del tipo de input con el que vamos a trabajar en cada campo.
 
+--Tipo de teclado minuto 9 
+[link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666b4a678a5385f431026&lesson=5ef7e623a678a5385f431079)
 
