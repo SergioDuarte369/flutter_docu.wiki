@@ -240,3 +240,6 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 
 ## Orientación de la pantalla 
 [link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666b4a678a5385f431026&lesson=5ef6b2b7a678a5385f431031)
+
+## Tipo de keyboard
+[link](--Tipo de teclado minuto 9  [link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666b4a678a5385f431026&lesson=5ef7e623a678a5385f431079))
