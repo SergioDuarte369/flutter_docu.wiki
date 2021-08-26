@@ -257,3 +257,5 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 ## Definiendo Constraints para un Container
 [link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666b4a678a5385f431026&lesson=5ef913e8a678a5385f4310a7)
 
+## Widget Form para obtener el valor de los campos de texto, así como realizar validaciones
+[link - minuto 6:00](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666b4a678a5385f431026&lesson=5ef91648a678a5385f4310a9)
