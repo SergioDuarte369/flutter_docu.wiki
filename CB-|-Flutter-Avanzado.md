@@ -9,5 +9,40 @@
 --Aquí vamos a crear un IconContainer responsive
 [link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666b4a678a5385f431026&lesson=5ef6b2b7a678a5385f431031)
 
+--Creando la clase Responsive
+[link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666b4a678a5385f431026&lesson=5ef7e5bfa678a5385f431077)
+
+--Aquí tenemos un ejemplo del código usado para crear la clase Responsive
+
+`import 'package:flutter/cupertino.dart';`
+`import 'dart:math' as math;`
+
+`class Responsive {`
+  `double? _width, _height, _diagonal;`
+
+  `double? get width => _width;`
+  `double? get height => _height;`
+  `double? get diagonal => _diagonal;`
+
+  `static Responsive of(BuildContext context) => Responsive(context);`
+
+  `Responsive(BuildContext context) {`
+    `final Size size = MediaQuery.of(context).size;`
+    `this._width = size.width;`
+    `this._height = size.height;`
+
+    `///Usamos el teorema de Pitágoras para calcular la diagonal`
+    `///c2 +a2 + b2 => c = sqrt(a2 + b2);`
+    `this._diagonal = math.sqrt(`
+      `math.pow(_width as double, 2) + math.pow(_height as double, 2),`
+    `);`
+  `}`
+
+  `double wp(double percent) => _width! * percent / 100;`
+  `double hp(double percent) => _height! * percent / 100;`
+  `double dp(double percent) => _diagonal! * percent / 100;`
+`}`
+
+
 
 
