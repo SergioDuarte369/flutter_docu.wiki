@@ -254,3 +254,6 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 -Minuto 2
 [link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666b4a678a5385f431026&lesson=5ef6b2aca678a5385f43102f)
 
+## Definiendo Constraints para un Container
+[link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666b4a678a5385f431026&lesson=5ef913e8a678a5385f4310a7)
+
