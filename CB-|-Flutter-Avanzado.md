@@ -72,4 +72,7 @@
 **--IMPORTANTE**
 -Tenemos que asociar el key que hemos creado con un Form, si no lo hacemos, vamos a tener un error cuando hagamos submit usando dicho key, ya que nos aparecerá que no lo hemos asociado.
 
+--Creando la página de registro
+[link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666b4a678a5385f431026&lesson=5f1740cfbff7a12a2030a9f9)
+
 
