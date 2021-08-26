@@ -69,3 +69,7 @@
 -- Widget Form para obtener el valor de los campos de texto, así como realizar validaciones
 [link - minuto 6:00](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666b4a678a5385f431026&lesson=5ef91648a678a5385f4310a9)
 
+**--IMPORTANTE**
+-Tenemos que asociar el key que hemos creado con un Form, si no lo hacemos, vamos a tener un error cuando hagamos submit usando dicho key, ya que nos aparecerá que no lo hemos asociado.
+
+
