@@ -237,3 +237,6 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 
 ## Extension methods
 [link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=6059ede1d7b0e7025d170a0b&lesson=6059edf1d7b0e7025d170a0c)
+
+## Orientación de la pantalla 
+[link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666b4a678a5385f431026&lesson=5ef6b2b7a678a5385f431031)
