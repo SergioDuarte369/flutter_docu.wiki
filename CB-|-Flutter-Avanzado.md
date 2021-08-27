@@ -75,4 +75,20 @@
 --Creando la página de registro
 [link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666b4a678a5385f431026&lesson=5f1740cfbff7a12a2030a9f9)
 
+### Consumiendo una API Rest
+
+--Eligiendo el cliente http para Flutter
+[link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1de2d0cab4f041ccdc022)
+
+-Podemos trabajar con http paquete oficial de Flutter o con Dio. Es más recomendable trabajar con Dio.
+
+-Cuando trabajamos con tipos de datos aplication/json, si queremos usar http, tendremos que realizar un parseo previo para poder hacerlo, en caso de trabajar con el paquete Dio, este tipo de datos viene por defecto lo que nos ahorra tener que realizar dicho paso previo.
+
+--Para tener mejores log, usamos el paquete logger
+
+--Tenemos que instalar los permisos para poder llevar a cabo operaciones de internet en nuestro AndroidManifest.xml
+
+[link](https://developer.android.com/training/basics/network-ops/connecting?hl=es-419)
+
+
 
