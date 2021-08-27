@@ -90,5 +90,6 @@
 
 [link](https://developer.android.com/training/basics/network-ops/connecting?hl=es-419)
 
-
+--Consumiedo rutas desde Postman
+[link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1e110fa67ac0439ad0abd)
 
