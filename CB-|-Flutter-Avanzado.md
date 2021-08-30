@@ -189,5 +189,9 @@
     `}`
   `}`
 
+--Debemos implementar try/catch en nuestra peticiones para poder capturar los errores así como evitar fallos que provoquen errores críticos en nuestra aplicaciones. Usando try/catch cuando tenemos errores podemos mostrarlos con logger o realizar prints, así capturamos y podemos arreglar los errores.
+
+--ES RECOMENDABLE usar logger, este paquete nos ayuda a encontrar de forma más fácil los erroes, así como poder mostrar los errores de una forma que nos ayuda a capturarlos de forma más sencilla.
+
 
 
