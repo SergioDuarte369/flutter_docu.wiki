@@ -193,5 +193,7 @@
 
 --ES RECOMENDABLE usar logger, este paquete nos ayuda a encontrar de forma más fácil los erroes, así como poder mostrar los errores de una forma que nos ayuda a capturarlos de forma más sencilla.
 
+--Creando un Progress Dialog mientras que cargan nuestros datos
 
+[link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1ee6afa67ac0439ad0ac1)
 
