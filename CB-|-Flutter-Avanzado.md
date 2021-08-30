@@ -93,3 +93,101 @@
 --Consumiedo rutas desde Postman
 [link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1e110fa67ac0439ad0abd)
 
+--Consumiendo una ruta de registro desde nuestra app
+[link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1e351fa67ac0439ad0abf)
+
+--IMPORTANTE-- Cuando trabajamos con Dio, NO es necesario crear en los headers "content-type/application json" ya que por defecto tiene definida esta configuración
+
+--Ejemplo de una llamada
+
+`import 'package:dio/dio.dart';`
+`import 'package:logger/logger.dart';`
+
+`class AuthenticationAPI {`
+  `///Creamos una instancia de la clase dio`
+  `final Dio _dio = Dio();`
+
+  `///Creamos instancia para logger`
+  `final Logger _logger = Logger();`
+
+  `Future<void> register({`
+    `required String username,`
+    `required String email,`
+    `required String password,`
+  `}) async {`
+    `///Aquí podemos omitir el tipo de dato porque ya sabemos que va a ser de tipo response`
+    `///Si aquí le decimos que va a ser de tipo String y quitamos Response como el tipo de dato, response.data va a ser de tipo String`
+    `final response = await _dio.post<String>(`
+      `"https://curso-api-flutter.herokuapp.com/api/v1/register",`
+      `options: Options(headers: {`
+        `"Content-Type": "application/json",`
+      `}),`
+    `);`
+
+    `response.data;`
+  `}`
+`}`
+
+--Si no especificamos el tipo de dato de dio.post, este será de tipo dynamic, en caso de haberlo especificado, será del tipo que hayamos establecido.
+
+--También para especificar el dato podemos hacerlo de la siguiente forma:
+`final Response<String >response = await _dio.post<String>`
+
+--Después hemos creado en data, los datos que vamos a enviar en la petición que estamos realizando.
+
+
+`import 'package:dio/dio.dart';`
+`import 'package:logger/logger.dart';`
+
+`class AuthenticationAPI {`
+  `///Creamos una instancia de la clase dio`
+  `final Dio _dio = Dio();`
+
+  `///Creamos instancia para logger`
+  `final Logger _logger = Logger();`
+
+  `Future<void> register({`
+    `required String username,`
+    `required String email,`
+    `required String password,`
+  `}) async {`
+    `///Aquí podemos omitir el tipo de dato porque ya sabemos que va a ser de tipo response`
+    `///Si aquí le decimos que va a ser de tipo String y quitamos Response como el tipo de dato, response.data va a ser de tipo String`
+    `final response = await _dio`
+        `.post("https://curso-api-flutter.herokuapp.com/api/v1/register",`
+            `options: Options(headers: {`
+              `"Content-Type": "application/json",`
+            `}),`
+            `data: {`
+          `"username": username,`
+          `"email": email,`
+          `"password": password,`
+        `});`
+
+    `_logger.i(response.data);`
+  `}`
+`}`
+
+-Después vamos a consumir este método desde otra clase en la que estamos realizando submit.
+
+-Aquí tenemos el código que estamos usando dentro del submit en esta app. Así como la variables que hemos creado para usar en el método submit
+
+`  GlobalKey<FormState> _formKey = GlobalKey();`
+  `String _email = "";`
+  `String _password = "";`
+  `String _username = "";`
+
+  `final AuthenticationAPI _authenticationAPI = AuthenticationAPI();`
+
+  `_submit() {`
+    `//Esto devuelve un bool, que será true, en caso de haber pasado todas las validaciones`
+    `//dentro del Form. Será false en caso de que alguna validación no pase.`
+    `final isOk = _formKey.currentState!.validate();`
+    `print("Form is ok $isOk");`
+    `if (isOk) {`
+      `_authenticationAPI.register(username: _username, email: _email, password: _password)`
+    `}`
+  `}`
+
+
+
