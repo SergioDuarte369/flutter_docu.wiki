@@ -222,3 +222,5 @@
 
 --Cuando usamos inyección de dependencias y estamos inyectando la depedencia que tenemos en dependency_injection.dart debemos tener en cuenta que la instancia es la misma aunque la tengamos en varios archivos. Es importante tener esto en cuenta.
 
+--Clase con datos genéricos
+[link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1f6080cab4f041ccdc02e)
