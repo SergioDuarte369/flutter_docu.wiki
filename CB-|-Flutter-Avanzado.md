@@ -220,3 +220,5 @@
 -Vamos a usar inyección de dependencias para no tener que estar creando constantemente nuevas instancias en cada clase o archivo en donde quremos usarlo. Para evitar esto, vamos a usar inyección de dependencias para evitar esto. 
 -Podemos realizar inyección de dependencias sin la necesidad de usar una libreria, pero normalmente necesitamos usar el BuildContext, en este caso NO queremos usar el BuildContext, por esto estamos usando la librería get_it.
 
+--Cuando usamos inyección de dependencias y estamos inyectando la depedencia que tenemos en dependency_injection.dart debemos tener en cuenta que la instancia es la misma aunque la tengamos en varios archivos. Es importante tener esto en cuenta.
+
