@@ -224,3 +224,17 @@
 
 --Clase con datos genéricos
 [link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1f6080cab4f041ccdc02e)
+
+-Estamos usando datos genéricos para tener mayor flexibilidad en nuestra clase cuando realicemos las llamadas
+
+-Guardando la sesión en el dispositivo
+[link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1f6150cab4f041ccdc030)
+
+-Para guardar los datos de inicio de sesión en el dispositivo vamos a usar, **flutter_secure_storage**. Esto nos ayuda a guardar de forma segura cierta información como la de inicio de sesión. 
+
+-IMPORTANTE- debemos tener cuidado y no usar **shared_preferences** para esto, debido a que este paquete lo almacena en forma de texto plano y esta información es facilemente accesible. Por lo que NO debemos usarlo para guardar información sensible. Así como la puede llegar a compartir con otras aplicaciones, esto es un fallo de seguridad, por lo que no debemos usarlo para datos sensibles.
+
+--También vamos a realizar inyección de dependencias para AuthenticationClient, al igual que hemos hecho con AuthenticationAPI.
+
+
+ 
