@@ -204,3 +204,13 @@
 [link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1ee80fa67ac0439ad0ac3)
 
 --Mostrando errores al consumir la ruta de la API[link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1eed9fa67ac0439ad0ac5)`
+
+--Consumiendo la ruta de login
+[link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1ef630cab4f041ccdc02a)
+
+--Cuando consumimos la ruta correctamente, tenemos de vuelta un token para el inicio de sesión que tiene un tiempo de vida predeterminado
+
+--**IMPORTANTE**--
+-Creando una clase para procesar todas las peticiones a nuestra API
+
+[link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1f1660cab4f041ccdc02c)
