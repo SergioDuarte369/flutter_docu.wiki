@@ -214,3 +214,9 @@
 -Creando una clase para procesar todas las peticiones a nuestra API
 
 [link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1f1660cab4f041ccdc02c)
+
+-Dentro de Dio(), pasamos BaseOptions para poder definir la ruta que vamos a consumir, vamos a usar una ruta base, después en cada llamada, pasaremos el pedazo de la ruta que es dinámico para que se le agregue a la ruta base, para así realizar nuestras llamadas al endpoint deseado de nuestra API
+
+-Vamos a usar inyección de dependencias para no tener que estar creando constantemente nuevas instancias en cada clase o archivo en donde quremos usarlo. Para evitar esto, vamos a usar inyección de dependencias para evitar esto. 
+-Podemos realizar inyección de dependencias sin la necesidad de usar una libreria, pero normalmente necesitamos usar el BuildContext, en este caso NO queremos usar el BuildContext, por esto estamos usando la librería get_it.
+
