@@ -197,3 +197,10 @@
 
 [link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1ee6afa67ac0439ad0ac1)
 
+-Vamos a mostrar este progressDialog mientras que se realizar nuestra petición, para así dejar saber a los usuarios que se está realizando una tarea que va a tomar un poco de tiempo. De no hacer esto podría dar la impresión de que la app se ha quedado colgada.
+
+
+--Creando la clase HttpResponse
+[link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1ee80fa67ac0439ad0ac3)
+
+--Mostrando errores al consumir la ruta de la API[link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1eed9fa67ac0439ad0ac5)`
