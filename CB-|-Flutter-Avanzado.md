@@ -256,3 +256,8 @@
 
 --Trabajando con llamadas para subir archivos y adjuntos de tipo imagen
 [link - 16:00](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1f64f0cab4f041ccdc03a)
+
+--Para acceder facilmente al path del archivo de la imagen, vamos a usar el paquete path de pub.dev
+
+--Aquí vamos a trabajar con el paquete path para trabajar de forma más fácil con los path
+[link --- 18:17](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1f64f0cab4f041ccdc03a)
