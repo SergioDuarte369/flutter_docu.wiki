@@ -243,3 +243,5 @@
 [link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1f6300cab4f041ccdc034)
 
 -Vamos a crear un Singleton para evitar tener que estar creando constantemente instancias de Logger en cada archivo en donde queremos usar Logger
+
+-Un singlenton es una clase que sólo instanciamos dentro de la misma clase de forma privada, y despúes creamos un get para poder acceder a la instancia privada que hemos creado, de esta forma esta clase no puede ser instanciada desde fuera de nuestra clase y siempre que la llamemos vamos a estar trabajando con la misma instancia de dicha clase.
