@@ -259,3 +259,7 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 
 ## Widget Form para obtener el valor de los campos de texto, así como realizar validaciones
 [link - minuto 6:00](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666b4a678a5385f431026&lesson=5ef91648a678a5385f4310a9)
+
+## Trabajar con DateTime para averiguar la diferencia entre fechas
+[link 7:00](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1f63c0cab4f041ccdc036)
+ --Cuando trabajamos con varios tipos de DateTime, podemos usar diferentes métodos que nos proveén este tipo de datos. Usando variable1.difference(variable2); --de esta forma podemos obtener la diferencia entre varias propiedades que deben ser de tipo DateTime
