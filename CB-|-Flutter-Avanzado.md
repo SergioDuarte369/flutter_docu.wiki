@@ -251,3 +251,6 @@
 
 -Necesito hacer un petición al endpoint para refrescar el token que ha caducado, para poder renovar el token cuando el nuestro haya expirado el timepo de vida
 
+--Refresh Tokens 2
+[link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1f63c0cab4f041ccdc036)
+
