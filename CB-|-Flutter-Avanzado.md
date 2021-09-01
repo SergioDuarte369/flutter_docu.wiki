@@ -239,3 +239,7 @@
 --Obteniendo la información del usuario
 [link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1f6200cab4f041ccdc032)
 
+--Singleton para Logger
+[link](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1f6300cab4f041ccdc034)
+
+-Vamos a crear un Singleton para evitar tener que estar creando constantemente instancias de Logger en cada archivo en donde queremos usar Logger
