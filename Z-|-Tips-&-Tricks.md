@@ -263,3 +263,7 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 ## Trabajar con DateTime para averiguar la diferencia entre fechas
 [link 7:00](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1f63c0cab4f041ccdc036)
  --Cuando trabajamos con varios tipos de DateTime, podemos usar diferentes métodos que nos proveén este tipo de datos. Usando variable1.difference(variable2); --de esta forma podemos obtener la diferencia entre varias propiedades que deben ser de tipo DateTime
+
+## Creando un model para trabajar con un Map en llamadas a una API
+
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f30614414071a44dec5f02f)
