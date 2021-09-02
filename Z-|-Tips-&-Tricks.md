@@ -273,3 +273,7 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 
 ## Retornar datos de una página con GetX
 [link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f3097e414071a44dec5f052)
+
+## Creando model para un archivo json en nuestra aplicación
+
+[link 4:00](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f3159e614071a44dec5f092)
