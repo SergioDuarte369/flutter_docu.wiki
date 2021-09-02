@@ -649,3 +649,10 @@ final controller = Get.find<GlobalController>();
 -Trabajando con varios Obx dentro de un mismo Widget, hacemos que sólo se re-renderice el Obx y las partes de nuestro Widget que son necesarios el resto no se re-renderiza, esto es un gran ahorro de recursos en nuestros dispositivos.
 
 
+-Vamos a trabajar con Listas y Maps con programación reactiva en Getx
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f31bd60da96d044fb9c20ca)
+
+--**IMPORTANTE**
+-Cuando trabajamos con tipos de datos primitivos (String,bool,int,double). EStos no pueden ser heredados y la única forma de actualizar su valor es usando .value.
+-Cuando trabajamos con List,Maps o instancias de una clase, en estos caso no vamos a usar value, haremos el uso normal que hacer siempre. NO tenemos que usar value.
+
