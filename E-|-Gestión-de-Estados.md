@@ -623,5 +623,10 @@ usando este contexto no tenemos errores porque LoginPage, está dentro del Provi
 `}`
 
 
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f316af9da96d044fb9c2072)
 
+--Ahora vamos a renderizar en pantalla los productos que estamos cargando de nuestro json
+
+--Como estamos trabajando con Global States, podemos acceder desde cualquier parte de nuestro código a nuestro estado global. Para esto vamos a usar.
+final controller = Get.find<GlobalController>();
 
