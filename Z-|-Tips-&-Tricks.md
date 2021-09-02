@@ -299,3 +299,4 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
   `//Cuando creamos un lista vacía, lo hacemos [];`
   `Map<String, Product> _favourites = Map();`
   `Map<String, Product> get favourites => _favourites;`
+
