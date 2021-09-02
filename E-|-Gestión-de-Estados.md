@@ -656,3 +656,6 @@ final controller = Get.find<GlobalController>();
 -Cuando trabajamos con tipos de datos primitivos (String,bool,int,double). EStos no pueden ser heredados y la única forma de actualizar su valor es usando .value.
 -Cuando trabajamos con List,Maps o instancias de una clase, en estos caso no vamos a usar value, haremos el uso normal que hacer siempre. NO tenemos que usar value.
 
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f31bd66da96d044fb9c20cc)
+
+--Vamos a escuchar cambios en una instancia de una clase usando observable.
