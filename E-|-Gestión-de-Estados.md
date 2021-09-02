@@ -630,3 +630,5 @@ usando este contexto no tenemos errores porque LoginPage, está dentro del Provi
 --Como estamos trabajando con Global States, podemos acceder desde cualquier parte de nuestro código a nuestro estado global. Para esto vamos a usar.
 final controller = Get.find<GlobalController>();
 
+--También podemos usar un GetBuilder, diciendo que es de tipo <GlobalController>, no necesitamos hacer init, ya que este está dentro del estado global
+
