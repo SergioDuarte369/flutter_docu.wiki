@@ -267,3 +267,6 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 ## Creando un model para trabajar con un Map en llamadas a una API
 
 [link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f30614414071a44dec5f02f)
+
+## Cómo retornar datos de una clase al navegar entre pantallas GetX.
+[link - 6:00](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f3097aeda96d044fb9c2031)
