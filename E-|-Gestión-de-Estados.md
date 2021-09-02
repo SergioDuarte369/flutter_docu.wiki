@@ -587,3 +587,7 @@ usando este contexto no tenemos errores porque LoginPage, está dentro del Provi
 
 --Cómo pasar datos a una página con GetX
 [link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f3097aeda96d044fb9c2031)
+
+
+-Retornar datos de una página con GetX
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f3097e414071a44dec5f052)
