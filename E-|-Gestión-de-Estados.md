@@ -582,3 +582,8 @@ usando este contexto no tenemos errores porque LoginPage, está dentro del Provi
 
 --Vamos a realizar algunas llamadas a la api de reqres, para ver cómo trabajamos con Get y llamadas a APIs
 
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f3097cfda96d044fb9c2033)
+
+
+--Cómo pasar datos a una página con GetX
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f3097aeda96d044fb9c2031)
