@@ -632,3 +632,5 @@ final controller = Get.find<GlobalController>();
 
 --También podemos usar un GetBuilder, diciendo que es de tipo <GlobalController>, no necesitamos hacer init, ya que este está dentro del estado global
 
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f316b38da96d044fb9c2075)
+
