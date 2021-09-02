@@ -642,3 +642,10 @@ final controller = Get.find<GlobalController>();
 -Para acceder al valor de los tipos de datos primitivos tenemos que hacer controller.propiedad.value.
 
 -Para escuchar estos cambios en los lugares donde quiero mostrar estas propiedad reactivas, tengo que usar el Widget Obx, tiene una propiedad builder que retorna un Widget. En caso de no retornar un Widget tenemos que hacer uso de otro Widget para mostrar nuestro propiedades reactivas.
+
+-Gracias a usar Obx, en nuestra vistas, esto nos ayuda a no renderizar partes innecesarias de nuestras aplicaciones, lo que nos ayuda a mejorar el rendimiento de estas al realizar menos renderizaciones de Widgets que no son necesarios renderizar cuando hay algún cambio en nuestra vista.
+
+--**VENTAJAS**
+-Trabajando con varios Obx dentro de un mismo Widget, hacemos que sólo se re-renderice el Obx y las partes de nuestro Widget que son necesarios el resto no se re-renderiza, esto es un gran ahorro de recursos en nuestros dispositivos.
+
+
