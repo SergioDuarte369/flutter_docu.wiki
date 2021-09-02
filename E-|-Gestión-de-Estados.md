@@ -575,5 +575,10 @@ usando este contexto no tenemos errores porque LoginPage, está dentro del Provi
 --Actualizar vistas mediante ids
 [link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f30613ada96d044fb9c200b)
 
+--Vamos a usar ids, para mejorar el rendimiento de nuestra pantalla y así evitar la renderización de partes de nuestra pantalla que no es necesario hacerlas.
 
+
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f30614414071a44dec5f02f)
+
+--Vamos a realizar algunas llamadas a la api de reqres, para ver cómo trabajamos con Get y llamadas a APIs
 
