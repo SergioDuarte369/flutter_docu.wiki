@@ -591,3 +591,37 @@ usando este contexto no tenemos errores porque LoginPage, está dentro del Provi
 
 -Retornar datos de una página con GetX
 [link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f3097e414071a44dec5f052)
+
+## Estados Globales con GetX
+--PAra trabajar con estados globales, tenemos que pasar el estado de la siguiente forma:
+`Get.put(GlobalController());`
+
+-Esto lo hacemos desde el main.dart justo debajo de nuestro build.
+
+`import 'package:flutter/material.dart';`
+`import 'package:gestion_estados_getx/controller/global_controller.dart';`
+`import 'package:gestion_estados_getx/pages/splash_page.dart';`
+`import 'package:get/get.dart';`
+
+`void main() {`
+  `runApp(MyApp());`
+`}`
+
+`class MyApp extends StatelessWidget {`
+  `@override`
+  `Widget build(BuildContext context) {`
+    `Get.put(GlobalController());`
+    `return GetMaterialApp(`
+      `title: "Flutter GetX",`
+      `theme: ThemeData(`
+        `primarySwatch: Colors.blue,`
+        `visualDensity: VisualDensity.adaptivePlatformDensity,`
+      `),`
+      `home: SplashPage(),`
+    `);`
+  `}`
+`}`
+
+
+
+
