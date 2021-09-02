@@ -444,3 +444,132 @@ usando este contexto no tenemos errores porque LoginPage, está dentro del Provi
 
 --Ciclo de vida de un GetXController 
 [link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f306112da96d044fb9c2006)
+
+
+
+-**IMPORTANTE**-
+--Para poder navegar entre pantallas, mostrar diálogos o snackbar sin la necesidad de usar un contexto, tenemos que retornar en nuestro main, GetMaterialApp, en lugar de retornar MaterialApp.
+
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f306118da96d044fb9c2008)
+
+
+--Vamos a mostrar un ejemplo usando los distintos métodos del ciclo de vida de un GetXController. En el ejemplo tenemos los siguiente archivos. SplashPage, HomePage, SplashController y HomeController, mostramos el código.
+
+**--HomeController**
+`import 'package:get/get.dart';`
+
+`class HomeController extends GetxController {`
+  `int _counter = 0;`
+
+  `int get counter => _counter;`
+
+  `///Usando onInit, es igual a tener un initState en un StateFulWidget`
+  `@override`
+  `void onInit() {`
+    `super.onInit();`
+    `print("same as initState");`
+  `}`
+
+  `///Cuando queremos mostrar un dialogos snackbars, o navegar a cualquier otra página, cualquier cosa que necesitamos mostrar cuando el widget ya se ha renderizado completamente en pantalla`
+  `///tenemos que usar onReady --- Esto se va a ejecutar después de onInit, cuando el widget ha sido renderizado completamente`
+  `@override`
+  `void onReady() {`
+    `super.onReady();`
+    `print("onReady");`
+  `}`
+
+  `void increment() {`
+    `this._counter++;`
+    `update();`
+  `}`
+`}`
+
+
+**--SplashController**
+`import 'package:gestion_estados_getx/pages/home_page.dart';`
+`import 'package:get/get.dart';`
+
+`class SplashController extends GetxController {`
+  `@override`
+  `void onReady() {`
+    `super.onReady();`
+    `Future.delayed(Duration(seconds: 2), () {`
+      `///USamos off, en lugar de to, para eliminar las páginas del historial, así prevenimos que los usuarios puedan volver a la SplashPage`
+      `Get.off(`
+        `HomePage(),`
+        `transition: Transition.zoom,`
+      `);`
+    `});`
+  `}`
+
+  `@override`
+  `void onClose() {`
+    `///Aquí liberaríamos los recursos que ya no necesitamso`
+    `///También podemos crear el onClose en nuestra page, concretamente en dispose dentro de nuestro GetBuilder`
+    `print("same as dispose");`
+    `super.onClose();`
+  `}`
+`}`
+
+
+**--HomePage**
+
+`import 'package:flutter/material.dart';`
+`import 'package:gestion_estados_getx/controller/home_controller.dart';`
+`import 'package:get/get.dart';`
+
+`class HomePage extends StatelessWidget {`
+  `//Aqui habíamos creado una instacia del controller que íbamos a usar, pero es innecesario`
+  `//Podemos pasar directamente HomeController() en el initState y nos va a funcionar exactamente igual`
+  `// final HomeController homeController = HomeController();`
+
+  `@override`
+  `Widget build(BuildContext context) {`
+    `return GetBuilder<HomeController>(`
+        `init: HomeController(),`
+        `builder: (_) {`
+          `return Scaffold(`
+            `body: Center(`
+              `child: Text(_.counter.toString()),`
+            `),`
+            `floatingActionButton: FloatingActionButton(`
+              `onPressed: () {`
+                `_.increment();`
+              `},`
+              `child: Icon(Icons.add),`
+            `),`
+          `);`
+        `});`
+  `}`
+`}`
+
+**--SplashPage**
+
+`import 'package:flutter/material.dart';`
+`import 'package:gestion_estados_getx/controller/splash_controller.dart';`
+`import 'package:get/get.dart';`
+
+`class SplashPage extends StatelessWidget {`
+  `const SplashPage({Key? key}) : super(key: key);`
+
+  `@override`
+  `Widget build(BuildContext context) {`
+    `return GetBuilder<SplashController>(`
+      `init: SplashController(),`
+      `dispose: (_) {`
+        `print("same as normal dispose");`
+      `},`
+      `initState: (_) {},`
+      `builder: (_) {`
+        `return Scaffold(`
+          `body: Center(`
+            `child: CircularProgressIndicator(),`
+          `),`
+        `);`
+      `},`
+    `);`
+  `}`
+`}`
+
+
+
