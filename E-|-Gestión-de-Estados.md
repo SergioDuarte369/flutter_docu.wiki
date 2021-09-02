@@ -634,3 +634,11 @@ final controller = Get.find<GlobalController>();
 
 [link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f316b38da96d044fb9c2075)
 
+## Estados Reactivos con GetX
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f3198a3da96d044fb9c20a3)
+
+-Cuando trabajamos con tipos de datos reactivos, tenemos que crear nuestras variables con tipos de datos reactivos, además tenemos que usar .obs.
+
+-Para acceder al valor de los tipos de datos primitivos tenemos que hacer controller.propiedad.value.
+
+-Para escuchar estos cambios en los lugares donde quiero mostrar estas propiedad reactivas, tengo que usar el Widget Obx, tiene una propiedad builder que retorna un Widget. En caso de no retornar un Widget tenemos que hacer uso de otro Widget para mostrar nuestro propiedades reactivas.
