@@ -370,3 +370,77 @@ usando este contexto no tenemos errores porque LoginPage, está dentro del Provi
 --Connectivity
 -Vamos a implementar la funcionalidad para que detecte si estamos conectados o no, a internet.
 [link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=5f16fcbbe8db8411acd147c2&lesson=6055efeae8f136025ed90dae)
+
+
+# GetX
+### Gestión de Estados con GetX y GetX Pattern
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f3060b314071a44dec5f02d)
+
+--Para trabajar con GetX, primero tenemos que instalar el paquete get: en nuestro pubspec.yaml
+
+--Cuando trabajamos con Getx, no necesitamos crear StatefulWidget, gracias a GetX podemos crear StatelessWidget para manejar nuestro estados. 
+
+-Toda la lógica de nuestras aplicaciones se encontrará en los controllers, debe estar toda en estos. Por lo que si queremos copiar una funcionalidad de una app a otra, tan sólo necesitaremos copiar los controllers.
+
+--En GetX tenemos dos formas de manejar nuestro estado:
+`1-Gestor de estado simple (GetBuilder) 2-Gestor de estado reactivo(GetX/Obx)`
+
+[Documentación State Management in GetX](https://github.com/jonataslaw/getx/blob/master/documentation/en_US/state_management.md#simple-state-manager)
+
+
+### Gestor de Estados simple
+-No necesitamos usar StatefulWidget.
+-Sólo actualiza los widgets que se requieran, optimizacion del rendimiento
+-Toda la lógica de la app se encontrará en controllers,no en la UI
+-Podmeos renderizar eventos en el arranque de nuestra app, usando init en GetBuilder, esto es igual que initState en los StatefulWidget.
+
+--Aquí tenemos un ejemplo de cómo sería nuestra clase aplicación de contador, la cual aparece al crear una aplicación de Flutter, creada con GetX(simple state manager).
+
+--Esto sería nuestra home_page.dart
+
+`import 'package:flutter/material.dart';`
+`import 'package:gestion_estados_getx/controller/home_controller.dart';`
+`import 'package:get/get.dart';`
+
+`class HomePage extends StatelessWidget {`
+  `//Aqui habíamos creado una instacia del controller que íbamos a usar, pero es innecesario`
+  `//Podemos pasar directamente HomeController() en el initState y nos va a funcionar exactamente igual`
+  `// final HomeController homeController = HomeController();`
+
+  `@override`
+  `Widget build(BuildContext context) {`
+    `return GetBuilder<HomeController>(`
+        `init: HomeController(),`
+        `builder: (_) {`
+          `return Scaffold(`
+            `body: Center(`
+              `child: Text(_.counter.toString()),`
+            `),`
+            `floatingActionButton: FloatingActionButton(`
+              `onPressed: () {`
+                `_.increment();`
+              `},`
+              `child: Icon(Icons.add),`
+            `),`
+          `);`
+        `});`
+  `}`
+`}`
+
+--Aquí tenemos el home_controller.dart
+
+`import 'package:get/get.dart';`
+
+`class HomeController extends GetxController {`
+  `int _counter = 0;`
+
+  `int get counter => _counter;`
+
+  `void increment() {`
+    `this._counter++;`
+    `update();`
+  `}`
+`}`
+
+--Ciclo de vida de un GetXController 
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f306112da96d044fb9c2006)
