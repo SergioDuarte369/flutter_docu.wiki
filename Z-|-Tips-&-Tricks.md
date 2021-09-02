@@ -280,3 +280,22 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 
 ## Agregando productos a una lista de favoritos
 [link - 4:52](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f316af9da96d044fb9c2072)
+
+## Trabajando con listas de elementos seleccionados
+--Cuando trabajamos con listas de elementos seleccionados, es preferible trabajar con Maps, ya que es más sencillo añadir y realizar diferentes tareas con estos que con listas.
+
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f316b38da96d044fb9c2075)
+
+--**IMPORTANTE**
+  Cuando creamos un Map vació lo hacemos Map();
+  Cuando creamos un lista vacía, lo hacemos [];
+
+--Código de ejemplo:
+
+`  List<Product> _products = [];`
+  `List<Product> get products => _products;`
+
+  `//Cuando creamos un Map vació lo hacemos Map();`
+  `//Cuando creamos un lista vacía, lo hacemos [];`
+  `Map<String, Product> _favourites = Map();`
+  `Map<String, Product> get favourites => _favourites;`
