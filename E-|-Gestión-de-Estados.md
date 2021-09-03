@@ -722,4 +722,14 @@ final controller = Get.find<GlobalController>();
 
 --De esta forma podemos trabajar con Estados Globales y con estados reactivos.
 
+## Trabajando con Workers y Estados Reactivos en GetX 
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f31eb8014071a44dec5f0fb)
 
+## GetX Pattern
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f592e8e0cab4f041ccdb20a&lesson=5f592e9c0cab4f041ccdb20b)
+
+--Cuando estamos usando bindings en nuestro proyecto no es necesario que usemos init en GetBuider para iniciar nuestros estados con los controllers, es suficiente con pasar el tipo de controller en `GetBuilder<SplashController>()`. Pero no tenemos que iniciarlos en init. Para hacer esto tenemos que pasar en el archivo app_pages.dart en donde estamos creando la lista de nuestra pages, dentro de GetPage, tenemos que usar bindings para hacer el bindings y evitarnos tener que usar init después en el momento de usarlo para iniciar nuestros estados con nuestros controller
+
+
+**IMPORTANTE**
+-Cuando usamos este patrón para la creación de nuestras aplicaciones y usamos los bindings. Después en main, tenemos que crear nuestro home: con el Widgets de la pantalla que vamos a renderizar la primera. Como usamos bindings, tenemos que crear en main initialBinding: y pasar el archivo de bindings que corresponde a esa pantalla. Por último debemos pasar getPages, en donde tenemos que pasar todas las páginas de nuestra aplicación. Como nosotros tenemos todo esto en el archivo app_pages.dart en formato de lista, tan sólo tenemos que acceder a esta desde la propiedad getPages de nuestro GetMaterialApp en main para tener todas nuestras páginas disponibles. `getPages: AppPages.pages`
