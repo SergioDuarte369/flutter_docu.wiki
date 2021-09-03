@@ -745,3 +745,8 @@ final controller = Get.find<GlobalController>();
 [link - 19:00](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f592e8e0cab4f041ccdb20a&lesson=5f5944f1fa67ac0439acfd22)
 
 --Aquí vamos mostrar la forma para poder crear los bindings de forma que no tengamos que crear gran cantidad de código en cada clase bindings que después va a complicarnos la realización de las pruebas unitarias cuando estemos testeando nuestra aplicación.
+--Para ello vamos a realizar inyección de dependencias para realizarlo de una forma más sencilla. Aquí vamos a mostrar el código que teníamos que crear en cada bindings y el cual vamos a remplazar y mejorar usando inyección de dependencias.
+
+` Dio _dio = Dio(BaseOptions(baseUrl: Constant.THE_MOVIE_DB_BASE_URL));`
+` final api = AuthenticationAPI(_dio);`
+` final repository = AuthenticationRepository(api);`
