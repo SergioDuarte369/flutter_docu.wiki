@@ -667,3 +667,59 @@ final controller = Get.find<GlobalController>();
 ## Programación Reactiva con Estados Globales
 [link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f31e99cda96d044fb9c20de)
 
+--Cuando trabajamos con Estados Globales tenemos la ventaja de que podemos acceder a estos desde cualquier parte de nuestra aplicación. Para acceder a ellos hacemos lo siguiente.
+
+1-En nuestro main, tenemos que crear nuestro estados como Global:
+
+`Get.put(SocketClientController());`
+
+2-Después de esto, en caso de que lo necesitemos vamos a crear nuestro controller para almacenar toda la lógica de dicho estado. En nuestro caso hemos usado esta lógica dentro de socket_client_controller.dart
+
+`import 'dart:async';`
+
+`import 'package:faker/faker.dart';`
+`import 'package:get/get.dart';`
+
+`class SocketClientController extends GetxController {`
+  `RxString _message = "".obs;`
+  `RxString get message => _message;`
+
+  `Timer? _timer;`
+
+  `final _faker = Faker();`
+
+  `@override`
+  `void onInit() {`
+    `super.onInit();`
+    `_init();`
+  `}`
+
+  `_init() {`
+    `_timer = Timer.periodic(Duration(seconds: 5), (timer) {`
+      `// print(timer);`
+      `_message.value = _faker.lorem.sentence();`
+    `});`
+  `}`
+
+  `@override`
+  `void onClose() {`
+    `if (_timer != null) {`
+      `_timer!.cancel();`
+    `}`
+    `super.onClose();`
+  `}`
+`}`
+
+3-Finalmente para mostrar dicha lógica en nuestra UI, tenemos que realizar lo siguiente en nuestra vista. Tenemos dos opciones. A- Usar en el GetBuilder el tipo de  Estado Global que queremos usar. B- Crear una instancia find del controller de nuestro Estado Global. La opción B, sería así:
+
+`final controller = Get.find<SocketClientController>();`
+
+--Después en nuestra en el archivo donde hemos creado esta instancia, accederíamos a los datos de la siguiente forma para mostrarlos
+
+`controller.message.value`
+
+--En la vista esto lo podemos tener dentro de un Obx para mejorar el rendimiento o en cualqueir Widget individual para mostrarlo en la vista.
+
+--De esta forma podemos trabajar con Estados Globales y con estados reactivos.
+
+
