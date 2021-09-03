@@ -661,4 +661,9 @@ final controller = Get.find<GlobalController>();
 --Vamos a escuchar cambios en una instancia de una clase usando observable con GetX
 
 
+--Aquí vamos a convertir nuestra clase en observable para poder trabajar sin tener que usar .value para actualizar el estado de esta clase
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f31df1b14071a44dec5f0f5)
+
+## Programación Reactiva con Estados Globales
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f31e99cda96d044fb9c20de)
 
