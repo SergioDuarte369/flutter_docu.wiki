@@ -733,3 +733,15 @@ final controller = Get.find<GlobalController>();
 
 **IMPORTANTE**
 -Cuando usamos este patrón para la creación de nuestras aplicaciones y usamos los bindings. Después en main, tenemos que crear nuestro home: con el Widgets de la pantalla que vamos a renderizar la primera. Como usamos bindings, tenemos que crear en main initialBinding: y pasar el archivo de bindings que corresponde a esa pantalla. Por último debemos pasar getPages, en donde tenemos que pasar todas las páginas de nuestra aplicación. Como nosotros tenemos todo esto en el archivo app_pages.dart en formato de lista, tan sólo tenemos que acceder a esta desde la propiedad getPages de nuestro GetMaterialApp en main para tener todas nuestras páginas disponibles. `getPages: AppPages.pages`
+
+--IMPORTANTE--
+-Tenemos que iniciar nuestros estados con nuestro controller. Debemos hacerlo en init o con la inyección de dependencias. 
+
+
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f592e8e0cab4f041ccdb20a&lesson=5f5944f1fa67ac0439acfd22)
+
+--Vamos a realizar la comunicación de nuestra aplicación con la API themoviedb. Aquí vamos a crear models y todo lo necesario para realizar la comunicación con esta API desde nuestra aplicación
+
+[link - 19:00](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f592e8e0cab4f041ccdb20a&lesson=5f5944f1fa67ac0439acfd22)
+
+--Aquí vamos mostrar la forma para poder crear los bindings de forma que no tengamos que crear gran cantidad de código en cada clase bindings que después va a complicarnos la realización de las pruebas unitarias cuando estemos testeando nuestra aplicación.
