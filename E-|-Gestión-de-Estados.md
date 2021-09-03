@@ -658,4 +658,7 @@ final controller = Get.find<GlobalController>();
 
 [link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f31bd66da96d044fb9c20cc)
 
---Vamos a escuchar cambios en una instancia de una clase usando observable.
+--Vamos a escuchar cambios en una instancia de una clase usando observable con GetX
+
+
+
