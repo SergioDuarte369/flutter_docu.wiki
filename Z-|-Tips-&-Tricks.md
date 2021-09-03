@@ -300,3 +300,7 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
   `Map<String, Product> _favourites = Map();`
   `Map<String, Product> get favourites => _favourites;`
 
+
+## Creando copyWith y explicación
+[link 6:00](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f31bd66da96d044fb9c20cc)
+
