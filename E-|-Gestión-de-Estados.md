@@ -890,4 +890,6 @@ Después de crear ese archivo podemos ir sustituyendo la forma de trabajar que e
 [link - 9:00](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f592e8e0cab4f041ccdb20a&lesson=5f594512fa67ac0439acfd26)
 --Aquí vamos a realizar la inyección para nuestro Flutter Secure Storage, para manejar nuestra sesión en el dispositivo de forma local. Realizando la inyección de dependencias para poder trabajar de forma más sencilla.
 
+--Después hemos separado la lógica de la página de login y de la página home
+
 
