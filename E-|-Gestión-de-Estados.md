@@ -852,7 +852,32 @@ Después de crear ese archivo podemos ir sustituyendo la forma de trabajar que e
 `}`
 
 
+--Finalmente nuestra clase dependency_injection.dart --  quedaría de la siguiente forma:
+
+`import 'package:dio/dio.dart';`
+`import 'package:get/get.dart';`
+`import 'package:getx_pattern/app/data/providers/authentication_api.dart';`
+`import 'package:getx_pattern/app/data/repositories/authentication_repository.dart';`
+
+`///`
+`class DependencyInjection {`
+  `///Esta funcion va a ser la encargada de realizar la inyección de dependencias`
+  `///Hemos agregado static para después poder hacerlo de forma más fácil`
+  `static void init() {`
+    `Get.lazyPut(`
+      `() => Dio(BaseOptions(baseUrl: "https://api.themoviedb.org/3/")),`
+    `);`
+    `Get.lazyPut(() => AuthenticationAPI());`
+    `Get.lazyPut(() => AuthenticationRepository());`
+  `}`
+`}`
 
 
+--Al haber refactorizado esto, nuestras clases que usamos en la inyección de dependencias, ya no necesitan parámetros al crear dichas clases al ser creadas, esto nos facilita tanto la creación como el testing de nuestra aplicación.
+
+
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f592e8e0cab4f041ccdb20a&lesson=5f59450bfa67ac0439acfd24)
+
+--Aquí vamos a realizar autenticación usando nuestro user y password en la aplicación aplicacion el GetX Pattern
 
 
