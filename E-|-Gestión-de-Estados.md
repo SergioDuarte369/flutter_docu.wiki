@@ -750,3 +750,109 @@ final controller = Get.find<GlobalController>();
 ` Dio _dio = Dio(BaseOptions(baseUrl: Constant.THE_MOVIE_DB_BASE_URL));`
 ` final api = AuthenticationAPI(_dio);`
 ` final repository = AuthenticationRepository(api);`
+
+--Para evitar esto, hemos creado en la carpeta utils, un archivo llamado dependency_injectin.dart para manejar nuestra inyección de dependencias alli y evitar tener que realiar el proceso mostrado anteriormente en todos los archivos en donde queramos usarlo.
+
+Después de crear ese archivo podemos ir sustituyendo la forma de trabajar que estábamos realizando anteriormenente, por ejemplo en el archivo, authentication_api.dart, estaba usando lo siguiente:
+
+`final Dio _dio;`
+`AuthenticationAPI(this._dio);`
+
+--Después en lugar de usar eso, tenemos que usar lo siguiente:
+
+`final Dio _dio = Get.find<Dio>();`
+
+--Pero para que esto funcione, tengo que haber creado en dependency_injection.dart, lo siguiente, creamos esto en nuestra clase DependencyInjection.dart. Después de esto, tenemos que inicializarlo desde nuestra clase main.
+
+`class DependencyInjection {`
+  `///Esta funcion va a ser la encargada de realizar la inyección de dependencias`
+  `///Hemos agregado static para después poder hacerlo de forma más fácil`
+  `static void init() {`
+    `Get.lazyPut(`
+      `() => Dio(`
+        `BaseOptions(baseUrl: "https://api.themoviedb.org/3/"),`
+      `),`
+    `);`
+  `}`
+`}`
+
+--La inicialización desde nuestra clase main, la hacemos de la siguiente forma, en nuestra función main.dart en el void main, hacemos lo siguiente:
+
+`void main() {`
+  `DependencyInjection.init();`
+  `runApp(MyApp());`
+`}`
+
+--Después vamos a realizar el proceso de nuevo, pero en esta caso para nuestra clase authentication_repository, en donde tenemos el siguiente código:
+
+`class AuthenticationRepository {`
+  `final AuthenticationAPI _api;`
+  `AuthenticationRepository(this._api);`
+
+  `Future<RequestToken> newRequestToken() => _api.newRequestToken();`
+`}`
+
+--Vamosa realizar ciertas modificaciones y a prescindir de lo siguiente, y nuestra clase va a quedar de la siguiente forma:
+
+
+`class AuthenticationRepository {`
+  `final AuthenticationAPI _api = Get.find<AuthenticationAPI>();`
+  `// AuthenticationRepository(this._api);` --Esto ya no lo necesitamos
+
+  `Future<RequestToken> newRequestToken() => _api.newRequestToken();`
+`}`
+
+--Después tenemos que ir a nuestra clase dependency_injection.dart y añadir lo siguiente:
+
+`import 'package:dio/dio.dart';`
+`import 'package:get/get.dart';`
+`import 'package:getx_pattern/app/data/providers/authentication_api.dart';`
+
+`///`
+`class DependencyInjection {`
+  `///Esta funcion va a ser la encargada de realizar la inyección de dependencias`
+  `///Hemos agregado static para después poder hacerlo de forma más fácil`
+  `static void init() {`
+    `Get.lazyPut(`
+      `() => Dio(BaseOptions(baseUrl: "https://api.themoviedb.org/3/")),`
+    `);`
+    `Get.lazyPut(() => AuthenticationAPI());`
+  `}`
+`}`
+
+
+--Tras añadir esto, ya tenemos la inyección de dependencias en nuestro dependency_injection.dart. Tras esto podemos realizar lo siguiente. Vamos a la clase SplashController, en donde estábamos usando el constructor de nuestro SplashController, y vamos a nuestro dependency_injection.dart para iniciar AuthenticationRepository.dart. Dicha clase quedaría de la siguiente forma:
+
+`import 'package:get/get.dart';`
+`import 'package:getx_pattern/app/data/models/request_token.dart';`
+`import 'package:getx_pattern/app/data/repositories/authentication_repository.dart';`
+`import 'package:getx_pattern/app/routes/app_routes.dart';`
+
+`class SplashController extends GetxController {`
+  `final AuthenticationRepository _repository =`
+      `Get.find<AuthenticationRepository>();`
+
+  `// SplashController(this._repository);`
+
+  `@override`
+  `void onReady() {`
+    `// TODO: implement onReady`
+    `super.onReady();`
+    `_init();`
+  `}`
+
+  `_init() async {`
+    `try {`
+      `RequestToken requestToken = await _repository.newRequestToken();`
+      `Get.offNamed(AppRoutes.HOME);`
+    `} catch (e) {`
+      `print(e);`
+    `}`
+  `}`
+`}`
+
+
+
+
+
+
