@@ -893,3 +893,37 @@ Después de crear ese archivo podemos ir sustituyendo la forma de trabajar que e
 --Después hemos separado la lógica de la página de login y de la página home
 
 [link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f592e8e0cab4f041ccdb20a&lesson=5f594519fa67ac0439acfd28)
+
+--Vamos a arreglar un error, en nuestra inyección de dependencias, cuando usamos **lazyPut**, dejamos que GetX sea quien decida cuando se necesitan las dependencias y cuando se deben eliminar, en caso de que esto provoque errores en nuestra aplicación debemos usar **Get.put** o usar **Get.lazyPut **con el parámetro **fenix:true **, para evitar este tipo de errores en nuestra aplicación en los cuales no encuentra las dependencias debido a que lazyPut las ha destruído por su cuenta. 
+
+Cuando usamos lazyPut, si la dependencia ya ha sido destruído por alguna razón, usar fenix:true, va a reconstruirla para evitar que tengamos errores en nuestra aplicación.
+
+Aquí vamos a mostrar cómo quedaría de ambas formas el código, en caso de usar lazyPut:
+
+    `Get.lazyPut<FlutterSecureStorage>(() => FlutterSecureStorage(),`
+        `fenix: true);`
+
+-En caso de usar Get.put():
+`Get.put<FlutterSecureStorage>(FlutterSecureStorage());`
+
+--Cuando usamos Get.put, la instancias permanecen en memoria sin importar si están siendo usadas o no, en cambio cuando usamos lazyPut, estas se van a desechar y volver a crear cuando son necesarias.
+
+**--CASOS**:
+--Usar **Get.put()** --Es util cuando estamos creando **estados Globales** que van a permanecer toda la vida de nuestra aplicación vivos.
+
+--Ahora vamos a mostrar una lista de la películas más populares en nuestra aplicación:
+
+[link -- 8:30](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f592e8e0cab4f041ccdb20a&lesson=5f594519fa67ac0439acfd28)
+
+--Estamos creando un model Movie para poder trabajar con llamadas a la APi Themoviedb para mostrar las películas top rated.
+
+**_--Aquí estamos trabajando con llamadas a APIs, así ocmo trabajando con distintos tipos de repuesta, debemos examinar la API, así como la documentación de las llamadas a cada una de estos endpoints para tener mejor certeza e información para posibles llamadas a APIs con endpoints y tipos de datos similares._**
+
+
+
+
+
+
+
+
+
