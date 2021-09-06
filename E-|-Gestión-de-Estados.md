@@ -880,4 +880,14 @@ Después de crear ese archivo podemos ir sustituyendo la forma de trabajar que e
 
 --Aquí vamos a realizar autenticación usando nuestro user y password en la aplicación aplicacion el GetX Pattern
 
+--Tenemos que ir a dependency_injection.dart y tenemos que especificar el tipo de dato.
+
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f592e8e0cab4f041ccdb20a&lesson=5f594512fa67ac0439acfd26)
+
+--Vamos a guardar la sesión que acabamos de obtener en las preferencias del dispositivo.
+
+--
+[link - 9:00](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f592e8e0cab4f041ccdb20a&lesson=5f594512fa67ac0439acfd26)
+--Aquí vamos a realizar la inyección para nuestro Flutter Secure Storage, para manejar nuestra sesión en el dispositivo de forma local. Realizando la inyección de dependencias para poder trabajar de forma más sencilla.
+
 
