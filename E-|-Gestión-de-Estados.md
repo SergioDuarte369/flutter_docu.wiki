@@ -892,4 +892,4 @@ Después de crear ese archivo podemos ir sustituyendo la forma de trabajar que e
 
 --Después hemos separado la lógica de la página de login y de la página home
 
-
+[link](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f592e8e0cab4f041ccdb20a&lesson=5f594519fa67ac0439acfd28)
