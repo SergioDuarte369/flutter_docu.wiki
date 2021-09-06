@@ -919,7 +919,7 @@ Aquí vamos a mostrar cómo quedaría de ambas formas el código, en caso de usa
 
 **_--Aquí estamos trabajando con llamadas a APIs, así ocmo trabajando con distintos tipos de repuesta, debemos examinar la API, así como la documentación de las llamadas a cada una de estos endpoints para tener mejor certeza e información para posibles llamadas a APIs con endpoints y tipos de datos similares._**
 
-
+--También estamos creando el movies_repository.dart paara tener las llamadas a la API de forma más organizada.
 
 
 
