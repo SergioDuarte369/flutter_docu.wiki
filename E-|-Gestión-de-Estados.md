@@ -924,6 +924,37 @@ Aquí vamos a mostrar cómo quedaría de ambas formas el código, en caso de usa
 
 
 
+## GetX concrete topics
+-**Why we need GetX?**
+[why we need getx?](https://www.youtube.com/watch?v=rI7bwmMOuXE&list=PL3wGb9_yWsvJ-QUBbkXvhjhQFRsb4wqbY&index=1)
+
+-GetX hace trabajar con Flutter sea mucho más sencillo, lo podemos usar para:
+--State MAnagement 
+-Route MAnagement
+--Dependency Management
+--Internationzalition
+--Validation, storage and backend
+
+
+--Estos son los 3 pilares principales que nos ofrece GetX:
+
+-**State Management **puede ser reactivo o simple. En las vistas para mostras esto tenemos que usar GetBuilder, Getx o Obs.
+
+-**Route Management** nos facilita como realizalo, sin getx tenemos que usar mucho más boilerplate con getX ir a una página es tan sencillo como **Get.to(CartPage());**. Aquí tenemos más métodos para navegar en función de lo que queramos realizar ya que podemos eliminar el historial entre otras funciones.
+
+-**Dependency Management** podemos realizar inyección de dependencias para ayudarnos a manejar las inyecciones y no tener que crear una instancia en cada archivo en donde tenemos que usarlo. En getX podemos hacer inyección de dependencias usando `final cartController = Get.put(CartController());` También podemos realizar la inyección de dependencias usando lazyPut.
+
+
+PEro con GetX también tenemos acceso a otras funcionalidades como Internazionalition, Theme, Snackbar, Dialog,etc...
+
+--Otra gran ventaja que nos proporciona es que podemos separar de forma sencilla la lógica de nuestra UI.
+
+
+--_**GetX State Management**_ Tutorial
+[link](https://www.youtube.com/watch?v=ZnevdXDH25Q&list=PL3wGb9_yWsvJ-QUBbkXvhjhQFRsb4wqbY&index=2)
+
+--Cuando trabajamos con GetX no necesitamos trabajar con StatefulWidgets, tan sólo con StatelessWidgets.
+
 
 
 
