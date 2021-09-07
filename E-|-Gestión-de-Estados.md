@@ -974,4 +974,8 @@ PEro con GetX también tenemos acceso a otras funcionalidades como Internazional
 
 --Debemos tener en cuenta en función de la situación que estamos trabajando para usar uno u otros.
 
+--GetBuilder y GetX tienen una sintaxis bastante parecida y similar. La mayor diferencia es que unos tienen 
 
+--Cuando usamos Obx, tenemos este método, que envuelve a  nuestro Widget y va a ayudarnos a actualizar de forma automática el estado gracias a los estados reactivos.
+
+--Usando Obx debemos tener la instancia de nuestro controller definida en nuestro archivo o bien hacer Get.find para traer la el controller con el que podemos trabajar. Cuando tenemos definido el controller o hemos hecho get.find, entonces podemos acceder de forma fácil a este desde Obx. GetX por el contrario nos ayuda a encontrar el controller cuando definimos el controller con el que queremos trabajar `Getx<CartController>`
