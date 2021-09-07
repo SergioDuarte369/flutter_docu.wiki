@@ -965,3 +965,11 @@ PEro con GetX también tenemos acceso a otras funcionalidades como Internazional
 
 ![Simple vs Reactive State](C:\Users\duart\Desktop\Archivos Temporales)
 
+--Tenemos que hacer una distinción básica entre estados reactivos y estados simples:
+
+-Reactivos: **GetX **y **Obx**. Este trabaja con tipos de datos reactivos, por lo que tenemos que convertirlos en .obs. Trabaja con approach similar a los Streams. Se auto actualizan. Su peso es normal, pero más pesados que usar GetBuilder
+
+
+-Simples: **GetBuilder**. Trabajamos con tipos de datos normales, no .obs. Es similar a usar setState. Tenemos que actualizarlos de forma manual usando update. Es más ligero que usar GetX o Obx.
+
+
