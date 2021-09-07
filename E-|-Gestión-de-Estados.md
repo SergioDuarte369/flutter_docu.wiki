@@ -986,3 +986,27 @@ PEro con GetX también tenemos acceso a otras funcionalidades como Internazional
 ## Video-Tutoriales de elementos y Widgets de GetX de forma individual.
 
 [link](https://www.youtube.com/watch?v=wtHBsvj2QKA&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t)
+
+-Snackbar usando GetX
+[link](https://www.youtube.com/watch?v=ou4iTI3YP_A&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=2)
+
+-ShowDialog usando GetX
+[link](https://www.youtube.com/watch?v=5Vi3SBlZoAk&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=3)
+
+--> Get.defaultDialog() -- Este método nos sirve para crear en pocas líneas un diálogo
+
+-GetX Bottom Sheet and dynamic Theme
+[link](https://www.youtube.com/watch?v=HalUV10ppLs&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=4)
+
+-Route Navigation for unnamed routes
+[link](https://www.youtube.com/watch?v=7_Ze16_tMBE&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=5)
+
+-Route Navigation for named Routes 
+[link](https://www.youtube.com/watch?v=ykGNGm7zf2Y&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=6)
+
+-State Management using Reactive State Manage (Obx)
+[link](https://www.youtube.com/watch?v=UoJaHlw9JDY&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=7)
+
+-State management usando GetX - con Obx y Custom Class
+[link](https://www.youtube.com/watch?v=y6rQPaUFy-4&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=8)
+
