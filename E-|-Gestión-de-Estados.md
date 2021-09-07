@@ -955,6 +955,13 @@ PEro con GetX también tenemos acceso a otras funcionalidades como Internazional
 
 --Cuando trabajamos con GetX no necesitamos trabajar con StatefulWidgets, tan sólo con StatelessWidgets.
 
+--Si trabajamos con estados reactivos, estos se van a actualizar automaticamente, si trabajamos con estados simples tenemos que actualizarlos manualmente con update().
 
+**--IMPORTANTE--** GetBuilder es mejor para la memoria, por lo que cuando trabajamos con dispositivos muy limitados de memoria, es  más conveniente usar GetBuilder, pero para esto tenemos que actualizar el estado de forma manual.
 
+--**GetX State Management **with Flutter |** GetBuilder, GetX and Obx.**
+
+-Aquí vamos a mostrar las diferencias entre estas 3 formas de trabajar para mostrar nuestra lógica en nuestra UI.
+
+![Simple vs Reactive State](C:\Users\duart\Desktop\Archivos Temporales)
 
