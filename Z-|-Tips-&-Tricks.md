@@ -304,3 +304,7 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 ## Creando copyWith y explicación
 [link 6:00](https://meedu.app/me/course/5f30605c14071a44dec5f02a?section=5f30608014071a44dec5f02b&lesson=5f31bd66da96d044fb9c20cc)
 
+## Tener cuentra al trabajar con ListView
+[link](https://www.youtube.com/watch?v=ZnevdXDH25Q&list=PL3wGb9_yWsvJ-QUBbkXvhjhQFRsb4wqbY&index=2)
+
+--Cuando estamos trabajando con ListView.builder, tenemos que asignar una altura a nuestro ListView. En caso de no asignar una altura vamos a tener un error. Esto podemos solucionarlo usando Expanded o usando otro tipo de Widget como padre de nuestro ListView para solucionar este problema.
