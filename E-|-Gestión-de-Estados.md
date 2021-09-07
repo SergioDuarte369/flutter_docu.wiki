@@ -983,3 +983,6 @@ PEro con GetX también tenemos acceso a otras funcionalidades como Internazional
 --Aquí estamos usando el cliente http para realizar llamadas a una API, así como manejando los errores cuando los haya en las llamadas a la API 
 [link](https://www.youtube.com/watch?v=k9k9ZGvurtQ&list=PL3wGb9_yWsvJ-QUBbkXvhjhQFRsb4wqbY&index=6)
 
+## Video-Tutoriales de elementos y Widgets de GetX de forma individual.
+
+[link](https://www.youtube.com/watch?v=wtHBsvj2QKA&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t)
