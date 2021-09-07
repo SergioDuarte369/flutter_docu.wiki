@@ -967,9 +967,11 @@ PEro con GetX también tenemos acceso a otras funcionalidades como Internazional
 
 --Tenemos que hacer una distinción básica entre estados reactivos y estados simples:
 
--Reactivos: **GetX **y **Obx**. Este trabaja con tipos de datos reactivos, por lo que tenemos que convertirlos en .obs. Trabaja con approach similar a los Streams. Se auto actualizan. Su peso es normal, pero más pesados que usar GetBuilder
+-Reactivos: **GetX **y **Obx**. Este trabaja con tipos de datos reactivos, por lo que tenemos que convertirlos en .obs. Trabaja con approach similar a los Streams. Se auto actualizan. Su peso es normal, pero más pesados que usar GetBuilder. Cuando trabajamos con GetX y Obx en realidad estamos trabajando con Streams que funcionan debajo de Getx y Obx.
 
 
--Simples: **GetBuilder**. Trabajamos con tipos de datos normales, no .obs. Es similar a usar setState. Tenemos que actualizarlos de forma manual usando update. Es más ligero que usar GetX o Obx.
+-Simples: **GetBuilder**. Trabajamos con tipos de datos normales, NO.obs. Es similar a usar setState. Tenemos que actualizarlos de forma manual usando update. Es más ligero que usar GetX o Obx.
+
+--Debemos tener en cuenta en función de la situación que estamos trabajando para usar uno u otros.
 
 
