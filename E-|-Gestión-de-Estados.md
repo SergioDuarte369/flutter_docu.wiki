@@ -979,3 +979,7 @@ PEro con GetX también tenemos acceso a otras funcionalidades como Internazional
 --Cuando usamos Obx, tenemos este método, que envuelve a  nuestro Widget y va a ayudarnos a actualizar de forma automática el estado gracias a los estados reactivos.
 
 --Usando Obx debemos tener la instancia de nuestro controller definida en nuestro archivo o bien hacer Get.find para traer la el controller con el que podemos trabajar. Cuando tenemos definido el controller o hemos hecho get.find, entonces podemos acceder de forma fácil a este desde Obx. GetX por el contrario nos ayuda a encontrar el controller cuando definimos el controller con el que queremos trabajar `Getx<CartController>`
+
+--Aquí estamos usando el cliente http para realizar llamadas a una API, así como manejando los errores cuando los haya en las llamadas a la API 
+[link](https://www.youtube.com/watch?v=k9k9ZGvurtQ&list=PL3wGb9_yWsvJ-QUBbkXvhjhQFRsb4wqbY&index=6)
+
