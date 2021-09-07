@@ -308,3 +308,6 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 [link](https://www.youtube.com/watch?v=ZnevdXDH25Q&list=PL3wGb9_yWsvJ-QUBbkXvhjhQFRsb4wqbY&index=2)
 
 --Cuando estamos trabajando con ListView.builder, tenemos que asignar una altura a nuestro ListView. En caso de no asignar una altura vamos a tener un error. Esto podemos solucionarlo usando Expanded o usando otro tipo de Widget como padre de nuestro ListView para solucionar este problema.
+
+## Creando un Favourite item
+[link - 13:13](https://www.youtube.com/watch?v=-FAiH638BHo&list=PL3wGb9_yWsvJ-QUBbkXvhjhQFRsb4wqbY&index=3)
