@@ -1010,3 +1010,29 @@ PEro con GetX también tenemos acceso a otras funcionalidades como Internazional
 -State management usando GetX - con Obx y Custom Class
 [link](https://www.youtube.com/watch?v=y6rQPaUFy-4&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=8)
 
+--**IMPORTANTE ** Aquí se muestra la diferencia entre crear las variables como .obs y crear la clase entera como .obs. Así como la diferencia después a la hora de acceder a estas propiedades para mostrarlas en la UI.
+
+-GetXController - Separando la lógica de la UI con GetX
+[link](https://www.youtube.com/watch?v=jdTfll4a9nc&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=9)
+
+--Aquí vamos a mostrar cómo trabajar separando la lógica en nuestros controller y cómo después mostrarla en nuestra UI.
+
+-Reactive State Managet - GetX con Controller
+[link](https://www.youtube.com/watch?v=qA2U4H48AjQ&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=10)
+
+--Aqui se muestra cómo acceder y modificar nuestros valores en el controller en función de si son iniciados en la UI o de si usamos GetX o GetBuilder (simple state management) para modificar el valor de estos.
+
+-Simple State Manager - GetBuilder
+[link](https://www.youtube.com/watch?v=KNoy8U-8K2c&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=11)
+
+--Aquí se muestra la diferencia del vídeo anterior de cómo trabajar con Simple State Management.
+
+-GetXController métodos del ciclo de vida
+[link](https://www.youtube.com/watch?v=7HE6O9tsrGs&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=12)
+
+--No es necesario que realicemo dispose de nuestros controllers, esto va a ser realizado por GetX, pero en caso que queramos realizar alguna acción durante el dispose de nuestro controller, entonces podemos realizarlo en el GetBuilder en su propiedad dispose.
+
+-En los controllers podemos usar oninit y onclose para realizar acciones cuando estos son creados y cuando estos son destruídos. Esto es similar a realizarlo en las propiedades de GetBuilder o de GetX pero de una forma separada.
+
+
+
