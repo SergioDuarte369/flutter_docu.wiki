@@ -315,3 +315,6 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 ## Repasando algunos temas avanzandos como la creación de un cliente http para manejar mejor las llamadas y los errores
 
 [link](https://www.youtube.com/watch?v=QT2LFIe794I&list=PL3wGb9_yWsvIM3_ck9s4j5KmB4FoSyq4z)
+
+## Mastering Scroll Animations in Flutter
+[link](https://www.youtube.com/watch?v=2KxSCezo1DQ)
