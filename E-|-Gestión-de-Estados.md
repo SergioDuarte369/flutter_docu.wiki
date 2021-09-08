@@ -1172,19 +1172,50 @@ Esto va a eliminar las dependencias cuando no van a ser usadas más veces. Pero 
 Si usamos esta opción sólo los controller iniciados en init o los que son cargados en bindging con lazyPut será desechados. Si usamos put o putAsync o cualquier otro approach, smartManagement no tendrá permisos para exluir estas dependencias.
 
 
+-Fetch & Display API Data en Flutter usando GetX
+[link](https://www.youtube.com/watch?v=pp-49hhJO-o&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=19)
+
+-Aquí vamos a crear models y todo lo necesario para realizar nuestras llamadas a la API.
+
+-También estamos creando el cliente http para realizar las llamadas a la API.
 
 
+-Get Storage y validación de email.
+[link](https://www.youtube.com/watch?v=GWi2efJ-fS0&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=20)
+
+-Para esto tenemos que agregar get_storage en neustro yaml. 
 
 
+-GetView vs GetWidget en GetX
+[link](https://www.youtube.com/watch?v=6s99tn7MNz8&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=21)
+
+-Aquí hemos visto las diferencias entre GetView y GetWidget para saber cuándo debemos usar cada una de estas.
+
+-Cuando nuestra vista depende de un único controller, en lugar de extender de StatelessWidget, podemos extender de GetView o de GetWidget. Estos dos son similares pero con pequeñas diferencias.
+
+-**GetView**: Cuando tenemos una clase con un único controller como dependencia, entonces podemos usar GetView, en lugar de usar un Statelesswidget. De esta forma nos ahorramos tener que usar Get.find para traer nuestra instancia. Cuando usamos GetView<Controller>, tenemos que especificar la isntacia de este controller. Así quedaría nuestra clase creada con GetView:
+`class Testing extends GetView<MyController>{}`
+--Después para acceder a este controller, tenemos que usar controller para acceder a este controller que hemos especificado usando GetView. Aquí la instancia que estamos usando será siempre la misma, esto lo podmeos comprobar imprimiendo el hashcode
+--En caso de que la instancia del controller no haya sido inicializada, puede que tengamos que realizar Get.put o lazyPut para inicializar dicha instancia del controller.
 
 
+-**GetWidget**: Es similar a GetView pero con una diferencia, nos da la misma instancia de Get.find cada vez. Esto es muy útil cuando lo usamos en combinación con Get.create (Ya que cuando usamos Get.create, se crea una instancia distinta cada vez). GetWidget se crea igual, con la diferencia que este nos va a devolver siempre la misma instancia de nuestro controller.
 
+-**Get CLI **
+[link](https://www.youtube.com/watch?v=KBdVQB5z86E&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=22)
 
+-Aquí se muestra cómo instalat Get CLI, así como los comandos para realizar las diferentes acciones. 
 
+-GetConnect & StateMixin en GetX
+[link](https://www.youtube.com/watch?v=3E_ASu9WgcA&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=23)
 
+--Aquí también se muestra cómo se configura los getPages e initialRoute en nuestro GetMaterialApp de nuestro main.
 
+--Cuando queremos usar StateMixin, en nuestro controller, usamos el mixin with StateMixin<List<Dynamic>>. Esto nos va a permitir acceder al status de nuestras llamadas para manejar mejor los procesos, así como poder realizar diferentes acciones cuando estamos realizando llamadas. Para cambiar el status tenemos que usar change para change para cambiar el status de nuestra llamada desde ahí.
 
+-**IMPORTANTE** --Cuando usamos GetView, esto nos permite después realizar, por ejemplo dentro de un Scaffold, podemos realizar lo siguiente, Scaffold( body: controller.obx()). Aquí estamos accediendo a nuestro controller. Incluso dentro de controller.obx((data)); podemos pasar data como parámetro del obx. Esto lo podemos realizar gracias a que estamos implementando el mixin de StateMixin, si no lo estuviéramos haciendo, no tendríamos acceso a esta extensión.
 
+Podemos ir a la clase StateMixin y así podemos tener más info de todo lo que contiene la clase, así como los métodos que podemos implementar gracias a estar usándola.
 
 
 
