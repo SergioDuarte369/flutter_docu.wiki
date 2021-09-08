@@ -1034,5 +1034,9 @@ PEro con GetX también tenemos acceso a otras funcionalidades como Internazional
 
 -En los controllers podemos usar oninit y onclose para realizar acciones cuando estos son creados y cuando estos son destruídos. Esto es similar a realizarlo en las propiedades de GetBuilder o de GetX pero de una forma separada.
 
+-Flutter GetX Unique ID
+[link](https://www.youtube.com/watch?v=Li915BnZy_c&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=13)
 
+--Aquí se muestra cómo usar un id para usar de forma conjutna con GetBuilder para actualizar unicamente las partes que contengan dicho id. Así estamos mejorando el rendimiento de nuestra aplicación al evitar re-renderizaciones innecesarias.
 
+--Para esto cuando hacemos uso de update(), en nuestras funciones para actualizar el valor, tenemos que especificar el id o los ids que queremos actualizar. Para pasar varios ids, hacemos los siguiente update(["id","otroid"])
