@@ -160,3 +160,8 @@ ValueNotifier, usa tipos de datos genéricos. Podemos usar el tipo de dato que q
 
 --**NOTA** -Los paquetes de código que trabajan con código nativo o dependencias nativas son llamados plugins, Los que no paquetes. Cuando instalamos un plugin, tenemos que detener y volver a ejecutar nuestra aplicación para evitar errores.
 
+
+
+### Flutter Slivers
+
+-
