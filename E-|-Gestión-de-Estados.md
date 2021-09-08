@@ -1093,7 +1093,96 @@ En caso que usamos tag en nuestro controller, después tenemos que usar:
 -GetX Service 
 [link](https://www.youtube.com/watch?v=KqqZzO_R6HE&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=17)
 
--Aquí vamos a ver GetX Service
+-Aquí vamos a ver GetX Service:
+GetX service es similar a GetXController incluso tienen los mismo métodos de ciclo de vida con oninit, onready y onclose. La diferencia es que cuando usamos GetX Service notifica a GetX dependency injection para que no cierre estas instancias. La única forma para que estas se cierren es cerrando la aplicación, o bien cerrarlas de _forma manual al método get.reset_.
+
+-Para crear una clase con GetxService, tenemos que extender el nombre de la clase de GetxService.
+
+class TestingService extends GetxService{}
+
+
+-GetX Binding 
+[link](https://www.youtube.com/watch?v=5ARwxw6-GwQ&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=18)
+
+--En nuestro main.dart tenemos que llamar a nuestro initialBinding para realizar un binding cuando arranca la aplicación de no hacerlo así y estar realizando Bidings, vamos a tener un error en nuestra aplicación.
+
+-Tenemos que crear una clase para bindings que implementará Bindings. Esto nos obliga a tener que realizar override de dependencies.
+
+`@override`
+`void dependencies(){`
+ `Get.lazyPut<MyController>(() => HomePage(();`
+`}`
+
+-Normalmente a esta clase la llamaremos para implementar los bindings, al crearlo en una clase separada esto nos ayuda a desacoplar la lógica de nuestra UI, así no estamos inicializando nuestro controller desde nuestra UI.
+
+-En HomeController tendré toda la lógica.
+-En  nuestra UI, podemos acceder a la lógica, aunque no hayamos creado una instacia de nuestro controller debido a que estamos usando bindings y esto nos ayuda a realizar esta tarea de una forma limpia y desacoplada.
+
+-Para realizar cambias en la UI podemos usar Get.find<MyController>().increment();
+--Así accedemos al controller y ejecutamos un método.
+
+También podemos crear una variable usando Get.find, así nos ahorramos tener que usar Get.find<MyController>(); 
+en más de una ocasión.
+
+`MyController controller = Get.find<MyController>();`
+
+--**IMPORTANTE**--
+También podemos crear nuestro Bidings al nivel de nuestra rutas, para esto crearemos lo siguiente, el siguiente código también puede ser llevado a una clase aislada y después llamarla desde nuestro getPages en GetMaterialApp:
+
+`getPages : [`
+ `GetPage(`
+  `name: "/home",`
+  `page: () => Home(),`
+  `binding: HomeControllerBinding(),`
+`)`
+`]`
+
+--Cuando creamos nuestro bindings a la altura de nuestra rutas, **no **es necesario usar initialBindings.
+
+--**Tenemos otro caso**, este es cuando no queremos crear una clase separada para nuestros bindings. Cuando estamos en esta situación tenemos que usar Binding Builder (Esto es para cuando no queremos crear una clase separada para los bindings). Aquí podemos inicializar todas los controllers que queramos.
+
+
+`getPages : [`
+ `getPage(`
+  `name: "/home",`
+  `page: () => Home(),`
+  `binding : BindingBuilder(() => {`
+   `Get.lazyPut<HomeControllerBinding>(`
+      `() => HomeControllerBinding())`
+`}`
+`)`
+`]`
+
+
+--PODEMOS inicializar nuestros bindings también cuando estamos trabajando con rutas normales, para esto haremos lo siguiente, aquí estamos realizando el binding a la hora de navegar a la ruta que deseamos.
+
+`Get.to(Home(), binding : HomeController());`
+
+**Smart Management**
+
+GetX nos proveé con Smart Management que nos deja configurar cómo las dependencias se comportan en términos de manejo de la memoria. Para esto en GetMaterialApp, tenemos la propiedad smartManagement:, en esta podemos usar SmartManagement.full or keepFactory o onlyBuilder.
+
+--Cuando usamos .full (Este es el comportamiento por default):
+Todo será desechado tan pronto como la ruta es eliminada de nuestro stack de navegación a menos que sea declarado permanente. Si no lo declaramos todo será eliminado de la memoria
+
+--.keepFactory:
+Esto va a eliminar las dependencias cuando no van a ser usadas más veces. Pero va a mantener su factory, lo que significa que recreará la dependencia en caso de que sea necesario de nuevo.
+
+--.onlyBuilders:
+Si usamos esta opción sólo los controller iniciados en init o los que son cargados en bindging con lazyPut será desechados. Si usamos put o putAsync o cualquier otro approach, smartManagement no tendrá permisos para exluir estas dependencias.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
