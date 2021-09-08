@@ -1032,7 +1032,7 @@ PEro con GetX también tenemos acceso a otras funcionalidades como Internazional
 
 --No es necesario que realicemo dispose de nuestros controllers, esto va a ser realizado por GetX, pero en caso que queramos realizar alguna acción durante el dispose de nuestro controller, entonces podemos realizarlo en el GetBuilder en su propiedad dispose.
 
--En los controllers podemos usar oninit y onclose para realizar acciones cuando estos son creados y cuando estos son destruídos. Esto es similar a realizarlo en las propiedades de GetBuilder o de GetX pero de una forma separada.
+-En los controllers podemos usar oninit, onready y  onclose para realizar acciones cuando estos son creados y cuando estos son destruídos. Esto es similar a realizarlo en las propiedades de GetBuilder o de GetX pero de una forma separada.
 
 -Flutter GetX Unique ID
 [link](https://www.youtube.com/watch?v=Li915BnZy_c&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=13)
@@ -1040,3 +1040,71 @@ PEro con GetX también tenemos acceso a otras funcionalidades como Internazional
 --Aquí se muestra cómo usar un id para usar de forma conjutna con GetBuilder para actualizar unicamente las partes que contengan dicho id. Así estamos mejorando el rendimiento de nuestra aplicación al evitar re-renderizaciones innecesarias.
 
 --Para esto cuando hacemos uso de update(), en nuestras funciones para actualizar el valor, tenemos que especificar el id o los ids que queremos actualizar. Para pasar varios ids, hacemos los siguiente update(["id","otroid"])
+
+-GetX workers
+[link](https://www.youtube.com/watch?v=3iPUzlaFp2w&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=14)
+
+-Los workers generan un callback que ejecuta diferentes funciones. Tenemos 4 tipos de workers en GetX:
+
+--ever --> Este es llamado cada vez que el valor de la variable que contiene cambia.
+
+--everAll --> Este es igual que el anterior pero aquí le podemos pasar una lista. Cada vez que el valor de algún valor cambie dentro de la lista va a ejecutar dico callback.
+
+--once --> Este ejecuta la variable tan sólo una vez cuando el valor cambia.
+
+--debounce --> Este se ejecuta cada cierto tiempo, nosotros podemos modificar cada cuanto tiempo se va a ejecutar. Este es bastante útil para ser usado por ejemplo en TextFiled, cuando queremos tener el valor de estos, pero no queremos estar llamando a un método para mostrarlo cada cez que se escribe un carácter. Nos ayuda a mejorar el rendimiento de nuestra aplicación.
+
+--interval --> Nos sirve para especificar un intervalo de tiempo.
+
+-Internationalization usando GetX
+[link](https://www.youtube.com/watch?v=FMAH04VTerk&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=15)
+
+--Aquí se muestra cómo hacer internacionalización usando GetX
+
+-Inyección de dependencias usando GetX.
+[link](https://www.youtube.com/watch?v=MVfy5LiK3rA&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=16)
+
+--**IMPORTANTE**-- Aquí tenemos información importante sobre los diferentes tipos de inyección de dependencias que podemos realizar
+
+--`Get.put(MyController(), permanent: true, tag: "tag");`
+-Usando Get.put, la instancia será creada aunque no la usemos. Tag será usado para encontrar la instancia con el nombre del tag. El controller será eleminado cuando ya no lo usemos, en caso de usar permanent: true, en dicho caso este no será eliminado en toda nuestra aplicación aunque no lo estemos usando.
+
+En caso que usamos tag en nuestro controller, después tenemos que usar:
+`Get.find<MyController>(tag:"instance1);`
+
+--`Get.lazyPut.(() => MyController());` 
+-Aquí la instancia será crada cuando es usada. Es similar a usar permanent, pero con la diferencia que la instancia será descartada cuando no esté siendo usada. Cuando se necesite de nuevo esta instancia será recreada. Aquí también podemos usar el parámetro fenix:true. Para mantener viva nuestra instancia durante toda la ejecución de nuestra aplicación. En algunas ocasiones usar Get.lazyPut sin usar fenix:true podrá crearnos errores en nuestra aplicación. También podemos usar tag con lazyPut.
+
+--`Get.create<MyController>(() => MyController());`
+-Aquí permanent será true por default. En Get.create a diferencia de put y lazyPut, isSinglenton es false. En put y lazyPut esto es true por defecto, lo que significa que tan sólo tendremos una instancia de nuestro controller en toda la aplicación. Cuando isSinglenton es false como en Get.create, significa que podemos tener varias instancias de este en nuestra aplicación. **DEBEMOS tener cuidado con esto**. 
+
+--`Get.putAsync<MyController>(() async => await MyController());`
+
+-Este es usado cuando queramos ejecutar una operación asincrona.
+
+--**ATAJO**-- Cuando en nuestra UI no hemos creado una instancia de nuestro controller, podemos usar lo siguiente, incluso para ejecutar o llamar a algún método que esté dentro de nuestro controller. 
+
+-Aquí estaríamos llamando a nuestra instancia
+`Get.find<MyController>();`
+-Para ejecutar un método al mismo tiempo que llamamos a nuestra instancia:
+`Get.find<MyController>().increment();`
+
+
+-GetX Service 
+[link](https://www.youtube.com/watch?v=KqqZzO_R6HE&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=17)
+
+-Aquí vamos a ver GetX Service
+
+
+
+
+
+
+
+
+
+
+
+
+
+
