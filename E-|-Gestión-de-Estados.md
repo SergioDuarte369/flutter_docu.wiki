@@ -1217,14 +1217,11 @@ Si usamos esta opción sólo los controller iniciados en init o los que son carg
 
 Podemos ir a la clase StateMixin y así podemos tener más info de todo lo que contiene la clase, así como los métodos que podemos implementar gracias a estar usándola.
 
+--Creating a TODO app con GetX Fetching data from table using LAravel API
+[link](https://www.youtube.com/watch?v=Nfz2MBLMBWY&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=24)
 
-
-
-
-
-
-
-
+--ScrollController and ScrollNotification usando GetX
+[link](https://www.youtube.com/watch?v=3qLK6r1PnPo&list=PLCaS22Sjc8YR32XmudgmVqs49t-eKKr9t&index=39)
 
 
 
