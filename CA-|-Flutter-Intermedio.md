@@ -531,7 +531,9 @@ Aquí tenemos el código de esto:
 
 [link](https://meedu.app/me/course/5ef20c9215147c7e8a4337bb?section=5ef20ddc15147c7e8a4337bc&lesson=5ef20ecb15147c7e8a4337ce)
 
--Para hacer esto vamos a crear una serie de variable para nuestra medidas y usaremos el Widget Opacity para hacer desvanecer el texto.
+-Para hacer esto vamos a crear una serie de variable para nuestra medidas y usaremos el Widget Opacity para hacer desvanecer el texto. Pero para que a la vez que desaparece se transforme el texto y vaya escalando a menor tamaño, para esto tendremos que envolver el opacity con un Widget Transform.scale.
+
+
 
 
 
