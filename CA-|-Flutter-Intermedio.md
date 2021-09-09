@@ -782,6 +782,10 @@ Para averiguar la anchura de nuestro dispositivo podemos usar lo siguient:
 `}`
 
 
+## Custom Clippers
+
+-Vamos a trabajar con Custom Clippers que nos ayudan a crear mejores y más avanzadas interfaces gráficas para nuestras aplicaciones.
+
 
 
 
