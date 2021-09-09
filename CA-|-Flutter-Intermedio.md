@@ -531,20 +531,120 @@ Aquí tenemos el código de esto:
 
 [link](https://meedu.app/me/course/5ef20c9215147c7e8a4337bb?section=5ef20ddc15147c7e8a4337bc&lesson=5ef20ecb15147c7e8a4337ce)
 
--Para hacer esto vamos a crear una serie de variable para nuestra medidas y usaremos el Widget Opacity para hacer desvanecer el texto. Pero para que a la vez que desaparece se transforme el texto y vaya escalando a menor tamaño, para esto tendremos que envolver el opacity con un Widget Transform.scale.
+-Para hacer esto vamos a crear una serie de variable para nuestra medidas y usaremos el Widget Opacity para hacer desvanecer el texto. Pero para que a la vez que desaparece se transforme el texto y vaya escalando a menor tamaño, para esto tendremos que envolver el opacity con un Widget Transform.scale. Así quedaría el código hasta el momento:
+
+`import 'package:flutter/material.dart';`
+
+`class PersitentHeaderPage extends StatefulWidget {`
+  `PersitentHeaderPage({Key? key}) : super(key: key);`
+
+  `@override`
+  `_PersitentHeaderPageState createState() => _PersitentHeaderPageState();`
+`}`
+
+`class _PersitentHeaderPageState extends State<PersitentHeaderPage> {`
+  `@override`
+  `Widget build(BuildContext context) {`
+    `final statusBarHeight = MediaQuery.of(context).padding.top;`
+    `return Scaffold(`
+      `body: CustomScrollView(`
+        `slivers: [`
+          `SliverPersistentHeader(`
+            `delegate: MyPersistentHeaderDelegate(`
+                `username: "Sergio Duarte",`
+                `statusBarHeight: 60,`
+                `maxExtentHeight: 300),`
+            `pinned: true,`
+            `floating: true,`
+          `),`
+          `SliverList(`
+            `delegate: SliverChildBuilderDelegate((_, index) {`
+              `return ListTile(`
+                `title: Text("index: $index"),`
+              `);`
+            `}, childCount: 90),`
+          `),`
+        `],`
+      `),`
+    `);`
+  `}`
+`}`
+
+`class MyPersistentHeaderDelegate extends SliverPersistentHeaderDelegate {`
+  `final String username;`
+  `final double maxExtentHeight, statusBarHeight;`
+  `double? minExtentHeight;`
+  `final double appBarSize = 60;`
+
+  `MyPersistentHeaderDelegate(`
+      `{required this.maxExtentHeight,`
+      `required this.statusBarHeight,`
+      `required this.username}) {`
+    `this.minExtentHeight = this.appBarSize + this.statusBarHeight;`
+  `}`
+
+  `@override`
+  `Widget build(`
+      `BuildContext context, double shrinkOffset, bool overlapsContent) {`
+    `double? headerHeight = this.maxExtent - shrinkOffset;`
+    `if (headerHeight < this.minExtent) {`
+      `headerHeight = this.minExtent;`
+    `}`
+
+    `// double delta --> queremos que delta sea igual a 1 cuando esté extendido pero que sea igual a 0 cuando esté encogido.`
+    `final tmp1 = headerHeight - this.minExtent;`
+    `final tmp2 = this.maxExtent - this.minExtent;`
+
+    `double delta = tmp1 / tmp2;`
+
+    `return SizedBox.expand(`
+      `child: Container(`
+        `color: Colors.red,`
+        `padding: EdgeInsets.only(top: this.statusBarHeight),`
+        `alignment: Alignment.center,`
+        `child: Transform.scale(`
+          `scale: delta,`
+          `child: Opacity(`
+            `opacity: delta,`
+            `child: Text(`
+              `this.username,`
+              `// "tmp1: ${tmp1.toStringAsFixed(0)}, tmp2: $tmp2, delta: ${delta.toStringAsFixed(2)}",`
+              `style: TextStyle(`
+                `color: Colors.white,`
+                `fontSize: 36,`
+              `),`
+            `),`
+          `),`
+        `),`
+      `),`
+    `);`
+  `}`
+
+  `@override`
+  `double get maxExtent => this.maxExtentHeight;`
+
+  `@override`
+  `double get minExtent => this.minExtentHeight!;`
+
+  `@override`
+  `bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) {`
+    `return true;`
+  `}`
+`}`
 
 
 
 
+-Aquí vamos a continuar con la implementación de nuestro SliverPersistentHeader. Crearemos el espacio para mostrar la foto de perfil en el PersistentHeader
+[link](https://meedu.app/me/course/5ef20c9215147c7e8a4337bb?section=5ef20ddc15147c7e8a4337bc&lesson=5ef20ed015147c7e8a4337d0)
 
+-Para poder colocar mejor nuestro texto, vamos a envolver nuestro Transform.scale con un Positioned.
 
+-Además queremos que cuando se vaya desapareciendo y haciendo más pequeño, que se transforme a la izquierda la foto de perfil que tenemos en el SliverPersistent
 
-
-
-
-
-
-
+--**TRUCO**:
+Para averiguar la anchura de nuestro dispositivo podemos usar lo siguient:
+`final devideWidth = MediaQuery.of(context).size.width;`
 
 
 
