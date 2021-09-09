@@ -359,6 +359,185 @@ Aquí tenemos el código de esto:
 --SliverAppBar
 [link](https://meedu.app/me/course/5ef20c9215147c7e8a4337bb?section=5ef20ddc15147c7e8a4337bc&lesson=5ef20e8815147c7e8a4337c8)
  
+-Dentro de nuestro CustomScrollView, definimos nuestro SliverAppBar. Para mostrar un appbar en el top de nuestra página. Aquí en nuestra SliverAppBar podíamos realizar diversas actiones antes y trabajar con varios parámetros, pero después de las últimas versiones esto ha cambiado y tenemos que investigar cómo realizar ahora.
+
+--SliverPersistentHeader 
+[link](https://meedu.app/me/course/5ef20c9215147c7e8a4337bb?section=5ef20ddc15147c7e8a4337bc&lesson=5ef20ebe15147c7e8a4337ca)
+
+--Usamos SliverPersitentHeader para poder realizar tareas más avanzadas que usando sólo SliverAppBar no podríamos realizarlas.
+
+--Cuando estamos creando un PersistentHeader y queremos crear un SliverPersistentHeader, tenemos que crear una clase para realizar la implementación de la clase SliverHeaderDelegate. Esta clase es abstracta por lo que nosotros tenemos que realizar nuestra propia implementacion. Para esto creamos una clase para nuestro PersistentHeaderDelegate la cual tiene que extender de SliverPersistentHeaderDelegate. Al realizar esta extension tenemos que sobreescribir 4 métodos para realizar nuestra implementación de esta clase abstracta.
+
+-Después para hacer la implementación de la clase que hemos creado, tenemos que pasar en nuestro SliverPersistentHeader en su parámetro delegate: tenemos que pasar una instancia de nuestra clase. En el caso de nuestro ejemplo sería MyPersistentHeaderDelegate.
+
+-Después en nuestro SliverPersitentHeader podemos usar otros parámetros que tenemos en nuestro sliverPersistentHeader, entre otros pinned:true, para dejar fijada nuestro appbar en la aplicación. Aquí vamos a mostrar el ejemplo del código que hemos usado.
+
+`import 'package:flutter/material.dart';`
+
+`class PersitentHeaderPage extends StatefulWidget {`
+  `PersitentHeaderPage({Key? key}) : super(key: key);`
+
+  `@override`
+  `_PersitentHeaderPageState createState() => _PersitentHeaderPageState();`
+`}`
+
+`class _PersitentHeaderPageState extends State<PersitentHeaderPage> {`
+  `@override`
+  `Widget build(BuildContext context) {`
+    `return Scaffold(`
+      `body: CustomScrollView(`
+        `slivers: [`
+          `SliverPersistentHeader(`
+            `delegate: MyPersistentHeaderDelegate(),`
+            `pinned: true,`
+            `floating: true,`
+          `),`
+          `SliverList(`
+            `delegate: SliverChildBuilderDelegate((_, index) {`
+              `return ListTile(`
+                `title: Text("index: $index"),`
+              `);`
+            `}, childCount: 90),`
+          `),`
+        `],`
+      `),`
+    `);`
+  `}`
+`}`
+
+`class MyPersistentHeaderDelegate extends SliverPersistentHeaderDelegate {`
+  `@override`
+  `Widget build(`
+      `BuildContext context, double shrinkOffset, bool overlapsContent) {`
+    `return Container(`
+      `color: Colors.red,`
+    `);`
+  `}`
+
+  `@override`
+  `double get maxExtent => 300;`
+
+  `@override`
+  `double get minExtent => 100;`
+
+  `@override`
+  `bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) {`
+    `return true;`
+  `}`
+`}`
+
+
+--Vamos a crear algo más complejo con nuestro MyPersistentHeader
+
+[link](https://meedu.app/me/course/5ef20c9215147c7e8a4337bb?section=5ef20ddc15147c7e8a4337bc&lesson=5ef20ec415147c7e8a4337cc)
+
+--Cuando hemos creado una variable y la hemos mostrado dentro del Container que teníamos en nuestro MyPersistentHeaderDelegate, la altura del container ha estado definida por el espacio que ocupaba su child. Para evitar esto y que el container tome todo el espacio disponible, hemos tenido que crar SizedBox.expand como padre de ese Container, de esta forma ahora el espacio tomado por este es igual a todo el espacio que tengamos disponible.
+
+-Ahora hemos creado variables para que en lugar de tener valores quemados en maxExtent y en minExtent podamos tener estas variables para calcular de mejor forma. Después tenemos que dar valor a las variables que hemos creado en nuestra clase cuando estemos creando una intancia de esta en donde queramos usarla.
+
+-Después de haber creado diversas variables necesarias para establecer la altura correcta en nuestro PersistentHeader, vamos a crear dentro del build de la clase en donde lo estamos llamando, tenemos que crear nuestra instancia de MediaQuery. Este mediaQuery lo vamos a crear de la siguiente forma para poder averiguar la altura de nuestro statusBar.
+
+`    final statusBarHeight = MediaQuery.of(context).padding.top;`
+
+-Tras esto vamos a usar esta variable que contiene la altura de nuestro statusBar como una variable dentro de nuestro SizedBox.expand en su parámetro `padding: EdgeInsets.only(top: this.statusBarHeight);`
+
+-Así tendremos la altura de nuestro status bar como padding y evitaremos que este quede detrás de nuestro statusBar. 
+
+-Así quedaría el código después de haber creado esto:
+
+`import 'package:flutter/material.dart';`
+
+`class PersitentHeaderPage extends StatefulWidget {`
+  `PersitentHeaderPage({Key? key}) : super(key: key);`
+
+  `@override`
+  `_PersitentHeaderPageState createState() => _PersitentHeaderPageState();`
+`}`
+
+`class _PersitentHeaderPageState extends State<PersitentHeaderPage> {`
+  `@override`
+  `Widget build(BuildContext context) {`
+    `final statusBarHeight = MediaQuery.of(context).padding.top;`
+    `return Scaffold(`
+      `body: CustomScrollView(`
+        `slivers: [`
+          `SliverPersistentHeader(`
+            `delegate: MyPersistentHeaderDelegate(`
+                `username: "Sergio Duarte",`
+                `statusBarHeight: 60,`
+                `maxExtentHeight: 300),`
+            `pinned: true,`
+            `floating: true,`
+          `),`
+          `SliverList(`
+            `delegate: SliverChildBuilderDelegate((_, index) {`
+              `return ListTile(`
+                `title: Text("index: $index"),`
+              `);`
+            `}, childCount: 90),`
+          `),`
+        `],`
+      `),`
+    `);`
+  `}`
+`}`
+
+`class MyPersistentHeaderDelegate extends SliverPersistentHeaderDelegate {`
+  `final String username;`
+  `final double maxExtentHeight, statusBarHeight;`
+  `double? minExtentHeight;`
+  `final double appBarSize = 60;`
+
+  `MyPersistentHeaderDelegate(`
+      `{required this.maxExtentHeight,`
+      `required this.statusBarHeight,`
+      `required this.username}) {`
+    `this.minExtentHeight = this.appBarSize + this.statusBarHeight;`
+  `}`
+
+  `@override`
+  `Widget build(`
+      `BuildContext context, double shrinkOffset, bool overlapsContent) {`
+    `return SizedBox.expand(`
+      `child: Container(`
+        `color: Colors.red,`
+        `padding: EdgeInsets.only(top: this.statusBarHeight),`
+        `alignment: Alignment.center,`
+        `child: Text(`
+          `this.username,`
+          `style: TextStyle(`
+            `color: Colors.white,`
+            `fontSize: 36,`
+          `),`
+        `),`
+      `),`
+    `);`
+  `}`
+
+  `@override`
+  `double get maxExtent => this.maxExtentHeight;`
+
+  `@override`
+  `double get minExtent => this.minExtentHeight!;`
+
+  `@override`
+  `bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) {`
+    `return true;`
+  `}`
+`}`
+
+
+--Vamos a crear un efecto de escalado en el texto del appbar para que se vaya desvaneciendo y que cuando llegue arriba haya desaparecido.
+
+[link](https://meedu.app/me/course/5ef20c9215147c7e8a4337bb?section=5ef20ddc15147c7e8a4337bc&lesson=5ef20ecb15147c7e8a4337ce)
+
+-Para hacer esto vamos a crear una serie de variable para nuestra medidas y usaremos el Widget Opacity para hacer desvanecer el texto.
+
+
+
+
+
+
 
 
 
