@@ -644,7 +644,146 @@ Aquí tenemos el código de esto:
 
 --**TRUCO**:
 Para averiguar la anchura de nuestro dispositivo podemos usar lo siguient:
-`final devideWidth = MediaQuery.of(context).size.width;`
+`final double devideWidth = MediaQuery.of(context).size.width;`
+
+-Creamos esta variable para después asignarla a nuestro eje X del OffSet, así se realizá una transformación que moverá nuestro avatar desde el centro a la izquierda, además de reducir su tamaño.
+
+`final double avatarOffSetX =`
+        `(delta - 1) * (devideWidth / 2 - avatarSize / 2);`
+
+-Aquí tenemos el código que hemos usado para conseguir ese efecto:
+
+`import 'package:flutter/material.dart';`
+
+`class PersitentHeaderPage extends StatefulWidget {`
+  `PersitentHeaderPage({Key? key}) : super(key: key);`
+
+  `@override`
+  `_PersitentHeaderPageState createState() => _PersitentHeaderPageState();`
+`}`
+
+`class _PersitentHeaderPageState extends State<PersitentHeaderPage> {`
+  `@override`
+  `Widget build(BuildContext context) {`
+    `final statusBarHeight = MediaQuery.of(context).padding.top;`
+    `return Scaffold(`
+      `body: CustomScrollView(`
+        `slivers: [`
+          `SliverPersistentHeader(`
+            `delegate: MyPersistentHeaderDelegate(`
+                `username: "Sergio Duarte",`
+                `statusBarHeight: 60,`
+                `maxExtentHeight: 300),`
+            `pinned: true,`
+            `floating: true,`
+          `),`
+          `SliverList(`
+            `delegate: SliverChildBuilderDelegate((_, index) {`
+              `return ListTile(`
+                `title: Text("index: $index"),`
+              `);`
+            `}, childCount: 90),`
+          `),`
+        `],`
+      `),`
+    `);`
+  `}`
+`}`
+
+`class MyPersistentHeaderDelegate extends SliverPersistentHeaderDelegate {`
+  `final String username;`
+  `final double maxExtentHeight, statusBarHeight;`
+  `double? minExtentHeight;`
+  `final double appBarSize = 60;`
+
+  `MyPersistentHeaderDelegate(`
+      `{required this.maxExtentHeight,`
+      `required this.statusBarHeight,`
+      `required this.username}) {`
+    `this.minExtentHeight = this.appBarSize + this.statusBarHeight;`
+  `}`
+
+  `@override`
+  `Widget build(`
+      `BuildContext context, double shrinkOffset, bool overlapsContent) {`
+    `double? headerHeight = this.maxExtent - shrinkOffset;`
+    `if (headerHeight < this.minExtent) {`
+      `headerHeight = this.minExtent;`
+    `}`
+
+    `// double delta --> queremos que delta sea igual a 1 cuando esté extendido pero que sea igual a 0 cuando esté encogido.`
+    `final tmp1 = headerHeight - this.minExtent;`
+    `final tmp2 = this.maxExtent - this.minExtent;`
+
+    `double delta = tmp1 / tmp2;`
+
+    `double avatarSize = delta * 60 * 2;`
+    `if (avatarSize < this.appBarSize) {`
+      `///En caso que avatarSize sea menor que appBarSize, avatarSize tendrá el valor de appBarSize`
+      `avatarSize = this.appBarSize;`
+    `}`
+
+    `final double devideWidth = MediaQuery.of(context).size.width;`
+    `final double avatarOffSetX =`
+        `(delta - 1) * (devideWidth / 2 - avatarSize / 2);`
+
+    `return SizedBox.expand(`
+      `child: Container(`
+        `color: Colors.red,`
+        `padding: EdgeInsets.only(top: this.statusBarHeight),`
+        `alignment: Alignment.center,`
+        `child: Stack(`
+          `alignment: Alignment.center,`
+          `children: [`
+            `Transform.translate(`
+              `///Aquí estaremos posicionando nuestro Circle Avatar para posicionarlo en nuestro Header`
+              `offset: Offset(avatarOffSetX, 0),`
+              `child: Padding(`
+                `padding: const EdgeInsets.all(6.0),`
+                `child: CircleAvatar(`
+                  `radius: avatarSize / 2,`
+                  `backgroundColor: Colors.white,`
+                `),`
+              `),`
+            `),`
+            `Positioned(`
+              `bottom: 20,`
+              `child: Transform.scale(`
+                `scale: delta,`
+                `child: Opacity(`
+                  `opacity: delta,`
+                  `child: Text(`
+                    `this.username,`
+                    `// "tmp1: ${tmp1.toStringAsFixed(0)}, tmp2: $tmp2, delta: ${delta.toStringAsFixed(2)}",`
+                    `style: TextStyle(`
+                      `color: Colors.white,`
+                      `fontSize: 36,`
+                    `),`
+                  `),`
+                `),`
+              `),`
+            `),`
+          `],`
+        `),`
+      `),`
+    `);`
+  `}`
+
+  `@override`
+  `double get maxExtent => this.maxExtentHeight;`
+
+  `@override`
+  `double get minExtent => this.minExtentHeight!;`
+
+  `@override`
+  `bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) {`
+    `return true;`
+  `}`
+`}`
+
+
+
+
 
 
 
