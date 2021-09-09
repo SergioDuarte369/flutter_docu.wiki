@@ -164,4 +164,206 @@ ValueNotifier, usa tipos de datos genéricos. Podemos usar el tipo de dato que q
 
 ### Flutter Slivers
 
--
+[link](https://meedu.app/me/course/5ef20c9215147c7e8a4337bb?section=5ef20ddc15147c7e8a4337bc&lesson=5ef20e3015147c7e8a4337c0)
+
+-Tenemos que definir las dimensiones de los GridView, así como de otros elementos que tienen scroll para evitar errores. Esto también se aplica a los ListView, GridView etc, tenemos que definir sus dimensiones de alguna forma, lo solemos hacer envolviendo en un widget padre y dándole ciertas dimensiones a este.
+
+--El problema cuando estamos trabajando con **ListView **y **GridView **es que no podemos tener varios widgets o varias vistas que compartan el scroll. Esta es la gran limitación de ListView y de GridView. Para paliar este problema, tenemos que trabajar con **Slivers**
+
+--SliverList
+[link](https://meedu.app/me/course/5ef20c9215147c7e8a4337bb?section=5ef20ddc15147c7e8a4337bc&lesson=5ef20e5915147c7e8a4337c2)
+
+-Para poder trabajar con Sliver, primero tenemos que definir un CustomScrollView, esto es un scrollview cualquiera que nos ayuda a implementar Slivers en nuestra aplicación. Después dentro de este, tenemos que usar el parámetro slivers y definir los widgets que vamos a usar dentro de este. Tenemos una limitación, todos los Widgets que coloquemos dentro tienen que ser de tipo RenderSlivers.
+
+-Dentro del parámetro sliver, debemos usar Widgets de tipo RenderSlivers. Entre esto Widgets tenemos el SliverLists, dentro de este debemos definir el parámetro delegate. El más sencillo dentro de los delegate es **SliverChildListDelegate**. Dentro de este SliverChildListDelegate, tengo que pasar una lista de los elementos que quiero renderizar. Aquí tenemos el código:
+
+` child: CustomScrollView(`
+          `slivers: [`
+            `SliverList(`
+              `delegate: SliverChildListDelegate([`
+                `Container(`
+                  `height: 90,`
+                  `color: Colors.red,`
+                `),`
+                `Container(`
+                  `height: 90,`
+                  `color: Colors.yellow,`
+                `),`
+                `Container(`
+                  `height: 90,`
+                  `color: Colors.blue,`
+                `),`
+              `]),`
+
+
+--Cuando queremos crear una lista, al igual que antes hacíamos con listView.builder. Para esto tenemos que crear un SliverList dentro del CustomScrolView y después en el parámetro delegate, tenemos que usar SliverChilBuilderDelegate. Aquí tenemos el código.
+
+`            SliverList(`
+              `delegate: SliverChildBuilderDelegate((_, index) {`
+                `return Container(`
+                  `color: Colors.purple,`
+                  `margin: EdgeInsets.all(9),`
+                  `padding: EdgeInsets.all(15),`
+                  `child: Text("Sliver 2: $index"),`
+                `);`
+              `}, childCount: 36),`
+            `)`
+
+--Gracias a los Slivers y a la forma en que son creados podemos tener diferentes listas y elementos que comparten un mismo Scroll ya que están dentro de un mimso scrollView
+
+
+--SlivierSafeArea y SliverBoxToAdapter
+[link](https://meedu.app/me/course/5ef20c9215147c7e8a4337bb?section=5ef20ddc15147c7e8a4337bc&lesson=5ef20e6b15147c7e8a4337c4)
+
+--Cuando hemos creado nuestro SliverList, podemos apreciar que este queda por detrás de nuestro statusBar, esto puede provocar problemas de visualización en nuestra aplicación. Para evitar esto normalmente usamos SafeArea, pero en este caso no podemos usarlo dentro de un CustomScrollView en slivers, por lo que tendremos que sustituirlo por un SliverSafeArea, este es el equivalente a SafeArea. Después a este SliverSafeArea podemos pasar en sliver: SliverList.
+
+-Cuando queremos mostrar un Container dentro de la lista de nuestro CustomScrollView en sliver, u otro Widget entre las listas, en estas ocasiones podemos SliverToBoxAdapter y como child pasar el Widget que queremos mostrar.
+
+Aquí tenemos el código de esto:
+
+`import 'package:flutter/cupertino.dart';`
+`import 'package:flutter/material.dart';`
+
+`class HomePage extends StatefulWidget {`
+  `const HomePage({Key? key}) : super(key: key);`
+
+  `@override`
+  `_HomePageState createState() => _HomePageState();`
+`}`
+
+`class _HomePageState extends State<HomePage> {`
+  `@override`
+  `Widget build(BuildContext context) {`
+    `return Scaffold(`
+      `body: Container(`
+        `width: double.infinity,`
+        `height: double.infinity,`
+        `child: CustomScrollView(`
+          `slivers: [`
+            `SliverSafeArea(`
+              `sliver: SliverList(`
+                `delegate: SliverChildListDelegate([`
+                  `Container(`
+                    `height: 90,`
+                    `color: Colors.red,`
+                  `),`
+                  `Container(`
+                    `height: 90,`
+                    `color: Colors.yellow,`
+                  `),`
+                  `Container(`
+                    `height: 90,`
+                    `color: Colors.blue,`
+                  `),`
+                `]),`
+              `),`
+            `),`
+            `SliverToBoxAdapter(`
+              `child: Container(`
+                `height: 200,`
+                `margin: EdgeInsets.all(6),`
+                `color: Colors.red,`
+                `child: Row(`
+                  `children: [`
+                    `CupertinoButton(`
+                      `onPressed: () {},`
+                      `child: Text("Cupertino Button"),`
+                    `),`
+                    `CupertinoButton(`
+                      `onPressed: () {},`
+                      `child: Text("Cupertino Button"),`
+                    `),`
+                  `],`
+                `),`
+              `),`
+            `),`
+            `SliverSafeArea(`
+              `top: false,`
+              `sliver: SliverList(`
+                `delegate: SliverChildBuilderDelegate((_, index) {`
+                  `return Container(`
+                    `color: Colors.purple,`
+                    `margin: EdgeInsets.all(9),`
+                    `padding: EdgeInsets.all(15),`
+                    `child: Text("Sliver 2: $index"),`
+                  `);`
+                `}, childCount: 36),`
+              `),`
+            `)`
+          `],`
+        `),`
+      `),`
+    `);`
+  `}`
+`}`
+
+
+--Para usar lista de tipo grilla. SliverGrid.
+[link](https://meedu.app/me/course/5ef20c9215147c7e8a4337bb?section=5ef20ddc15147c7e8a4337bc&lesson=5ef20e7715147c7e8a4337c6)
+
+--Usar SliverGrid.count, es el equivalente de usar GridView.count. Este SliverGrid podemos envolverlo con un SliverSafeArea para evitar que haya partes de este que no sean visibles. Así sería el código..
+
+`        child: CustomScrollView(`
+          `slivers: [`
+            `SliverSafeArea(`
+              `sliver: SliverGrid.count(`
+                `crossAxisCount: 3,`
+                `crossAxisSpacing: 9,`
+                `children: [`
+                  `Container(`
+                    `color: Colors.red,`
+                  `),`
+                  `Container(`
+                    `color: Colors.orange,`
+                  `),`
+                  `Container(`
+                    `color: Colors.grey,`
+                  `),`
+                `],`
+              `),`
+            `),`
+
+
+--Cuando queremos crear listas tipo grilla de gran tamaño, usábamos GridView.builder. El equivalente en Slivers de esto sería SliverGrid. Aquí tenemos el código para crear este SliverGrid para generar grandes listas de grilla en nuestras aplicaciones.
+
+`            SliverGrid(`
+              `delegate: SliverChildBuilderDelegate((_, index) {`
+                `return Container(`
+                  `color: Colors.orange,`
+                `);`
+              `}, childCount: 60),`
+              `gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(`
+                  `crossAxisCount: 3,`
+                  `mainAxisSpacing: 4,`
+                  `crossAxisSpacing: 4,`
+                  `childAspectRatio: 16 / 9),`
+            `),`
+
+
+--Cuando queremos que cada uno de los elementos de nuestra grilla tenga un ancho fijo y que el número de columnas se calcule de forma automática. Para esto tenemos que usar dentro de SliverGrid, en el parámetro gridDelegate, en lugar de usar SliverGridDelegateWithFixedCrossAxisCounter,  este es el que estábamos usando antes, debemos usar  SliverGridDelegateWithMaxCrossAxisExtent y usar el parámetro dentro de este, maxCrossAxisExtent para elegir la dimensión que quiero como ancho para cada uno de los elementos de nuestra grilla. El dispositivo de forma automático creará los elementos que se puedan crear por grilla que serán calculados de forma automática para cada dispositivo. Así quedaría el código.
+
+`            SliverGrid(`
+              `delegate: SliverChildBuilderDelegate((_, index) {`
+                `return Container(`
+                  `color: Colors.orange,`
+                `);`
+              `}, childCount: 60),`
+              `gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(`
+                  `maxCrossAxisExtent: 150,`
+                  `mainAxisSpacing: 4,`
+                  `crossAxisSpacing: 4,`
+                  `childAspectRatio: 16 / 9),`
+            `),`
+
+
+--SliverAppBar
+[link](https://meedu.app/me/course/5ef20c9215147c7e8a4337bb?section=5ef20ddc15147c7e8a4337bc&lesson=5ef20e8815147c7e8a4337c8)
+ 
+
+
+
+
+
+
+
+
