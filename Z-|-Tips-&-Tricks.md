@@ -318,3 +318,8 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 
 ## Mastering Scroll Animations in Flutter
 [link](https://www.youtube.com/watch?v=2KxSCezo1DQ)
+
+
+## Usando LayoutBuilder and AspectRatio para construir diseños avanzados
+
+[link](https://meedu.app/me/course/5ef8cabea678a5385f431088?section=5efb3b8dad54c101d8cdef6c&lesson=5efb3c10ad54c101d8cdef76)
