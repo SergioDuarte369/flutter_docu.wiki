@@ -323,3 +323,10 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 ## Usando LayoutBuilder and AspectRatio para construir diseños avanzados
 
 [link](https://meedu.app/me/course/5ef8cabea678a5385f431088?section=5efb3b8dad54c101d8cdef6c&lesson=5efb3c10ad54c101d8cdef76)
+
+## Usando SingleProviderStateMixin para crear una animación
+-Aquí también vamos a usar un AnimationController, así como implementación de SingleProviderStateMixin
+
+[link](https://meedu.app/me/course/5ef8cabea678a5385f431088?section=5efb3b8dad54c101d8cdef6c&lesson=5efb3c1aad54c101d8cdef78)
+
+
