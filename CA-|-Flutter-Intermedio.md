@@ -892,3 +892,18 @@ Cuando usamos ClipPath tenemos que definir nuestro parámetro clipper. Para esto
 
 -VAmos a usar también SingleProviderStateMixin para trabajar con las animaciones, así como vamos a crear un AnimationController.
 
+-Por último hemos realizado una optimización sustituyendo nuestro setState por usar un AnimatedBuilder
+
+
+--artToPoint 
+[link](https://meedu.app/me/course/5ef8cabea678a5385f431088?section=5efb3b8dad54c101d8cdef6c&lesson=5efb3c25ad54c101d8cdef7a)
+
+-ArtToPoint nos permite crear un arco dando los puntos.
+
+
+--Después vamos a crear una figura para crear estilo a bottomNavBar cuando estamos navegando entre distintas categorías.
+[link - 12:00](https://meedu.app/me/course/5ef8cabea678a5385f431088?section=5efb3b8dad54c101d8cdef6c&lesson=5efb3c25ad54c101d8cdef7a)
+
+
+
+
