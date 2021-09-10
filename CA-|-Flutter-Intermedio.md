@@ -786,4 +786,94 @@ Para averiguar la anchura de nuestro dispositivo podemos usar lo siguient:
 
 -Vamos a trabajar con Custom Clippers que nos ayudan a crear mejores y más avanzadas interfaces gráficas para nuestras aplicaciones.
 
+[link](https://meedu.app/me/course/5ef8cabea678a5385f431088?section=5efb3b8dad54c101d8cdef6c&lesson=5efb3bf7ad54c101d8cdef70)
+
+--Aquí vamos a mostrar cómo trabajar con ClipOval y ClipRRect.
+
+-Cuando usamos ClipOval, este crea una zona delimitadora con forma de óvalo, lo que esté dentro de esta será lo que se muestre, lo que quede fuera de esto no se mostrará.
+
+-Cuando usamos ClipOval, cuando tenemos establecido la misma altura que ancho, creará un círculo. Cuando no tenemos la misma altura y anchura. Se adaptará a las medidas para general la circunferencia. Aquí tenemos el código para usar el ClipOval:
+
+`import 'package:flutter/material.dart';`
+
+`class BasicPage extends StatefulWidget {`
+  `const BasicPage({Key? key}) : super(key: key);`
+
+  `@override`
+  `_BasicPageState createState() => _BasicPageState();`
+`}`
+
+`class _BasicPageState extends State<BasicPage> {`
+  `@override`
+  `Widget build(BuildContext context) {`
+    `return Scaffold(`
+      `body: SafeArea(`
+        `child: Center(`
+          `child: ClipOval(`
+            `child: Container(`
+              `width: 300,`
+              `height: 200,`
+              `color: Colors.black12,`
+              `child: Image.asset("assets/flutter.jpg"),`
+            `),`
+          `),`
+        `),`
+      `),`
+    `);`
+  `}`
+`}`
+
+
+--Cuando usamos ClipRRect, tenemos más opciones en las que podemos asignar diferentes valores de forma más específica que usando ClipOval. Aquí tenemos un ejemplo de código usando ClipRRect:
+
+`import 'package:flutter/material.dart';`
+
+`class BasicPage extends StatefulWidget {`
+  `const BasicPage({Key? key}) : super(key: key);`
+
+  `@override`
+  `_BasicPageState createState() => _BasicPageState();`
+`}`
+
+`class _BasicPageState extends State<BasicPage> {`
+  `@override`
+  `Widget build(BuildContext context) {`
+    `return Scaffold(`
+      `body: SafeArea(`
+        `child: Center(`
+          `child: ClipRRect(`
+            `borderRadius: BorderRadius.only(`
+              `topLeft: Radius.circular(30),`
+            `),`
+            `child: Container(`
+              `width: 300,`
+              `height: 200,`
+              `color: Colors.black12,`
+              `child: Image.asset(`
+                `"assets/flutter.jpg",`
+                `fit: BoxFit.cover,`
+              `),`
+            `),`
+          `),`
+        `),`
+      `),`
+    `);`
+  `}`
+`}`
+
+
+--**PathLineTo **
+[link](https://meedu.app/me/course/5ef8cabea678a5385f431088?section=5efb3b8dad54c101d8cdef6c&lesson=5efb3c04ad54c101d8cdef72)
+
+--Usando ClipPath nos va a ayudar a poder crear diseños más avanzados y personalizados. 
+
+Cuando usamos ClipPath tenemos que definir nuestro parámetro clipper. Para esto tenemos que crear una clase que extienda de CustomClipper, overridelos métodos necesarios y después pasamos una instancia de esta clase al parámetro clipper de nuestro ClipPath. ES importante que tenemos que especifica en CustomClipper<Path> como el tipo de dato.
+
+
+--Aquí vamos a craer un área de forma triangular con ClipPath
+[link](https://meedu.app/me/course/5ef8cabea678a5385f431088?section=5efb3b8dad54c101d8cdef6c&lesson=5efb3c0aad54c101d8cdef74)
+
+
+
+
 
