@@ -874,6 +874,9 @@ Cuando usamos ClipPath tenemos que definir nuestro parámetro clipper. Para esto
 [link](https://meedu.app/me/course/5ef8cabea678a5385f431088?section=5efb3b8dad54c101d8cdef6c&lesson=5efb3c0aad54c101d8cdef74)
 
 
+--Aquí vamos a realiazar el diseño propuesta para nuestra aplicación de cartelera de cine.
+
+[link](https://meedu.app/me/course/5ef8cabea678a5385f431088?section=5efb3b8dad54c101d8cdef6c&lesson=5efb3c10ad54c101d8cdef76)
 
 
 
