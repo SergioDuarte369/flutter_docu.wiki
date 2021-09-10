@@ -878,5 +878,17 @@ Cuando usamos ClipPath tenemos que definir nuestro parámetro clipper. Para esto
 
 [link](https://meedu.app/me/course/5ef8cabea678a5385f431088?section=5efb3b8dad54c101d8cdef6c&lesson=5efb3c10ad54c101d8cdef76)
 
+--Path arcTo
+[link](https://meedu.app/me/course/5ef8cabea678a5385f431088?section=5efb3b8dad54c101d8cdef6c&lesson=5efb3c1aad54c101d8cdef78)
 
+--Aquí vamos a usar arcos en lugar de las líneas para poder diseñar nuestras interfaces.
+
+-Usamos path.arcTo, esto nos permite crear arcos como zonas delimitadoras. Después vamos a agregar el código para ver cómo podemos crear esto.
+
+
+[link | 17:25](https://meedu.app/me/course/5ef8cabea678a5385f431088?section=5efb3b8dad54c101d8cdef6c&lesson=5efb3c1aad54c101d8cdef78)
+
+-Aquí vamos a crear una animación en la que está girando este triángulo para ir mostrando la imagen del fondo. 
+
+-VAmos a usar también SingleProviderStateMixin para trabajar con las animaciones, así como vamos a crear un AnimationController.
 
