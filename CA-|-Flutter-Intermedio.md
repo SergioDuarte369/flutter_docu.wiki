@@ -910,4 +910,14 @@ Cuando usamos ClipPath tenemos que definir nuestro parámetro clipper. Para esto
 
 -Usamos las Curvas de Bezier para generar curvatura en nuestros diseños. Para crear Curvas de Bezier necesitamos 3 puntos. P. inicio, punto de anclaje y  un punto final. Podemos tener más de 3 puntos, para esto tendremos varios puntos de anclaje para nuestra Curva de Bezier.
 
+--Vamos a empezar creando curvas cuadráticas. 
+
+Curvas de Bezier-- Continuamos creando la curva cuadrática.
+
+[link](https://meedu.app/me/course/5ef8cabea678a5385f431088?section=5efb3b8dad54c101d8cdef6c&lesson=5efb3c3aad54c101d8cdef7e)
+
+--Cuando nuestro punto de control p1 se encuentra por debajo del punto p0 y p2 tendré una curva hacia dentro. Cuando el valor se encuentra por debajo, la curva será hacia fuera. Debemos tener en cuenta el valor de nuestro punto de control ya que va a ser el que marque la curvatura.
+
+
+
 
