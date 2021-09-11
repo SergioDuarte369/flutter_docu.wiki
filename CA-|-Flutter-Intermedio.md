@@ -918,6 +918,7 @@ Curvas de Bezier-- Continuamos creando la curva cuadrática.
 
 --Cuando nuestro punto de control p1 se encuentra por debajo del punto p0 y p2 tendré una curva hacia dentro. Cuando el valor se encuentra por debajo, la curva será hacia fuera. Debemos tener en cuenta el valor de nuestro punto de control ya que va a ser el que marque la curvatura.
 
+-Vamos a crear también la decoración de forma avanzada para nuestro botón, haciendo uso de BoxDecoration.
 
 
 
