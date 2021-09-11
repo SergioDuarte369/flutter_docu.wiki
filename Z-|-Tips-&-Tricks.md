@@ -329,4 +329,9 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 
 [link](https://meedu.app/me/course/5ef8cabea678a5385f431088?section=5efb3b8dad54c101d8cdef6c&lesson=5efb3c1aad54c101d8cdef78)
 
+## Trabajando con BoxDecoration
+-Cuando estamos trabajando con un Botón o cuando estamos en un Container y queremos realizar algún tipo de decoración más avanzada, tenemos que usar el parámetro BoxDecoration, este nos permite realizar mayor personalización que la que podemos crear por defecto en Botones y Container. 
 
+En el caso de estar en un Botón, ya sea de tipo Material o Cupertino. Tenemos que pasar como su hijo un Container y dentro del Container crear el BoxDecoration. Después dentro de este vamos a definir el shape, color o los parámetros que queremos crear para la decoración de este.
+
+[link - 5:50](https://meedu.app/me/course/5ef8cabea678a5385f431088?section=5efb3b8dad54c101d8cdef6c&lesson=5efb3c3aad54c101d8cdef7e)
