@@ -990,4 +990,9 @@ Tenemos que crear un ReceivePort. Después en el Isolate.spawn tenemos que hacer
 Después tenemos que crear una variable con una instancia de StreamSubcription. 
 StreamSubscription _subscription;
 
-Tras esto asignamos a esta variables al _receivePort.listen
+Tras esto asignamos a esta variables al _receivePort.listen. 
+
+Debemos tener en cuentra que en dispose tenemos que cancelar nuestra subcription. _subscription.cancel();
+
+
+
