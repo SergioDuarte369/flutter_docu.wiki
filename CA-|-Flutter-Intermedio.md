@@ -932,3 +932,12 @@ Curvas de Bezier-- Continuamos creando la curva cuadrática.
 -Tenemos el código fuente para realizr este tipo de curvas.
 
 
+## Flutter Isolates
+--Debemos conocer el uso de Isolates, así como su aplicación y en qúe situaciones debemos usarlo para mejorar el rendimiento de nuestras aplicaciones.
+
+[link](https://meedu.app/me/course/60b3a3802f67382cf886b81f?section=60b3a399c15bc42cdc40e869&lesson=60b3a3a9c15bc42cdc40e86a)
+
+--Aquí tenemos los modos de ejecución de código en Flutter
+[link](https://medium.com/comunidad-flutter/modos-de-ejecuci%C3%B3n-de-c%C3%B3digo-en-flutter-f7941030e3a1)
+
+
