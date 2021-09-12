@@ -994,5 +994,6 @@ Tras esto asignamos a esta variables al _receivePort.listen.
 
 Debemos tener en cuentra que en dispose tenemos que cancelar nuestra subcription. _subscription.cancel();
 
+--Cuano vayamos a crear un nuevo isolate, es aconsejable usar. Isolate?.kill() antes de crear uno nuevo cuando realizamos esto dentro de un método. Cuando usamos compute, este por sí sólo se encarga de eliminarse pero cuando trabajamos con isolate.spawn, debemos realizar esto de forma manual. Es recomendable comprobar si existe un isolate anterior para evitar crear varios isolate que al no ser destruídos puedan provocar confusiones y desperdiciar nuestro recursos.
 
 
