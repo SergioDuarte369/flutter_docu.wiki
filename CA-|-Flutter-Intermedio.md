@@ -940,4 +940,25 @@ Curvas de Bezier-- Continuamos creando la curva cuadrática.
 --Aquí tenemos los modos de ejecución de código en Flutter
 [link](https://medium.com/comunidad-flutter/modos-de-ejecuci%C3%B3n-de-c%C3%B3digo-en-flutter-f7941030e3a1)
 
+--Cuando trabajamos con lenguajes como Java, c++, estos son MultiThread, estos pueden compartir un mismo espacio de memoria en comun. Cando trabajamos con Dart, esto no es posible, Dart es single Thread por defecto pero podemos crear más Thread en caso de ser necesario. En dart estos se comunican con messages.
+
+--Usar varios threads nos ayuda a mejorar el flujo y velocidad de nuestra aplicación. 
+
+--AQuí en el primer vídeo vamos a ver diferentes test para probar cuando se bloquea la app al crear una serie de fibonacci. 
+
+También vamos a craer un nuevo Isolate de la forma más sencilla usando compute, para ver cómo mejora el rendimiento de la aplicación al usar Isolates.
+
+--Para usar compute, tenemos que importar el paquete foundation, después tenemos que llamar a la función **compute**<int,int>(), el primer tipo de dato es el dato de entreda, el segundo el dato de salida. Esta función lo único que va a hacer es crear un nuevo isolate para que podamos ejecutar nuestra función. Entre los paréntesis tenemos que llamar a nuestra función. Podemos usar código async para nuestra función para ejecutar el código de forma asíncrona.
+
+La función que pasamos como primer parámetro a compute, tiene que ser una función top level function o static function. En caso de no hacer esto vamos a tener un error en nuestra aplicación.
+
+Ahora cuando implementamos compute, no tenemos errores en la aplicación aunque seguimos realizando las mismas operaciones. Tampoco tenemos retardo en la ejecución de nuestras operaciones.
+
+**--IMPORTANTE--**
+--Una Top leve funtion es una función que está definida fuera de una clase. Una función estática es aquella que lleva static keyword en su declaración, esto significa que tendremos la misma instancia a lo largo de la aplicación.
+
+
+
+
+
 
