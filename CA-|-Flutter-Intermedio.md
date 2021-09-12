@@ -922,3 +922,9 @@ Curvas de Bezier-- Continuamos creando la curva cuadrática.
 
 
 
+--Curvas de Bezier
+[link](https://meedu.app/me/course/5ef8cabea678a5385f431088?section=5efb3b8dad54c101d8cdef6c&lesson=5efb3c43ad54c101d8cdef80)
+
+--Aquí vamos a realizar una curva que tenga 2 puntos de control
+
+[link](https://meedu.app/me/course/5ef8cabea678a5385f431088?section=5efb3b8dad54c101d8cdef6c&lesson=5efb4e21ad54c101d8cdef8d)
