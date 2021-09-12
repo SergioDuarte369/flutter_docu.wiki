@@ -983,8 +983,11 @@ Debemos tener en cuentra que en nuestro spawn, debemos crear en nuestro entryPoi
 
 --En la mayoría de los casos nos vale con usar Compute, pero cuando necesitamos realizar algo más complejo o pesado, entonces tenemos que usar Isolate.spawn. Esto puede ser usado para traer gran cantidad de datos desde una BBDD u otras tareas que puedan tomar gran cantidad de tiempo.
 
+--Los isolates funcionan de forma similar a los Streams.
 
+Tenemos que crear un ReceivePort. Después en el Isolate.spawn tenemos que hacer _isolate.sendPort.
 
+Después tenemos que crear una variable con una instancia de StreamSubcription. 
+StreamSubscription _subscription;
 
-
-
+Tras esto asignamos a esta variables al _receivePort.listen
