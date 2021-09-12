@@ -998,3 +998,4 @@ Debemos tener en cuentra que en dispose tenemos que cancelar nuestra subcription
 
 
 -Después en donde queramos usarlo tenemos que usar sendPort.send();en la función donde queremos enviar los datos a nuestro isolate para tenerlo allí.
+
