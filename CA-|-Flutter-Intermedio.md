@@ -957,6 +957,32 @@ Ahora cuando implementamos compute, no tenemos errores en la aplicación aunque 
 **--IMPORTANTE--**
 --Una Top leve funtion es una función que está definida fuera de una clase. Una función estática es aquella que lleva static keyword en su declaración, esto significa que tendremos la misma instancia a lo largo de la aplicación.
 
+**--IMPORTANTE--**
+No debemos imprimir mucho en nuestra consola, esto consume gran cantidad de recursos de nuestros dispositivos.
+
+--Espacios de memoria
+[link](https://meedu.app/me/course/60b3a3802f67382cf886b81f?section=60b3a399c15bc42cdc40e869&lesson=60b3a41dc15bc42cdc40e86c)
+
+--Cuando usamos compute o Spawn estamos creando un nuevo espacio de memoria, este va a ser independiente del espacio de memoria que tenemos en nuestra app por defecto, debemos tener esto en cuenta. Cuando ejecutamos datos en diferentes isolates, debemos tener en cuenta que están en diferentes espacios de memoria. Esto es importante recordarlo para evitar errores.
+
+
+
+--Isolate.spawn 
+[link](https://meedu.app/me/course/60b3a3802f67382cf886b81f?section=60b3a399c15bc42cdc40e869&lesson=60b3a5432f67382cf886b820)
+
+--Vamos a usar compute en conjunción con isolate.spawn para crear nuestro nuevo isolate. 
+
+-isolate.spawn retornar un Future.
+
+-Para crear un isolate, usamos Isolate isolate.
+Después usamos Isolate.spawn. Debemos liberarlo en dispose para evitar problemas, para que esté sea liberado cuando ya no sea necesario.
+
+En dispose vamos a realizar isolate.kill();, antes de nuestro super.dispose().
+
+Debemos tener en cuentra que en nuestro spawn, debemos crear en nuestro entryPoint, la función debe ser top level o ser static. Al igual que cuando trabajamos con compute();
+
+--En la mayoría de los casos nos vale con usar Compute, pero cuando necesitamos realizar algo más complejo o pesado, entonces tenemos que usar Isolate.spawn. Esto puede ser usado para traer gran cantidad de datos desde una BBDD u otras tareas que puedan tomar gran cantidad de tiempo.
+
 
 
 
