@@ -33,3 +33,20 @@
 
 ## Flutter Web : Aplicaciones y páginas web profesionales.
 
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26169418?start=0#overview)
+
+
+--Instalaciones necesarias 
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26169436#overview)
+
+### Flutter web - Introducción
+
+-Aquí vamos a ver las consideraciones, los puntos fuertes y las debilidades que tenemos en Flutter Web.
+
+--Uno de los puntos que no funciona bien, es que Hot Reload cuando trabajamos en Flutter Web, esto no funciona bien y la aplicación realiza un full refresh.
+
+--Consideraciones importantes de Flutter Web
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26727974#overview)  
+
+
+
