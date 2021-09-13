@@ -999,3 +999,33 @@ Debemos tener en cuentra que en dispose tenemos que cancelar nuestra subcription
 
 -Después en donde queramos usarlo tenemos que usar sendPort.send();en la función donde queremos enviar los datos a nuestro isolate para tenerlo allí.
 
+
+-Ios por defecto cuando algo se ejecuta en segundo plano, el sistema operativo pausa ciertas funcionalidades cada cierto tiempo, entre estas están por ejemplo un timer. Sin embargo cuando se trata del GPS, reproductor de música, etc... Esto sí va a seguir reproduciéndose en segundo plano.
+
+-Por el contrario en Android aunque minimice la aplicación y siga en segundo plano, esta va a seguir ejecutando el isolate con nuestro timer (creado para  mostrar el ejemplo).
+
+
+--Isolate.spawn
+[link](https://meedu.app/me/course/60b3a3802f67382cf886b81f?section=60b3a399c15bc42cdc40e869&lesson=60b3a54bc15bc42cdc40e875)
+
+
+--Ahora vamos a simular que estamos realizando una llamada a una base de datos. Cuando realizamos una tarea demasiado pesada puede conllevar la ralentización de nuestro dispositivo. Para mejorar esto vamos a usar un isolate para realizar nuestra llamada a la base de datos para mejorar el rendimiento de esta.
+
+-Para poder pasar propiedades, tenemos que crear una clase para los arguments de nuestra clase. Por ejemplo esta sería de la siguiente forma.
+
+`class IsolateArguments{`
+`final DB db;`
+`final SendPort sendPort;`
+`IsolateArguments(this.db. this.sendPort);`
+`}`
+
+Tenemos que crear esta clase para pasar los argumentos a nuestro Isolate.spawn. Después pasamos como parámetro para los arguments en nuestro isolate.spawn como segundo parámetro. Después para añadir datos a nuestra instancia de db, tenemos que usar dentro de la función entryPoint. arguments.sendPort.add("lala",123). Aquí dentro tenemos que añadir todo lo que queremos a nuestra db. Tras esto tenemos que hacer arguments.sendPort.send("message");
+para agregar el mensaje. 
+
+
+--También vamos a realizar un ajuste para que nuestro isolate.spawn se comporte como un compute();
+
+
+
+
+
