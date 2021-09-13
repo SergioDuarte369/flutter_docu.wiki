@@ -48,5 +48,78 @@
 --Consideraciones importantes de Flutter Web
 [link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26727974#overview)  
 
+-Flutter nos brinda casi la misma experiencia en Web de la que nos ofrece en móvil. Alguans veces cuando guardamos la app realiza un full refresh en algunas ocasiones cuando estamos trabajando en web y esto nos puede provocar ciertos errores o pérdida de datos. 
+
+-Las transiciones y animaciones en este momento tampoco llegan al nivel de las que tenemos en móvil.
+
+**-PROS:**
+--Control de cada pixel de la pantalla, lo que nos ayuda a crear grandes interfaces en nuestra web.
+--Mismo código para poder realizar app para Ios, Android, Web y Desktop (con ciertas diferencias, debemos tener en cuenta que a veces tenemos que realizar ciertas refactorizaciones).
+--Aumento de paquetes en pub.dev
+--PWA por defecto al correr la app, al abrirlo de la caja con Network with caché fallback. Cuando la app web es abierta por primera vez, se descarga el service workerk por defecto. La estrategia realizada es Network with Caché Fallback,esto lo que hace es que instala en nuestro caché por lo que cuando volvemos a abrirla aunque no tengamos conexión va a funcionar ya que la tenemos instalada en nuestro caché.
+--SPAs (Single Page Application). (Esto es un punto fuerte pero tiene debilidades a la vez).
+--Rendimiento óptimo para móviles y escritorio. Esto varía en función de si estamos viendo la web en un móvil o si estamos en un ordenador. 
+
+**-CONTRAS:**
+--Contenido estático (Blogs, e-commerce). No es bueno para este tipo de páginas, ya que no es SEO friendly.
+--NO SEO friendly, solo SPAs por el momento.
+--Bundle Size bastante pesado para la web. Cuando hacemos el build para producción depende de diferentes factores para determinar el peso, pero puede pesar desde medio mega, 2,3,4 mgbs. Esto son los archivos que se van a cargar, sólo los archivos de js, no teniendo en cuenta el peso de las imágenes, fonts,etc...
+--Eventualmente puede ser algo frustante realizar tareas simples en Flutter web. Por ejemplo realizar una tabla html, va a ser algo que nos resulte un poco pesado.
+--Manejo de rutas por URL es complicado. Esto va a poder ser solucionado con paquetes de terceros con FluroRouter, AutoRoute y más. Esta es la forma de poder paliar este problema ahora mismo.
+
+-**Por qué usar Flutter Web a pesar de todas las cosas negativas?**
+--Flutter web puede haces cosas que en otras tecnologías toma mucho tiempo o no hay forma de hacerlo de forma fácil. Como por ejemplo HeroAnimation, esto es algo complicado de realizar con otras tecnologías o lleva bastante tiempo realizarlo.
+--Cuando ya tenemos una app en Flutter, podemos migrar a la web de forma fácil aunque tendremos que comprobar la compatibilidad de los paquetes, así como refactorizar el código para que se adapta el tamaño de nuestro nuevo dispotivo.
+
+
+**--Recursos adicionales de Flutter Web**
+[link](https://flutter.dev/web)
+[link](https://www.youtube.com/watch?v=HAstl_NkXl0&t=1s)
+
+### Primeros Pasos en Flutter Web.
+-Debemos tener en cuenta que al trabajar con Flutter web, tenemos que manejar detalles o puntos que no es necesario realizar cuando trabajamos en Apps. 
+--Debemos tener en cuentra que en Web trabajamos con rutas y la necesidad de estas. No es sólo acceder a la ruta, si no poder realizar modificaciones de segmentos de la url, usando segmentos dinámicos, asi como los queries opcionales de la url. 
+
+--Bases de Flutter Web.
+-Aquí al estar en web, tenemos la ayuda para poder usar las herramientas de desarrollar de la web. También tenemos las herramientas de DartDevTools. Así como FlutterDevTools para poder realizar ciertas operaciones para poder depurar y trabajar con nuestras aplicaciones de forma más fácil.
+
+-Página de contador con StatefulWidget.
+
+-Cuando estamos trabajando con rutas para evitar tener un # delante del nombre de cada una de nuestras rutas, tenemos que usar /delante del nombre de la ruta para evitar esto. Aún así vamos a tener el # aunque ahora está entre /#/. Más adelante vamos a ver cómo eliminar este # de nuestra URL.
+
+--Reutilización de Widgets
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26173866#announcements)
+
+-Cuando estamos reutilizando Widgets, tenemos que crear en un archivo aparte para poder reutilizarlo, cuando estamos trabajando con un StatelessWidget, creamos las propiedades de esta clase de forma final ya que normalmento no vamos a realizar ninguna modificación en estos a lo largo de la aplicación. Estas propiedades las creamos y después creamos un constructor de nuestra clase que las incluya para poder crear distintas instancias a lo largo de nuestra aplicación en donde podamos reutilizarlas pasando diferentes parámetros en función del uso que queramos hacer de estas. 
+
+
+-Creando un menú de navegación 
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26174084#announcements)
+
+--Cuando estamos creando un menú de navegación debemos tener en cuenta que la url tiene que cambiar cuando estamos navegando entre las distintas pantallas.
+
+--Debemos tener en cuenta en dónde tenemos que colocar nuestro menú de navegación para mejorar el rendimiento y evitar re-renderizaciones innecesarias en nuestra aplicación.
+
+--**Tips**, podemos usar un Spacer(), este widgets nos ayuda a poder dar espacio entre nuestros Widgets, este nos ayuda a dar todo el espacio posible entre nuestros widgets. Después vamos a realizar esto de una mejor forma para evitar ciertos espacios que no deseamos en nuestra aplicación. Tambien podemos usar un FittedBox() para poder dar cierta forma a nuestro texto.
+
+-**Navegación tradicional en Flutter**
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26174086#announcements)
+
+--Para trabajar en Páginas Web podemos usar la navegación tradicional como hemos visto aquí, sin embargo Flutter recomienda trabajar con Router Generator pero este supone realizar mayor cantidad de trabajo para poder realizar esta navegación.
+
+-Router Generator
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26174224#overview)
+
+
+
+
+
+
+
+
+
+
+
+
 
 
