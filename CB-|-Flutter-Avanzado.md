@@ -262,3 +262,10 @@
 --Aquí vamos a trabajar con el paquete path para trabajar de forma más fácil con los path
 [link --- 18:17](https://meedu.app/me/course/5ef66697a678a5385f431025?section=5ef666bfa678a5385f431028&lesson=5fa1f64f0cab4f041ccdc03a)
 
+
+## Flutter Avanzado - El siguiente nivel del desarrollo móvil
+
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21426438#overview)
+
+## Flutter Avanzado - Continuación 
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/19111742?start=0#overview)
