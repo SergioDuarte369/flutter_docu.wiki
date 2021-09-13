@@ -110,16 +110,8 @@
 -Router Generator
 [link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26174224#overview)
 
+--Cuando no queremos poder crera nuevas instancias de una clase usamos el keyword static para evitar crear una nueva instancia y tener la misma instancia a lo largo de toda la aplicación. 
 
-
-
-
-
-
-
-
-
-
-
-
+-Transición entre páginas
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26174588#overview)
 
