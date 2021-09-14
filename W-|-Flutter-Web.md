@@ -373,6 +373,16 @@
 
 --Aquí vamos a separar la lógica de los handlers de un archivo independiente.
 
+--TIP-- Para tener una aplicación de ejempla para ver cómo se implementa todo de una forma correcta usando Fluro, podemos ir a Github y desde allí entrar en la sección example para tener acceso al código de ejemplo de cómo los creadores del paquete han realizado la implementación del mismo.
+
+--Aquí hemos realizado un par de refactorizaciones, en lugar de estar usando [0] para acceder al primer elemento del array de params o de cualquier otro, vamos a usar .first para que el código quede más legible y sea de mayor calidad. Aquí vamos a mostrar el cambio que hemos realizado:
+
+**--ANTES--**
+`base: params["q"]? [0] ?? "10",`
+
+**--Después--**
+`base: params["q"]?.first ?? "10",`
+
 
 
 
