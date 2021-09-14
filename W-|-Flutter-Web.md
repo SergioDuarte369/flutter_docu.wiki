@@ -293,6 +293,24 @@
 
 --Aquí vamos a trabajar tanto con segmentos de URL como con query parameters.
 
+--Vamos a realizar varias refactorizaciones para que nuestra navegación quede más sencilla. 
+
+-Continuación de proyecto y explicación sobre Navigator2.0
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26185828#overview)
+
+--El proceso de creación de la navegación 2.0 en flutter web es bastante tedioso y podemos tener errores, para evitar esto más adelante vamos a usar el paquete Fluro que nos va a simplificar esto.
+
+-Fluro - Router
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26186326#overview).
+
+--Vamos a crear un Flurorouter class para manejar dentro todo nuestro router para la navegación. Tras esto tenemos que iniciar antes de runApp la configuración del router para que a nuestra aplicación se le aplique esta configuración de las rutas de navegación.
+
+--Tras esto en nuestro onGenerateRoute: tenemos que usar el Flurorouter.router.generator para la generación de nuestras rutas.
+
+
+-Rutas de mi aplicación y animaciones
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26186484#overview)
+
 
 
 
