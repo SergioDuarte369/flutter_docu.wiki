@@ -320,6 +320,10 @@
 
 --Cuando vamos a un url que no existe, tenemos que manejar esto para mostrar una página 404 para mejorar la experiencia en nuestra página web.
 
+--También vamos a definir router.notFoundHandler para cuando naveguemos a una ruta que no existe,que nuestra app sepa que tiene que hacer.
+
+-Obtener segmentos del URL 
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26186640#overview)
 
 
 
