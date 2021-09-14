@@ -263,25 +263,9 @@
 --Vamos a crear nuestro custom_app_menu de forma que detecte el tamaño y se adapte a este para evitar errores.
 
 
+--Ahora vamos a crearlo de una forma sencilla, pero tenemos paquetes y más recursos que nos van a ayudar a poder realizar esto. 
 
+--Vamos a usar LayoutBuilder, con esto podemos acceder a constraints y con los constraints puede realizar diversos cálculos como el máximo ancho, etc. Esto nos va a ayudar a poder crear un layout de manera más profesional.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+--La navegación en Flutter web es uno de sus puntos débiles para lo que podemos usar paquetes para poder trabajar de forma más sencilla, así como trabajar con segmentos y recibir parámetros mediante el query
 
