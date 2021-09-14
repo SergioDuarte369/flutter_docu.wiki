@@ -169,8 +169,10 @@
 --Debemos definir cuidadosamente donde definimos nuestro appbar para que este no esté renderizandose cada vez que navegamos a una nueva página.
 
 
+-CounterProvider page
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26174954#overview)
 
-
+--Aquí vamos a realizar algunos cambios para que nuestra aplicación funcione usando Provider como gestor de estado y así no tener que trabajar con StatefulWidget en nuestra aplicación y usanso setState para volver a renderizar nuestra aplicación.
 
 
 
