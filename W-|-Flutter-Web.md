@@ -175,4 +175,15 @@
 --Aquí vamos a realizar algunos cambios para que nuestra aplicación funcione usando Provider como gestor de estado y así no tener que trabajar con StatefulWidget en nuestra aplicación y usanso setState para volver a renderizar nuestra aplicación.
 
 
+-Layout Pages y Views
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26804832#overview)
+
+-Vamos a crear un layout que va a ser encargado de renderizar la vista que será necesaria.
+
+**Qué diferencia hay entre un layout o un view?**
+-Un layout es un widget con un Scafold por lo que puede renderizarse por sí sólo.
+-Una view es un elemento que no tiene un Scaffold por lo que para renderizarse necesita de otro Widget para poder renderizarse, NO puede renderizarse por sí solo.
+
+--Aquí hemos realizado la refactorización para cambiar y tener nuestros layout y views definidos de forma muy concreta. 
+
 
