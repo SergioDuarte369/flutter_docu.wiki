@@ -390,5 +390,3 @@
 **--IMPORTANTE--** Aquí tenemos el enlace para la aplicación de example que han creado los creadores de Fluro
 [link](https://github.com/lukepighetti/fluro/tree/main/example)
 
-
-
