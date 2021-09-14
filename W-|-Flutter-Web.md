@@ -115,3 +115,62 @@
 -Transición entre páginas
 [link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26174588#overview)
 
+
+--Cuando queremos que la transición de nuestra página sea como se realiza de forma normal en las webs, aquí tenemos el código.
+
+`  static PageRoute _fadeRoute(`
+    `Widget child,`
+    `String routeName,`
+  `) {`
+    `return PageRouteBuilder(`
+        `settings: RouteSettings(name: routeName),`
+        `pageBuilder: (_, __, ___) => child,`
+        `transitionsBuilder: (_, animation, __, ___) => child);`
+  `}`
+
+--Por el contrario si queremos realizar una transición al navegar entre nuestras páginas, aunque no se sienta de forma natural para una web, realizamos lo siguiente:
+
+`  static PageRoute _fadeRoute(`
+    `Widget child,`
+    `String routeName,`
+  `) {`
+    `return PageRouteBuilder(`
+        `settings: RouteSettings(name: routeName),`
+        `pageBuilder: (_, __, ___) => child,`
+        `transitionsBuilder: (_, animation, __, ___) =>`
+            `FadeTransition(opacity: animation));`
+  `}`
+
+
+--Para añadir tiempo a nuestra transición, realizamos lo siguiente:
+
+`  static PageRoute _fadeRoute(`
+    `Widget child,`
+    `String routeName,`
+  `) {`
+    `return PageRouteBuilder(`
+        `settings: RouteSettings(name: routeName),`
+        `pageBuilder: (_, __, ___) => child,`
+        `transitionDuration: Duration(milliseconds: 200),`
+        `transitionsBuilder: (_, animation, __, ___) =>`
+            `FadeTransition(opacity: animation));`
+  `}`
+
+--Es recomendable realizar esto para que después cuando estemos trabajando con un heroAnimation podamos realizar esta transición y usar un HeroAnimation.
+
+
+-Código específico para la web
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26174800#overview)
+
+--Tenemos que tener en cuenta en función de si estamos trabajando en móvil o en la web para usar un tipo de transición u otra.
+
+--Vamos a importar el paquete foundation, especificamente show KIsWeb. Esto nos va a ayudar a saber si estamos trabajando en la web o si estamos en un dispositivo móvil.
+
+--Debemos definir cuidadosamente donde definimos nuestro appbar para que este no esté renderizandose cada vez que navegamos a una nueva página.
+
+
+
+
+
+
+
