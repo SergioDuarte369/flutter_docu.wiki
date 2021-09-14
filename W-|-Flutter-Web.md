@@ -275,3 +275,9 @@
 
 [Flutter documentaton | Navigation and Routing](https://flutter.dev/docs/development/ui/navigation)
 
+--Navigator class
+[link](https://api.flutter.dev/flutter/widgets/Navigator-class.html)
+
+[Navigator 1.0 & Navigator 2.0](https://medium.com/flutter/learning-flutters-new-navigation-and-routing-system-7c9068155ade)
+
+
