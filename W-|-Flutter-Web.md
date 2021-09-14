@@ -325,6 +325,24 @@
 -Obtener segmentos del URL 
 [link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26186640#overview)
 
+--Debemos tener en cuentra que los argumentos que pasamos son String, una List<Strings>, por lo que en caso de querer trabajar con números tendremos que realizar un parseo.
+
+--Cuando queremos crear segmentos para nuestras aplicaciones, en nuestro router.define definimos la ruta de la siguiente forma. Aquí tenemos un ejemplo del código.
+
+`    router.define("/statefull/:base",`
+        `handler: _counterProviderHandler,`
+        `// transitionDuration: Duration(seconds: 3),`
+        `transitionType: TransitionType.fadeIn);`
+
+--Usamos /:base ---> hemos usado el nombre base pero podemos usar el nombre que queramos asignar a nuestro segmento. Después cuando estemos realizando la navegacion, usaremos `locator<NavigationService>().navigateTo("/statefull/100");`
+
+
+-Leer la base por URL y aplicarlo al contador
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26186798#overview)
+
+--Ahora vamos a leer la baso por URL y vamos a aplicar lo que tengamos en la URL a nuestra página donde tenemos el contador
+
+--Debemos tener cuidado cuando trabajamos con params, ya que tenemos que pasar String, en caso de querer usar otro tipo de dato vamos a tener que realizar un parseo previo para evitar errores.
 
 
 
