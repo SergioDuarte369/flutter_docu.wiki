@@ -186,4 +186,21 @@
 
 --Aquí hemos realizado la refactorización para cambiar y tener nuestros layout y views definidos de forma muy concreta. 
 
+-Layout Pages
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26175132#overview)
+
+--Cuando usamos onGenerateRoute, podemos usar un builder para poder construir lo que se va a enviar a nuestras rutas.
+
+--Es recomendable realizar comprobaciones, por ejemplo cuando estamos enviando algo para ser renderizado, podemos usar ??, el cual en caso de que lo que queremos pasar sea null, se pasa algo distinto para mostrar. Aquí tenemos un ejemplo.
+
+`child: child ?? Container();`
+
+**--TIP--**Después para mostrar nuestro widget aquí vamos a envolverlo con un Expanded como padre, ya que de no hacerlo vamos a tener problemas ya que no va a saber el espacio que tiene que tomar. Usando Expanded y como child el widget que queremos pasar vamos a evitar esto, además de controlar mejor el manejo del espacio en nuestra aplicación.
+
+--Tras crear esto nos vamos a ver obligados a usar keys para poder realizar la navegación en nuestra página.
+
+
+
+
+
 
