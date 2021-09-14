@@ -390,3 +390,5 @@
 **--IMPORTANTE--** Aquí tenemos el enlace para la aplicación de example que han creado los creadores de Fluro
 [link](https://github.com/lukepighetti/fluro/tree/main/example)
 
+**--IMPORTANTE** --> Nosotros hemos realizado la implementación del paquete Fluro para realizar la navegación en nuestra aplicación. Esto lo podemos realizar con el Navigation2.0 que es la forma propuesta por el equipo de Flutter, aunque esta es más tediosa y larga de implementar en nuestras aplicaciones.
+
