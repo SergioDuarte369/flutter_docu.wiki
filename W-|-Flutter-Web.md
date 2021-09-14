@@ -380,9 +380,15 @@
 **--ANTES--**
 `base: params["q"]? [0] ?? "10",`
 
-**--Después--**
+**--DESPUES--**
 `base: params["q"]?.first ?? "10",`
 
+--También vamos a separar la lógica como hacen los creadores del paquete Fluro. Vamos a separar estilo a cuando trabajamos con node o express, para tener los handler, rutas y controladores de las rutas.
+
+--Para implementar estos cambios lo primero que vamos a realizar es llevar nuestro handlers que teníamos en router.dart a un nuevo archivo routes_handler.dart, aquí vamos a tener todos nuestros handlers. Tenemos que quitar todos los static y cambiarlos por final o var. También tenemos que eliminar la declaración privada de nuestras variables para que pueda ser accedido desde fuera de nuestra clase
+
+**--IMPORTANTE--** Aquí tenemos el enlace para la aplicación de example que han creado los creadores de Fluro
+[link](https://github.com/lukepighetti/fluro/tree/main/example)
 
 
 
