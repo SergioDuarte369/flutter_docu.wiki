@@ -200,7 +200,11 @@
 --Tras crear esto nos vamos a ver obligados a usar keys para poder realizar la navegación en nuestra página.
 
 
+-GlobalKey - NavigatorState
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26175564#overview)
 
+--El navigatorKey es como un objeto de la ruta que va a ser encargado de las rutas o de nuestro navigation.
 
+--Cuando estamos en nuestro navigator, este va a buscar la referencia a navigatorKey para poder realizar la navegación con las rutas. Cuando no tenemos acceso a este, nosotros tenemos que resolver esto para proporcionar el navigatorKey para poder realizar esto y que podamos realizar la navegación sin errores.
 
 
