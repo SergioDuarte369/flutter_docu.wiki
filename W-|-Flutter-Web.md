@@ -313,5 +313,14 @@
 
 --Generalmente cuando trabajemos siguiendo los principios de Clean Architecture, vamos a crear las páginas en nuestros Layouts, cuando queramos crear cualquier otra cosa que no vaya a ser una página, lo vamos a crear como una vista.
 
+--También vamos a ver cómo implementar transiciones con Fluro. Así como vamos a definir la duración de la transición.
+
+-404 page
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26186542#overview)
+
+--Cuando vamos a un url que no existe, tenemos que manejar esto para mostrar una página 404 para mejorar la experiencia en nuestra página web.
+
+
+
 
 
