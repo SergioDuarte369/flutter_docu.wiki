@@ -344,5 +344,35 @@
 
 --Debemos tener cuidado cuando trabajamos con params, ya que tenemos que pasar String, en caso de querer usar otro tipo de dato vamos a tener que realizar un parseo previo para evitar errores.
 
+--En este punto seguimos teniendo el problema de cuando algún usuario vaya a escribir en nuestra URL, esto va a provocar un error. Para evitar esto vamos a realizar una comprobación para evitar estos errores. Esto podemos realizarlo de diferentes formas. En nuestro caso hemos creado una comprobación simple en nuestro initState en nuestro counterView.dart:
+
+`  void initState() {`
+    `super.initState();`
+    `if (int.tryParse(widget.base) != null) {`
+      `counter = int.parse(widget.base);`
+    `}`
+  `}`
+
+
+-Leer la base por un query parameter
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26186944#overview)
+
+--Debemos tener en cuenta cuando realizamos la lectura de nuestro query parameters, es que estos son opcionales. Cuando estábamos creando nuestro segmentos SI los creábamos en nuestro router.define porque estos son obligatorios crearlos ahí. Esto es diferente cuando estamos trabajando con parámetros opcionales.
+
+--Tras haber creado nuestro y estar enviando cuando tocamos en nuestro custom_menu, estamos enviando unos queries en nuestra URL, tras esto, vamos a realizar una refactorización de nuestro CounterProviderView para que podamos pasarle el query cuando estemos creándolo y así poder modificar y hacer a los queries de nuestra url.
+
+
+-Múltiples segmentos por URL
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26187054#overview)
+
+--Aquí vamos a ver cómo nosotros crearíamos múltiples segmentos en nuestras URLs
+
+
+-Separar los handlers de las rutas
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26187150#overview)
+
+--Aquí vamos a separar la lógica de los handlers de un archivo independiente.
+
+
 
 
