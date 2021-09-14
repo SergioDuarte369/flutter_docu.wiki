@@ -267,5 +267,11 @@
 
 --Vamos a usar LayoutBuilder, con esto podemos acceder a constraints y con los constraints puede realizar diversos cálculos como el máximo ancho, etc. Esto nos va a ayudar a poder crear un layout de manera más profesional.
 
---La navegación en Flutter web es uno de sus puntos débiles para lo que podemos usar paquetes para poder trabajar de forma más sencilla, así como trabajar con segmentos y recibir parámetros mediante el query
+--La navegación en Flutter web es uno de sus puntos débiles para lo que podemos usar paquetes para poder trabajar de forma más sencilla, así como trabajar con segmentos y recibir parámetros mediante el query.
+
+
+-Artículo sobre Flutter Navigation 2.0
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26184414#overview)
+
+[Flutter documentaton | Navigation and Routing](https://flutter.dev/docs/development/ui/navigation)
 
