@@ -311,7 +311,7 @@
 -Rutas de mi aplicación y animaciones
 [link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26186484#overview)
 
-
+--Generalmente cuando trabajemos siguiendo los principios de Clean Architecture, vamos a crear las páginas en nuestros Layouts, cuando queramos crear cualquier otra cosa que no vaya a ser una página, lo vamos a crear como una vista.
 
 
 
