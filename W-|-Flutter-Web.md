@@ -207,4 +207,81 @@
 
 --Cuando estamos en nuestro navigator, este va a buscar la referencia a navigatorKey para poder realizar la navegación con las rutas. Cuando no tenemos acceso a este, nosotros tenemos que resolver esto para proporcionar el navigatorKey para poder realizar esto y que podamos realizar la navegación sin errores.
 
+--Después dentro de NavigationService vamos a crear los métodos para nuestra navegación usando el GlobalKey que hemos creado.
+
+--Aquí ya hemos nuestra navegación para esta web, así como lo hemos creado de una forma URL friendly, estamos manejando nuestro estado, así como tenemos nuestras vistas. 
+
+--Todavía tenemos que resolver los problemas con los segmentos, asi como los query parameters, etc... ESto vamos a ver cómo solucionarlo más adelante.
+
+--Más adelante vamos a ver cómo evitar tener que craer nuestro navigation_service de tipo singleton, esto vamos a ver cómo hacerlo más adelante. También podemos realizar esto con Provider. Ahora después vamos a ver cómo hacerlo con get_it (inyección de dependencias).
+
+-Get_it
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26175582#overview)
+
+--Aquí podemos manejar nuestra inyección con providers. Pero en este caso vamos a crearlo usando get_it como inyección de dependencias.
+
+
+--Este es el paquete que vamos a usar para realizar nuestra inyección de dependencias. Este es el paquete get_it
+[get_it](https://pub.dev/packages/get_it)
+
+-Después de haber creado la clase donde vamos a realizar la lógica de la inyección de dependencias, aquí mostramos el código.
+
+`import 'package:bases_web_1/services/navigation_service.dart';`
+`import 'package:get_it/get_it.dart';`
+
+`GetIt locator = GetIt.instance;`
+
+`void setupLocator() {`
+  `///Aquí estamos realizando el registro de nuestro singleton usando get_it para realizarlo`
+  `///Después donde quiera usarlo vamos a usar locator para poder acceder a esto`
+  `///También tenemos que realizar la configuración para después poder usarlo`
+  `locator.registerLazySingleton(() => NavigationService());`
+`}`
+
+
+--Después de esto vamos a tener que ir a nuestro main y antes de runApp, tenemos que llamar al método setupLocator para que se inicialice antes de iniciar nuestra aplicación. Aquí tenemos el código.
+`void main() {`
+  `setupLocator();`
+  `runApp(MyApp());`
+`}`
+
+
+--Tras esto ya tenemos acceso al setupLocator, después necesitamos establecer el key.
+
+**--Resumen** En nuestro locator estamos realizando la inyección de dependencias. Aquí registramos el Singleton y retornamos una instancia de NavigatorService. Después de haber creado esto, podemos acceder a nuestra clase NavigatorService, así como a sus propiedades y métodos usando locator. Inicializamos en main antes de llamar a runApp. Tras esto en nuestro navigatorKey, vamos a usar locator<>().navigatorKey, usando el tipo de nuestro archivo que queremos usar, y después accedemos al navigatorKay para tenerlo en navigatorKey y así poder realizar la navegación en nuestra aplicación con inyección de dependencias. Tras esto en la clase que mostramos el custom_app_menu vamos a realizar unas modificaciones para usar inyección de dependencias en nuestros onPressed.
+
+--Después tenemos que realizar un cambio y usar locator para realizar la navegación en los onPresses de nuestras páginas. Este sería el nuevo código para navegar en nuestras páginas.
+`locator<NavigationService>().navigateTo("/ruta");`
+
+--Aquí hemos realizado la inyección de dependencias para la navegacion en nuestra web. Cuando usamos Provider, lo normal sería realizar la navegación también con Provider, pero usar el paquete Get_it es realmente útil en nuestras aplicaciones.
+
+-Menú Responsivo
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26175786#overview)
+
+--Aquí vamos a crear el menú de forma responsiva para que se adapte a los distintos tamaños de pantalla para evitar que no se vea bien con ciertos tamaños de página o en determinados dispositivos.
+
+--Vamos a crear nuestro custom_app_menu de forma que detecte el tamaño y se adapte a este para evitar errores.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
