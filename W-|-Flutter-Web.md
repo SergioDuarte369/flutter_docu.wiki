@@ -281,3 +281,19 @@
 [Navigator 1.0 & Navigator 2.0](https://medium.com/flutter/learning-flutters-new-navigation-and-routing-system-7c9068155ade)
 
 
+### 4-Segmentos de Url y Query Parameters
+-Aquí vamos a manejar las rutas y a trabajar con ellos. Así como a trabajar con los segmentos y los argumentos por query. _Los segmentos de URL son obligatorios, los argumentos por query son opcionales_.
+
+--También vamos a crear código que podamos reutilizar en nuestras aplicaciones y así no tener que crear esto de nuevo. Crearemos esto para después copiar y pegar para poder reutilizarlo en cualquier aplicación.
+
+--En navegación web tenemos que trabajar con layoutBuilder más que en aplicaciones móviles para tener partes de nuestro dashboard que sea fijas y otras partes que sean móviles para mejorar nuestro código y evitar las re-renderizaciones innecesarias.
+
+-Demostración del objetivo al finalizar la sección
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26186328#overview)
+
+--Aquí vamos a trabajar tanto con segmentos de URL como con query parameters.
+
+
+
+
+
