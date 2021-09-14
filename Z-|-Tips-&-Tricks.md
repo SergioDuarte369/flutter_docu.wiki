@@ -335,3 +335,8 @@ Cuando una función no tiene un cuerpo la creamos como una clase abstracta.
 En el caso de estar en un Botón, ya sea de tipo Material o Cupertino. Tenemos que pasar como su hijo un Container y dentro del Container crear el BoxDecoration. Después dentro de este vamos a definir el shape, color o los parámetros que queremos crear para la decoración de este.
 
 [link - 5:50](https://meedu.app/me/course/5ef8cabea678a5385f431088?section=5efb3b8dad54c101d8cdef6c&lesson=5efb3c3aad54c101d8cdef7e)
+
+## Usando el theme para cambiar el color de nuestros - - Scaffold o de algunas partes de nuestra aplicación. En esta caso tan solo hemos moficado el color del Scaffold, pero podemos modificar gran variedad de componentes. Aquí tenemos el código usado para cambiar el color al Scaffold.
+
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26187150#overview)
+
