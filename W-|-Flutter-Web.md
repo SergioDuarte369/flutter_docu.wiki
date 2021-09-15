@@ -459,3 +459,18 @@
 --Aquí estamos construyendo la base del menú y el icono.
 
 --También vamos a usar nuestro GestureDetector, junto a este vamos a usasr un MouseRegion, este Widget lo vamos a utilizar un gran número de veces cuando estemos creando webs, debido a que con este podemos crear eventos para cuando tenemos el curso haciendo hover, onexit, onenter, etc...
+
+--Cuando usamos el MouseRegion, en cursor, podemos usar SystemMouseCursos en lugar de usar MouseCursor. MouseRegion, nos da más opciones.
+
+
+-Animaciones del menú
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26205528#overview)
+
+--Para trabajar con la animación y poder trabajar con su estado, necesitamos un statefull o tenemos que implementar algún gestor de estado para poder trabajar con este.
+
+--Para realizar animaciones tenemos diferentes Widget que nos ayudan a poder realizar animaciones de forma más sencilla. Por ejemplo tenemos un animatedContainer, este es igual que un Container pero con la diferencia de que tiene un duration y un curve que nos ayuda a poder realizar las animaciones. También tenemos el Widget AnimatedIcon, en este tenemos que definir el progress.
+
+
+
+ 
+
