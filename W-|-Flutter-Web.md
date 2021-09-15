@@ -669,4 +669,9 @@ En esta sección vamos a instalar nuestra aplicación en  un dispositivo físico
 
 --Aquí también vamos a manejar layouts y views. Los layouts van a tener un scaffold y van a ser como la página maestra en donde se monten los views que creemos. Los views no van a tener un scaffold y van a servir para que nosotros creemos las partes que después vamos a usar en nuestros layouts
 
+-Definir las rutas y AuthLayout
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26235562#overview)
+
+-No Page Found - route
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26235788#overview)
 
