@@ -435,4 +435,21 @@
 
 --Un recurso importante para evitar tener problemas de responsividad, vamos a usar el Widget FittedBox. Por ejemplo nosotros lo hemos usado para envolver el Text y así evitar que al hacer la pantalla más pequeña, este no se vea bien. 
 
---También vamos a hacer uso del PageView para crear diferentes páginas entre las que desplazarnos cuando hacemos scroll. Para esto tenemos que configurar en dentro de nuestro PageView, tenemos que usar nuestro scrollDirection: Axis.vertical
+--También vamos a hacer uso del PageView para crear diferentes páginas entre las que desplazarnos cuando hacemos scroll. Para esto tenemos que configurar en dentro de nuestro PageView, tenemos que usar nuestro scrollDirection: Axis.vertical. Aquí tenemos un ejemplo de cómo crear el PageView para poder navegar entre diferentes páginas, así como para establecer la navegación de forma vertical
+
+`    return PageView(`
+      `scrollDirection: Axis.vertical,`
+      `children: [`
+        `HomeView(),`
+        `AboutView(),`
+        `PricingView(),`
+        `ContactView(),`
+        `LocationView(),`
+      `],`
+    `);`
+
+
+-Crear un gradiente de fondo
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26205268#overview)
+
+
