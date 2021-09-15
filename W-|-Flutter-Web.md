@@ -418,3 +418,25 @@
 [link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26204764#overview)
 
 
+--Aquí vamos a manjear las rutas cómo creamos anteriormente. Aunque hay más formas para poder realizar las rutas en nuestra aplicación y de forma más sencilla para proyectos pequeños, vamos a realizarlo como las creamos anteriormente.
+
+--Para esto vamos a crear los archivos router.dart y router_hanlder.dart
+
+--Creamos en router, como static, ya que no queremos crear más instancias de estas, así tendremos también la misma instancia a lo largo de toda nuestra aplicación.
+
+--Podemos usar varios sistemas de rutas, aunque nosotros estamos usando Fluro, incluso podemos usar el navigation 2.0, pero esto require de mayor cantidad de código y es más pesado para realizar ciertas tareas.
+
+-HomePage
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26205082#overview)
+
+--Aquí vamos a trabajar en el diseño de nuestro homepage
+
+--En nuestro homepage vamos a tener una pantalla base y otros elementos superpuestos encima de la pantalla base. Para esto vamos a hacer uso del widget Stack, para poder posicionar widgets unos encima de otros.
+
+--Un recurso importante para evitar tener problemas de responsividad, vamos a usar el Widget FittedBox. Por ejemplo nosotros lo hemos usado para envolver el Text y así evitar que al hacer la pantalla más pequeña, este no se vea bien. 
+
+
+
+
+
+
