@@ -514,3 +514,6 @@
 
 Después tenemos que usar en nuestro runApp, AppState en lugar de MyApp (Statefull de nuestro main), así y usando como hijo MyApp estaremos pasando el estado de nuestros Providers a toda nuestra aplicación de una forma sencilla y elegante.
 
+--Después vamos a crear una instancia de nuestro PageController en la clase homepage en donde queremos implementarlo. De esta forma vamos a tener acceso a pageProvider.scrollController para usar esto en nuestro controller del PageView.
+
+
