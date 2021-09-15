@@ -514,7 +514,3 @@
 
 Después tenemos que usar en nuestro runApp, AppState en lugar de MyApp (Statefull de nuestro main), así y usando como hijo MyApp estaremos pasando el estado de nuestros Providers a toda nuestra aplicación de una forma sencilla y elegante.
 
-
-
-
-
