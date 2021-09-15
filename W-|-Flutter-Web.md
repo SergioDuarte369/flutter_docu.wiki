@@ -435,8 +435,4 @@
 
 --Un recurso importante para evitar tener problemas de responsividad, vamos a usar el Widget FittedBox. Por ejemplo nosotros lo hemos usado para envolver el Text y así evitar que al hacer la pantalla más pequeña, este no se vea bien. 
 
-
-
-
-
-
+--También vamos a hacer uso del PageView para crear diferentes páginas entre las que desplazarnos cuando hacemos scroll. Para esto tenemos que configurar en dentro de nuestro PageView, tenemos que usar nuestro scrollDirection: Axis.vertical
