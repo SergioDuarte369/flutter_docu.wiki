@@ -522,8 +522,81 @@ Después tenemos que usar en nuestro runApp, AppState en lugar de MyApp (Statefu
 
 --Puede que tengamos un error que nos diga que nuestro scrollcontroller está anexado en varios sitios. Debemos tener cuidado con esto, también vamos a ver cómo solucionar esto.
 
+--El error que estamos teniendo es que cuando estamos llamando a una ruta, Flutter web está llamando 2 veces a la ruta. Esto podemos comprobarlo si imprimimos nuestros params cuando estamos yendo a home. Esto es debido a que interpreta el / como una ruta y después cuando va a home como una segunda ruta, esto está provocando un error en nuestra aplicación. Para esto hasta el momento no hemos encontrado una forma elegante de solucionarlo por lo que vamos a realizar la siguiente comprobación en nuestras rutas para evitar este error. Este es el código que hemos creado para poder resolver el error que estamos teniendo:
+
+`final homeHandler = Handler(handlerFunc: (context, params) {`
+  `final page = params["page"]!.first;`
+  `if(page != "/")`
+  `return HomePage();`
+`});`
+
+--Esta comprobación no es la solución más elegante pero hasta el momento es algo que nos ayuda a solucionar el problema para poder evitar los errores.
+
+-Cambiar la URL al hacer click en un enlace
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26215878#overview)
+
+--Ahora queremos que cuando nosotros estemos escribiendo la URL en nuestra aplicación nos lleve a la página a la que estamos haciendo referencia.
+
+--Ahora queremos que dado una List de pages en nuestro PageProvider, usemos el index de esa list para después usarlo en nuestro index para poder navegar a la pantalla que corresponda a este index.
+
+--Podemos hacer uso de window.history.pushState para poder usar la navegación en nuestra aplicación usando este paquete, el problema es que este se encuentra dentro de html y esto sólo va a funcionar en ordenadores, no funciona ni en Desktop ni en móviles. Para solucionar esto vamos a usar un paquete que se llama **universal_html**. Esto nos a ayudar a poder realizar la implementación de html tanto para móviles, desktop como para web, esto nos ayuda a poder realizarlo de forma tranquila, así como tener acceso a todos los métodos que tenemos en html
+
+
+-Utilizar el segmento para definir la pantalla inicial
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26215990#overview)
+
+--Vamos a definir la pantalla inicial usando el segmento. Podemos definir esto de diferentes formas, vamos a trabajar con una de estas.
+
+--Para poder definir nuestra ruta por defecto hemos creado dos métodos en page_provider, hemos creado el createScrollController, en donde le hamoe pasado como initialPage, nuestro método getPageIndex, este método es el encargado de retornar nuestra ruta inicial e ignorar en caso de que esta sea -1.
+
+--Después en nuestro router_handlers, vamos a usar esto para poder usar nuestro pageProvider y poder acceder a la ruta.
+
+
+-Añadir un listener de movimiento del PageController
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26216200#overview)
+
+--Ahora queremos que el url cambie en función de la página en la que estemos. Para esto vamos a tener que añadir un listener a nuestro scrollController. Este listener lo tenemos que añadir en donde estamos creando nuestro scrollController. Aquí tenemos nuestro listener y dentro de este, tenemos nuestro addListener para añadir un listener a nuestro scrollController.
+
+`  createScrollController(String routeName) {`
+    `this.scrollController =`
+        `PageController(initialPage: getPageIndex(routeName));`
+
+    `this.scrollController.addListener(() {`
+      `final pageIndex = this.scrollController.page ?? 0;`
+    `});`
+  `}`
+
+
+--En nuestro listener hemos creado la variable y después hemos añadido ?? 0. Para que en caso de esta variable sea null, vamos a usar el 0 para evitar que nuestra aplicación tenga un crash.
+
+--También hemos realizado una comprobación para evitar que nuestra html.window esté lanzando constantemente la instrucción para navegar a otra página. Aquí tenemos el código que hemos usado para evitar que esto se esté enviando constantemente y que está perjudicando nuestra aplicación.
+
+  `if (index != _currentIndex) {`
+        `html.window.history.pushState(null, "none", "/#${_pages[index]}");`
+        `_currentIndex = index;`
+      `}`
 
 
 
+-Vamos a cambiar el títullo de la página web.
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26216510#overview)
 
+--Para hacer esto vamos a usar `html.document.title;`
+De esta forma estamos accediendo al título de  nuestra aplicación. Después tenemos que usar nuestra List con pages para que cuando nosotros vayamos a la página concreta nos muestre su nombre como el título de nuestra aplicación.
+
+--Cuando estamos dentro de una función o algo donde ya tenemos nuestro index, leemos el título de la siguiente forma.
+
+`html.document.title = _pages[index];`
+
+
+### Desplegando una aplicación de Flutter Web
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26217380#overview)
+
+--Aquí vamos a realizar el despliegue de nuestra aplicación, por lo que vamos a tener que realizar ciertos pasos para que nuestra aplicación quede optimizada para el despliegue. 
+
+--Flutter Web despliega la aplicación de una determinada forma en los dispositivos móviles que en ordenadores. Cuando estamos en nuestra web desde un móvil, vamos a ver que nuestra web esta siendo cargada con css,html y js. Cuando Flutter determinada que estamos en un ordenador, Flutter determinado que podemos usar un CanvasKit, esto es todo vectorizado.
+
+--Esto tiene sus pros y sus contras. Las animaciones se van a ver con gran calidad, pero tiene algunos contras como no podremos realizar algunas acciones que estamos acostumbrados a realizar como seleccionar objetos,etc...
+
+--Cuando hacemos el build de production, Flutter realiza algo interesante, va a crear por nosotros ciertas configuraciones en manifest.json y en el service.worker. Estos son los fundamentos para una PWA. La estrategia que va a realizar Flutter es la de network first with caché fallback. Esta estrategia nos permite que a pesar de no tener conexión a internet, vamos a tener la información ya que esta estará en nuestro caché. Podemos realizar ciertas modificaciones para poder tener otro tipo de configuración aunque para esto necesitamos tener cierto conocimiento de js.
 
