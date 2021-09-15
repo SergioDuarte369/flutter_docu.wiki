@@ -606,3 +606,39 @@ De esta forma estamos accediendo al título de  nuestra aplicación. Después te
 
 En esta sección vamos a instalar nuestra aplicación en  un dispositivo físico como una PWA(Progressive Web App).
 
+-Generar el build web
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26217436#overview)
+
+
+--Para realizar el build de nuestra página web. Vamos a usar el siguiente comando:
+`flutter build web`
+
+--Después de haber usado este comando, va a generar una carpeta build con el resultado de nuestro build para la nuestra aplicación. Tenemos que navegar a nuestra carpeta build y entrar en web. Ahí vamos a tener el build de nuestra página web.
+
+--Dentro de esto en nuestro build/web el archivo main.dart es donde va a estar casi todo el código de nuestro sitio web.
+
+
+-Configuración básica de una PWA
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26217590#overview)
+
+--Las PWA son el siguiente paso de una web o de un aplicación web,  esta son el siguiente paso ya que permiten trabajar sin conexión a intenet, recibir notificaciones locales, bases de datos internas. También estas se instalan, todo esto ayuda a mejorar nuestras webs normales y llevarlas al siguiente nivel.
+
+--La estrategia usada en nuestra PWA es network first with caché fallback, esto significa que la aplicación primera va a intentar traer la web desde internet y si no puede realizarse esta operación va a intentar cargarla desde nuestro caché.
+
+--Esto lo podemos modificar pero tenemos que tener conocimiento de PWA, así de cómo configurar nuestro service_worker.
+
+--El service_worker funciona como un proxy.
+
+--El manifest.json, este archivo va a ser el archivo que nos muestra el nombre de la aplicación, start url, la orientación y otra información de nuestra aplicación web.
+
+
+
+
+
+
+
+
+
+
+
+
