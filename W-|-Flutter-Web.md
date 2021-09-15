@@ -453,3 +453,9 @@
 [link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26205268#overview)
 
 
+-Menu Superior - Botón y Texto
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26205526#overview)
+
+--Aquí estamos construyendo la base del menú y el icono.
+
+--También vamos a usar nuestro GestureDetector, junto a este vamos a usasr un MouseRegion, este Widget lo vamos a utilizar un gran número de veces cuando estemos creando webs, debido a que con este podemos crear eventos para cuando tenemos el curso haciendo hover, onexit, onenter, etc...
