@@ -479,3 +479,31 @@
 -Opciones del menú
 [link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26205788#overview)
 
+--Aquí estamos renderizando de manera condicional nuestros CustomMenuItem para tenerlos dentro de un array dentro de un children. El poder crear un condicional dentro de un array, es algo que pocos lenguajes de programación ofrecen y es algo que Dart nos permite realizar.
+
+`          child: Column(`
+            `children: [`
+              `_MenuTitle(isOpen: isOpen, controller: controller),`
+              `if (isOpen) ...[`
+                `CustomMenuItem(text: "Home", onPressed: () {}),`
+                `CustomMenuItem(text: "About", onPressed: () {}),`
+                `CustomMenuItem(text: "Pricing", onPressed: () {}),`
+                `CustomMenuItem(text: "Contact", onPressed: () {}),`
+                `CustomMenuItem(text: "Location", onPressed: () {}),`
+                `SizedBox(`
+                  `height: 9,`
+                `),`
+              `]`
+            `],`
+          `),`
+
+
+-Detalles estéticos del menú
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26205924#overview)
+
+--Aquí vamos a realizar la implementación de un paquete de animaciones creadas por Fernando Herrera. El paquete se llama animate_do, nos va a ayudar a poder realizar animaciones de forma mucho más sencillas.
+
+--También vamos a ver cómo crear un delay a la hora de mostrar nuestro menú para configurar cual vamos a mostrar primero y cuál se va a mostrar después, así como la velocidad con la que se van a mostrar.
+
+
+
