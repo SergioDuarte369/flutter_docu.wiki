@@ -516,4 +516,14 @@ Después tenemos que usar en nuestro runApp, AppState en lugar de MyApp (Statefu
 
 --Después vamos a crear una instancia de nuestro PageController en la clase homepage en donde queremos implementarlo. De esta forma vamos a tener acceso a pageProvider.scrollController para usar esto en nuestro controller del PageView.
 
+--Después vamos a crear en nuestro page_provider donde estamos manejando nuestro scrollcontroller vamos a crear los métodos para manejar el movimiento de nuestro scroll.
+
+--Después vamos a crear otra instancia de nuestro pageProderi en custom_app_menu.
+
+--Puede que tengamos un error que nos diga que nuestro scrollcontroller está anexado en varios sitios. Debemos tener cuidado con esto, también vamos a ver cómo solucionar esto.
+
+
+
+
+
 
