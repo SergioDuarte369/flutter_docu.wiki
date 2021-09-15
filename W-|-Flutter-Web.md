@@ -505,5 +505,16 @@
 
 --También vamos a ver cómo crear un delay a la hora de mostrar nuestro menú para configurar cual vamos a mostrar primero y cuál se va a mostrar después, así como la velocidad con la que se van a mostrar.
 
+-Scroll hacia una página en específico.
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26206066#overview)
+
+--Vamos a movernos a nuestra página cuando toquemos, para esto vamos a implentar Provider para gestionar nuestro estado.
+
+--Aquí para realizar la implementación de Provider, vamos a crear un stateless Widget en nuestro main, con el nombre de AppState, en este vamos a retornar un MultiProvider, con providers usamos ChangeNotifierProvider, y como child vamos a usarMyApp que es el statefulWidget que usamos en el main de nuestra aplicación.
+
+Después tenemos que usar en nuestro runApp, AppState en lugar de MyApp (Statefull de nuestro main), así y usando como hijo MyApp estaremos pasando el estado de nuestros Providers a toda nuestra aplicación de una forma sencilla y elegante.
+
+
+
 
 
