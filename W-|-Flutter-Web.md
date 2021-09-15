@@ -392,3 +392,29 @@
 
 **--IMPORTANTE** --> Nosotros hemos realizado la implementación del paquete Fluro para realizar la navegación en nuestra aplicación. Esto lo podemos realizar con el Navigation2.0 que es la forma propuesta por el equipo de Flutter, aunque esta es más tediosa y larga de implementar en nuestras aplicaciones.
 
+
+### Scrollable Landing Page
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26204462#overview)
+
+--Vamos a crear una Landing page usando Flutter Web.
+
+-Demostración del objetivo final de la aplicación.
+
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26204536#overview)
+
+--ES un ejercicio que se ve bastante sencillo pero que nos va a servir para aprender a manejar bien la construcción de las rutas, así como a crear cómo dividir las diferentes partes de nuestra aplicación.
+
+-Créditos al canal de la inspiración
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26204546#overview)
+
+-Inicio del proyecto - Scrollable landing page
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26204644#overview)
+
+--_Los pages o layout van a contener un Scaffold. _
+--_Por el contrario los views,_ nos estamos refiriendo a un segmento de la pantalla. Por el ejemplo una barra lateral o un menú pero no va a ser una pantalla completa como los pages o layout. Esta es una de las diferencias principales que estamos manejando en nuestros proyectos.
+
+
+-Configurando las rutas
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26204764#overview)
+
+
