@@ -600,3 +600,9 @@ De esta forma estamos accediendo al título de  nuestra aplicación. Después te
 
 --Cuando hacemos el build de production, Flutter realiza algo interesante, va a crear por nosotros ciertas configuraciones en manifest.json y en el service.worker. Estos son los fundamentos para una PWA. La estrategia que va a realizar Flutter es la de network first with caché fallback. Esta estrategia nos permite que a pesar de no tener conexión a internet, vamos a tener la información ya que esta estará en nuestro caché. Podemos realizar ciertas modificaciones para poder tener otro tipo de configuración aunque para esto necesitamos tener cierto conocimiento de js.
 
+
+-Temas puntuales de la sección.
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26217398#overview)
+
+En esta sección vamos a instalar nuestra aplicación en  un dispositivo físico como una PWA(Progressive Web App).
+
