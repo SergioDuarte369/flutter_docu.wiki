@@ -470,7 +470,12 @@
 
 --Para realizar animaciones tenemos diferentes Widget que nos ayudan a poder realizar animaciones de forma más sencilla. Por ejemplo tenemos un animatedContainer, este es igual que un Container pero con la diferencia de que tiene un duration y un curve que nos ayuda a poder realizar las animaciones. También tenemos el Widget AnimatedIcon, en este tenemos que definir el progress.
 
+--Cuando estamos creando la animación vamos a necesitar usar vsync. Para poder usar vsync en nuestras apliciones tenemos que realizar en la clase donde vayamos a usarlo usar el mixin with SingleTickerProviderStateMixin. Una vez que usamos esto, ya podemos usar vsync en nuestro AnimationController
+
+--Cuando estamos trabajando con el controller de una animación podemos abrirlo y cerrarlo. Para abrir el controller usamos: `controller.forward()`;. Cuando el controller está abierto y queremos cerrarlo usamos:
+`controller.reverse();`
 
 
- 
+-Opciones del menú
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26205788#overview)
 
