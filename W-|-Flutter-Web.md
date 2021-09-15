@@ -631,14 +631,42 @@ En esta sección vamos a instalar nuestra aplicación en  un dispositivo físico
 
 --El manifest.json, este archivo va a ser el archivo que nos muestra el nombre de la aplicación, start url, la orientación y otra información de nuestra aplicación web.
 
+--Nosotros no tenemos que modificar en nuestro build, cuando queramos cambiar nuestros assets u otras cosas tenemos que realizar las modificaciones en nuestra carpeta web (la que tenemos fuera de nuestro build).
+
+--Para mejorar el SEO, podemos realizar ciertos cambios en nuestro index.html, aunque ahora Flutter web no es bueno para realizar posicionamiento SEO en aplicaciones con Flutter web.
+
+--TIPS-- Aquí tenemos un enlace para tener más conocimiento sobre PWAs.
+[link](https://developers.google.com/web/ilt/pwa)
+
+--Aquí tenemos un curso de PWAs aunque también podemos encontrar numerosos recursos en internet
+[link](https://fernando-herrera.com/#/curso/pwa)
 
 
+-Desplegar la aplicación de Flutter Web
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26217878#overview)
+
+--Aquí vamos a realizar el despliegue de nuestra aplicación en un sitio web. Vamos a ir a nuestro build y usar la carpeta web. Podemos alojarlo en cualquier sitio que soporte sitios web con html, css y js (casi todos)
+--En netlify podemos usarlo de forma gratis para poder tener nuestro sitio web online para realizar pruebas sin tener que pagar.
+[link](https://www.netlify.com/)
+
+--La últimas versiones de Google Chrome reconocen las PWAs, por lo que cuando entremos en nuestra página, vamos a tener un icono que Google nos ofrece para descargarlo e instalar esta, así parecerá una aplicación descargada en lugar de una web.
+
+-Flutter Web App - Android
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26217998#overview)
+
+--Aquí vamos a explorar cómo se ve nuestra web desde nuestro dispositivo móvil. Cuando entramos a una pwa, podmeos instalarla, así después vamos a poder acceder a esta incluso sin tener internet gracias a la versión instalada de nuestra aplicación.
+
+### Admin Dashboard - UI - Login
+--Aquí vamos a crear la UI de la pantalla para nuestro registro y login.
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26235314#overview)
+
+-Objetivo final de la sección
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26235320#overview)
 
 
+-Inicio del proyecto Admin dashboard
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26235324#overview)
 
-
-
-
-
+--Aquí también vamos a manejar layouts y views. Los layouts van a tener un scaffold y van a ser como la página maestra en donde se monten los views que creemos. Los views no van a tener un scaffold y van a servir para que nosotros creemos las partes que después vamos a usar en nuestros layouts
 
 
