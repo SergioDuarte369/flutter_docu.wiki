@@ -813,4 +813,7 @@ Tras haber creado el kee, tenemos que asociar nuestro key para que pueda ser acc
 -LocalStorage
 [link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26239980#overview)
 
---Aqui vamos a guardar datos en shared_preferences
+--Aqui vamos a guardar datos en shared_preferences.
+--Esta información va a ser guardada en el dispositivo de forma local.
+
+
