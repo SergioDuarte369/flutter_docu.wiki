@@ -675,3 +675,20 @@ En esta sección vamos a instalar nuestra aplicación en  un dispositivo físico
 -No Page Found - route
 [link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26235788#overview)
 
+--Para manejar esta página por ahora hemos creado un archivo en router para manejar esto, despés desde router hemos llamado a esta archivo para tener nuestra  página desde allí.
+
+-Diseño del AuthLayout
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26235888#overview)
+
+--Ahora vamos a centrarnos en crear el modo desktop y después vamos a realizar las refactorizaciones necesarias par que se vea bien en nuestro dispositivo móvil.
+
+Hemos usado MediaQuery para calcular tanto la altura como el ancho, esto hemos tenido que hacerlo debido a que estamos dentro de un widget Expanded por lo que necesitamos darla la altura y anchura porque de otro forma tendríamos un error por no dar la altura a nuestro Widget Expanded.
+
+
+-BackgroundTwitter
+(https://www.udemy.com/course/flutter-web-fh/learn/lecture/26236114#overview)
+
+
+
+
+
