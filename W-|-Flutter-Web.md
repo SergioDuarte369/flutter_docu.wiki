@@ -688,7 +688,40 @@ Hemos usado MediaQuery para calcular tanto la altura como el ancho, esto hemos t
 -BackgroundTwitter
 [link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26236114#overview)
 
+--Hemos creado un BoxDecoration y lo hemos extraído en un método para poder pasar toda nuestro BoxDecoration de una forma más ordenada
+
+-CustomTitle y espacio para la vista
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26237196#overview)
+
+--Estamos usando custom cuando existe un Widget igual con el mismo nombre, en estos casos vamos a usar custom delante del nombre cuando estamos creando uno igual a otro existente pero con nuestra implementación
 
 
+-Barra de enlaces inferior y enlaces
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26237252#overview)
+
+-Ahora vamos a crear unos enlaces, así como prevenir un comportamiento por defecto que permite que la página se mueva cuando llega al final de la web.
+
+--Para cambiar el comportamiento que tenemos debido a que nuestros Widgets están dentro de un ListView, tenemos que modificar physics. Aquí tenemos el código que he usado para modificar el comportamiento en nuestro ListView, dentro de physics.
+
+`class AuthLayout extends StatelessWidget {`
+  `final Widget child;`
+  `const AuthLayout({Key? key, required this.child}) : super(key: key);`
+
+  `@override`
+  `Widget build(BuildContext context) {`
+    `return Scaffold(`
+      `body: ListView(`
+        `physics: ClampingScrollPhysics(),`
+        `children: [`
+          `_DesktopBody(`
+            `child: child,`
+          `),`
+
+          `///Mobile`
+        `],`
+      `),`
+    `);`
+  `}`
+`}`
 
 
