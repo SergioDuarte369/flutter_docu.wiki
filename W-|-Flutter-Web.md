@@ -818,4 +818,31 @@ Tras haber creado el kee, tenemos que asociar nuestro key para que pueda ser acc
 
 --Hemos creado un archivo local_storage.dart para crear nuestra instancia de shared_preferences, después tenemos que llamarla en el main de nuestra aplicaicón en el runApp. Tenemos que usar async/await en nuestra función main para poder trabajar con SharedPreferences. Tenemos que llamar LocalStorage.configurePrefs antes de nuestro runApp.
 
+--Tras realizar esta configuración voy a tener acceso desde cualquier parte de nuestra aplicación para poder acceder a estas preferencias.
+
+--Después vamos a guardar nuestro token en el auth_provider
+
+--Para guardar información en nuestro dispositivo, tenemos que realizar `LocalStorage.prefs.setString("token", this._token);`
+--Esta es la forma de guardar nuestro token como un string en nuestro Local Storage
+
+-NavigationService
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26252260#overview)
+
+--Aquí vamos a crear cómo navegar a diferentes lugares usando nuestro un NavigationService. Vamos a necesitar tener un navigatorKey.
+
+-Dashboard Layout
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26252414#overview)
+
+--Aquí hemos creado una enumeración para después usarla, en función del estado que tenemos d emi AuthStatus, esto nos va a dirigit al DashBoard o a nuestra Formulario de registro.
+
+-Splash Layout
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26253748#overview)
+
+--VAmos a crear un layout para mostrar mientras que determinamos si el usuario está autenticado o no.
+
+--Hemos creado nuestro enum de tal forma en nuestro main, que tan sólo con retornar el estado en el que se encuentra nuestra aplicación, nos va a llevar a la página que deseamos.
+
+-Dashboard Routes
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26253858#overview)
+
 
