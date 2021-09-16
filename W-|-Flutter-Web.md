@@ -816,4 +816,6 @@ Tras haber creado el kee, tenemos que asociar nuestro key para que pueda ser acc
 --Aqui vamos a guardar datos en shared_preferences.
 --Esta información va a ser guardada en el dispositivo de forma local.
 
+--Hemos creado un archivo local_storage.dart para crear nuestra instancia de shared_preferences, después tenemos que llamarla en el main de nuestra aplicaicón en el runApp. Tenemos que usar async/await en nuestra función main para poder trabajar con SharedPreferences. Tenemos que llamar LocalStorage.configurePrefs antes de nuestro runApp.
+
 
