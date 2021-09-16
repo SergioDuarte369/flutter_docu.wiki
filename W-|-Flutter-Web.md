@@ -724,4 +724,61 @@ Hemos usado MediaQuery para calcular tanto la altura como el ancho, esto hemos t
   `}`
 `}`
 
+--El comportamiento de la página va a ser que en la parte inferior vamos a tener gran cantidad de enlaces, estos, se van a adaptar al ancho de nuestra página. Esto se puede realizar de diferentes formas, pero en Flutter contamos con un Widget que se encarga de tener esta funcionalidad implementada por defecto. Este es el Widget Wrap.
+
+-Anchor Tag
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26237252#overview)
+
+--Ahora queremos que nuestros enlaces funcionen con un link de forma natural
+
+--Cuando estamos usando cursos, dentro de nuestro mouseRegion, podemos usar SystemMouseCursors.clik, asi cuando estemos encimar del widget que estemos usando vamos a tener el icono de la mano como si fuera un enlace.
+
+--Tenemos que jugar también con el Wrap para poder tener un alignment
+
+
+-Diseño para Teléfonos
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26237810#overview)
+
+--Aquí vamos a realizar ciertas comprobaciones para que en función del tamaño de nuestro dispositivo se muestre de un tamaño o de otro.
+
+-ScrollBar
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26238008#overview)
+
+--Aquí vamos a mostrar un scrollBar para mostrar a usuario que puede realizar scroll en nuestra aplicación
+
+--Tenemos un Widget llamado scrollBar, dentro de esta podemos realizar diversas moficaciones.
+
+--Para poder realizar ciertas modificaciones en nuestro scrollBar, vamos a tener que ir a nuestro MateerialApp y aquí realizar modificaciones en nuestro theme, y dentro de esto realizar modificaciones en nuestro scrollBarThemeData para poder cambiar el color del scrollabar. El problema que tenemos con Flutter es que debido a la forma en que se aplica, nos obliga a tener que aplicar la misma decoración para todas nuestras scrollbar y esto es positivo y negativo, ya que no podemos crear una diferente en una página determinada de nuestra aplicación.
+
+-Formulario de Login
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26238094#overview)
+
+--Cuando necesitamos que un formalario tenga un ancho fijo pero que cuando haya menos tamaño se adapte a este, vamos a usar ConstrainedBox, para poder pasar nuesto constraints para fijar el tamaño que queremos.
+
+-Botón personalizado de ingreso
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26238254#overview)
+
+
+-Formulario de Registro
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26238450#overview)
+
+-Centralizar estilos de los inputs
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26238662#overview)
+
+### Formulario de Ingreso, Registro y navegación.
+ 
+-Admin Dashboard
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26239008#overview)
+
+-Formulario de ingreso
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26239052#overview)
+
+--En nuestro TextFormField, en validator, si nosotros regresamos algo, este será lo que estemos mostrando como error, si retornamos null, significa que no hay errores.
+
+--Tras haber creado los validators para nuestro formulario, necesitamos una forma de dispararlos, una de ellas es usando un key como disparador. Esto nos va a ayudar a resetear el formulario y realizar operaciones con él. Para esto tenemos que crear una key y después asociar este key con el Form correspondiente. Esto tendrá que ser un GlobalKey. Esto vamos a realizarlo en nuestro LoginFormProvider.dart
+
+
+
+
+
 
