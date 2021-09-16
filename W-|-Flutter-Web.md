@@ -779,6 +779,11 @@ Hemos usado MediaQuery para calcular tanto la altura como el ancho, esto hemos t
 
 Tras haber creado el kee, tenemos que asociar nuestro key para que pueda ser accedido desde nuestro login_view.dart
 
+--Para esto vamos a crear nuestro gestor de estados con Provider
 
+-Obtener Email y Contraseña
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26239206#overview)
+
+--TIP-- Vamos a importar un pequeño paquete que llamado email_validator que nos va a ayudar a poder realizar la validación de nuestro email, para tener un mayor número de comprobaciones y poder implementarlo de forma más sencilla.
 
 
