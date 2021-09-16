@@ -775,9 +775,9 @@ Hemos usado MediaQuery para calcular tanto la altura como el ancho, esto hemos t
 
 --En nuestro TextFormField, en validator, si nosotros regresamos algo, este será lo que estemos mostrando como error, si retornamos null, significa que no hay errores.
 
---Tras haber creado los validators para nuestro formulario, necesitamos una forma de dispararlos, una de ellas es usando un key como disparador. Esto nos va a ayudar a resetear el formulario y realizar operaciones con él. Para esto tenemos que crear una key y después asociar este key con el Form correspondiente. Esto tendrá que ser un GlobalKey. Esto vamos a realizarlo en nuestro LoginFormProvider.dart
+--Tras haber creado los validators para nuestro formulario, necesitamos una forma de dispararlos, una de ellas es usando un key como disparador. Esto nos va a ayudar a resetear el formulario y realizar operaciones con él. Para esto tenemos que crear una key y después asociar este key con el Form correspondiente. Esto tendrá que ser un GlobalKey. Esto vamos a realizarlo en nuestro LoginFormProvider.dart.
 
-
+Tras haber creado el kee, tenemos que asociar nuestro key para que pueda ser accedido desde nuestro login_view.dart
 
 
 
