@@ -786,4 +786,31 @@ Tras haber creado el kee, tenemos que asociar nuestro key para que pueda ser acc
 
 --TIP-- Vamos a importar un pequeño paquete que llamado email_validator que nos va a ayudar a poder realizar la validación de nuestro email, para tener un mayor número de comprobaciones y poder implementarlo de forma más sencilla.
 
+-Formulario de Registro
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26239238#overview)
 
+--Podemos usar el autoValidateMode.always, para saber cúales son obligatorios o no.
+
+-Autenticación Global
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26239386#overview)
+
+--Vamos a crear un provider que esté presente de forma global.
+
+-Correción de un Expanded
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26239826#overview)
+
+-Remover inyección de dependencias
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26239974#overview)
+
+--Aquí hemos eliminado la instacia que estábamos creando de nuestro AuthProvider en login_form_provider.dart, de esta forma, dicha clase ya no depende de realizar esa inyección. También vamos a eliminarla de login_view.dart
+
+--Esa inyección no está mal hecho y en muchos lugares la vamos a encontrar así pero es mejor que nuestro archivo no tenga que depender de esto en todo momento.
+
+--Después desde nuestro archivo login_view.dart, eliminanos de LoginFormProvider en el create de nuestro ChangeNotifierProvider pero mantenemos la variable con la instancia de nuestro authProvider que hemos creado. Después tenemos que usar en nuestro CustomOutlinedButton en el onPressed, en caso de ser válido, tenemos que hacer authProvider.login(loginFormProvider.email y loginFormProvider.password);
+
+--Realizándolo de esta forma nos vamos a ahorrar la inyección de dependencias y nuestra funcionalidad va a seguir siendo igual. Pero hemos conseguido eliminar dependencias entre archivos.
+
+-LocalStorage
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26239980#overview)
+
+--Aqui vamos a guardar datos en shared_preferences
