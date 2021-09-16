@@ -686,7 +686,7 @@ Hemos usado MediaQuery para calcular tanto la altura como el ancho, esto hemos t
 
 
 -BackgroundTwitter
-(https://www.udemy.com/course/flutter-web-fh/learn/lecture/26236114#overview)
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26236114#overview)
 
 
 
