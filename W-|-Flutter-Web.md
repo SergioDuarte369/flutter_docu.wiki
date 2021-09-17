@@ -875,3 +875,21 @@ Hemos creado condiciones para que en función de si estamos autenticados nos lle
 
 --Cuando estamos estamos trabajando con un StatefullWidget  y estamos creando algo dentro del State, por ejemplo estamos creando cómo se verá nuestro widgets. En este punto cuando queremos hacer referencia a las propiedades de nuestro contructor que tenemos en nuestros StatefullWidget y NO dentro de nuestro State, para poder acceder a estas tenemos que usar widget.text o el nombre de la propiedad que hemos creado, pero importante, debemos usar widget. para acceder a las propiedades creadas fuera del State.
 
+--Tras haber creado los item de nuestro menú, tan sólo tenemos que replicar cambiando los parámetros que le pasamos para poder tener gran cantidad de opciones para nuestro menú. Este menu item va a servir de plantilla para después poder usarlo donde queramos. 
+
+-Navbar
+--Vamos a crear al navbar de nuestro Dashboard. Este va a formar parte del Layout ya que va a estar persistente aunque nosotros naveguemos a otras pantallas.
+
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26366998#overview)
+
+-Notificaciones y Avatar
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26367750#overview)
+
+-Navbar y Sidebar Responsive
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26367890#overview)
+
+--Vamos a realizar ajustes para que nuestro navbar y sidebar sean responsive,  esto nos va a ayudar a manejar en dispositivos más pequeños, así como el comportamiento en pantallas pequeñas.
+
+--Vamos a usar MediaQuery, aunque también podemos usar LayotBuilder y otras opciones que nos van a ayudar a trabajar con las dimensiones de nuestras pantallas.
+
+
