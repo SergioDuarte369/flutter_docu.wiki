@@ -340,3 +340,17 @@ En el caso de estar en un Botón, ya sea de tipo Material o Cupertino. Tenemos q
 
 [link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26187150#overview)
 
+## Inkwell vs Gesture Detector in Flutter
+
+GestureDetector class is very broad. you can detect every type of interaction the user has with the screen or widget using it. it includes pinch, swipe, touch, plus custom gestures.
+
+InkWell has a limited number of gestures to detect but it gives you ways to decorate the widget. you can decorate
+
+colors: splashColor, focusColor, hoverColor...
+
+border: borderRadius,customBorder, ...
+
+
+They both provide many common features like onTap, onLongPress etc. The main difference is GestureDetector provides more controls like dragging etc. on the other hand it doesn't include ripple effect tap, which InkWell does.
+
+You can use either of them according to your needs, you want ripple effects go with InkWell, need more controls go with GestureDetector or even combine both of them.
