@@ -845,4 +845,32 @@ Tras haber creado el kee, tenemos que asociar nuestro key para que pueda ser acc
 -Dashboard Routes
 [link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26253858#overview)
 
+--Ahora queremos que se cambie el URL cuando estemos autenticados
+
+
+-Condicionalmente mostrar el DashboardView o el LoginView.
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26254070#overview)
+
+--En adminHandlers hemos creando un if para comprobar que en caso de no estar autentiados tenemos que mostrar el LoginView.
+
+Hemos creado condiciones para que en función de si estamos autenticados nos lleve a una página u a otra.
+
+### Continuación del proyecto - Admin Dashboard
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26365976#overview)
+
+
+-Sidebar
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26366148#overview)
+
+--Aquí tenemos que decidir si vamos a realizar primero el diseño para pantallas grandes o para pantallas pequeños. Después de esto tendremos que realizar las adaptaciones para el resto de dispositivos.
+
+-Items de menú y separadores.
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26366442#overview)
+
+--Queremos que cuando el usuario pase el ratón sobre las opciones cambien de color y realice otros cambios.
+
+--Aquí también estamos trabajando creando con un operador ternario anidado dentro de otro operador ternario.
+
+
+
 
