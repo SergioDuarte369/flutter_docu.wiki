@@ -873,5 +873,5 @@ Hemos creado condiciones para que en función de si estamos autenticados nos lle
 
 --Vamos a usar InkWell para manejar eventos onTap, así como para poder darle una mayor decoración, debemos tener en cuentra que aquí podemos aplicar la configuración que nosotros deseémos cuando hacemos onTap en los Widgets del menu_item.dart.
 
-
+--Cuando estamos estamos trabajando con un StatefullWidget  y estamos creando algo dentro del State, por ejemplo estamos creando cómo se verá nuestro widgets. En este punto cuando queremos hacer referencia a las propiedades de nuestro contructor que tenemos en nuestros StatefullWidget y NO dentro de nuestro State, para poder acceder a estas tenemos que usar widget.text o el nombre de la propiedad que hemos creado, pero importante, debemos usar widget. para acceder a las propiedades creadas fuera del State.
 
