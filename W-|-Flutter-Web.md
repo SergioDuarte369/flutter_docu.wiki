@@ -871,6 +871,7 @@ Hemos creado condiciones para que en función de si estamos autenticados nos lle
 
 --Aquí también estamos trabajando creando con un operador ternario anidado dentro de otro operador ternario.
 
+--Vamos a usar InkWell para manejar eventos onTap, así como para poder darle una mayor decoración, debemos tener en cuentra que aquí podemos aplicar la configuración que nosotros deseémos cuando hacemos onTap en los Widgets del menu_item.dart.
 
 
 
