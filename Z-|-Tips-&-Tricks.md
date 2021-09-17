@@ -356,3 +356,8 @@ They both provide many common features like onTap, onLongPress etc. The main dif
 You can use either of them according to your needs, you want ripple effects go with InkWell, need more controls go with GestureDetector or even combine both of them.
 
 --En términos generales podemos decir que Gesture Detector nos ayuda a realizar más acciones como dragging y muchas más. Por el contrario InkWell está más enfocado en actividades ontap pero podemos realizar una mejor decoración en nuestro Widget.
+
+
+## Tip trabajando con statefulWidgets
+
+--Cuando estamos estamos trabajando con un StatefullWidget  y estamos creando algo dentro del State, por ejemplo estamos creando cómo se verá nuestro widgets. En este punto cuando queremos hacer referencia a las propiedades de nuestro contructor que tenemos en nuestros StatefullWidget y NO dentro de nuestro State, para poder acceder a estas tenemos que usar widget.text o el nombre de la propiedad que hemos creado, pero importante, debemos usar widget. para acceder a las propiedades creadas fuera del State.
