@@ -354,3 +354,5 @@ border: borderRadius,customBorder, ...
 They both provide many common features like onTap, onLongPress etc. The main difference is GestureDetector provides more controls like dragging etc. on the other hand it doesn't include ripple effect tap, which InkWell does.
 
 You can use either of them according to your needs, you want ripple effects go with InkWell, need more controls go with GestureDetector or even combine both of them.
+
+--En términos generales podemos decir que Gesture Detector nos ayuda a realizar más acciones como dragging y muchas más. Por el contrario InkWell está más enfocado en actividades ontap pero podemos realizar una mejor decoración en nuestro Widget.
