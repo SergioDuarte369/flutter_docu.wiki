@@ -991,3 +991,19 @@ SidemMenuProvider.menuController = AnimationController(vsync: this, duration: Du
 DIO nos incluye la forma de los inteceptores, vamos a poder incrustar el json_wen_token en las peticiones, para que todas las peticiones lleven este en las mismas, y asi no tener que estar incluyendolo de forma constante en las peticiones. Gracias a esta configuración que vamos a usar, nos vamos a ahorrar tiempo en la realización de las peticiones.
 
 Vamos a crear una clase que nos va a ayudar a realizar las peticiones, esta vamos a poder reutilizarla en futuros proyectos para ahorrar tiempo de trabajo.
+
+--En esta sección vamos a conectar backend y la aplicación, y validar el estado del usuario con su respectivo token.
+
+-DIO, centralizar las llamadas a nuestro backend.
+
+--Vamos a tener que añadir en nuestro main, CageApi.configureDio(); par inicializar la configuración de dio en nuestra aplicación.
+
+--path vamos a usar en nuestra petición para poder enviar el path que necesitamos pasar para nuestra petición.
+
+--Hemos creado un archivo CafeApi.dart para poder centralizar nuestras peticiones para que podamos realizar estas desde nuestra clase. Incluso este archivo podemos reusarlo y reciclarlo para aplicaciones que realicemos en el futuro.
+
+
+
+
+
+
