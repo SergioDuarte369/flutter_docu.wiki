@@ -906,4 +906,14 @@ Hemos creado condiciones para que en función de si estamos autenticados nos lle
 --Después de crear el SideMenuProvider, tenemos que inicializar nuestro sideMenuProvider en el lugar donde queramos usarlo.
 
 
+-Animar Menú Lateral
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26368472#overview)
+
+--Donde vamos a usar la animacion que hemos creado tenemos que transformar el statelessWidget en un statefullWidget.
+
+En ese archivo en el initState, tenemos que inicializar el menuController de la siguiente forma:
+
+SidemMenuProvider.menuController = AnimationController(vsync: this, duration: Duration(milliseconds: 300))
+
+--Debemos tener en cuenta que para poder usar vsync, nuestro statefulWidget debe usar el mixin, SingleTickerProviderStateMixin, para poder usar el vsync en nuestro archivo.
 
