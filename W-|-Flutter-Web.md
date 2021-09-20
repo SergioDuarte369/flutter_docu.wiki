@@ -943,4 +943,8 @@ SidemMenuProvider.menuController = AnimationController(vsync: this, duration: Du
 
 --Aquí vamos a crear la navegación cuando tocamos en el sidebar, así como cerrando el menú lateral cuando estamos yendo a alguna ruta.
 
+-Activando opciones del menú
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26370942#overview)
+
+--Aquí estamos viendo cómo solucionar el problema para que cuando recarguemos la página, se mantenga la opción seleccionada.
 
