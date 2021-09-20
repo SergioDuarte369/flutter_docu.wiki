@@ -986,6 +986,8 @@ SidemMenuProvider.menuController = AnimationController(vsync: this, duration: Du
 ### Autenticación y protección de rutas
 [link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26534088#overview)
 
+--Aquí vamos a usar el paquete DIO para realizar las peticiones.
 
+DIO nos incluye la forma de los inteceptores, vamos a poder incrustar el json_wen_token en las peticiones, para que todas las peticiones lleven este en las mismas, y asi no tener que estar incluyendolo de forma constante en las peticiones. Gracias a esta configuración que vamos a usar, nos vamos a ahorrar tiempo en la realización de las peticiones.
 
-
+Vamos a crear una clase que nos va a ayudar a realizar las peticiones, esta vamos a poder reutilizarla en futuros proyectos para ahorrar tiempo de trabajo.
