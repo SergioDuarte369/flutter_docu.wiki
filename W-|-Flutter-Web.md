@@ -1003,7 +1003,16 @@ Vamos a crear una clase que nos va a ayudar a realizar las peticiones, esta vamo
 --Hemos creado un archivo CafeApi.dart para poder centralizar nuestras peticiones para que podamos realizar estas desde nuestra clase. Incluso este archivo podemos reusarlo y reciclarlo para aplicaciones que realicemos en el futuro.
 
 
+-Crear usuario - Http post
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26535570#overview)
 
 
+-Autenticando usuario en el registro
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26535846#overview)
 
+-Mostrar snackbars- NotificationsService
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26536036#overview)
+
+
+--TIP-- La diferencia entre los servicios y los providers, es que los providers pueden redibujar widgets, los servicios pueden redibujar Widgets pero estos no son de un changeNotiferProvider, ya que podemos redibujar sin changeNotifierProvider o notifyListeners.
 
