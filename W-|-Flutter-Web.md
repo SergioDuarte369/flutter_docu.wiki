@@ -1014,5 +1014,9 @@ Vamos a crear una clase que nos va a ayudar a realizar las peticiones, esta vamo
 [link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26536036#overview)
 
 
---TIP-- La diferencia entre los servicios y los providers, es que los providers pueden redibujar widgets, los servicios pueden redibujar Widgets pero estos no son de un changeNotiferProvider, ya que podemos redibujar sin changeNotifierProvider o notifyListeners.
+**--TIP-- **La diferencia entre los servicios y los providers, es que los providers pueden redibujar widgets, los servicios pueden redibujar Widgets pero estos no son de un changeNotiferProvider, ya que podemos redibujar sin changeNotifierProvider o notifyListeners.
+
+--Cuando queremos mostrar un snackbar tenemos que tener alguna referencia con la navegación. En este caso hemos estado usando un Navigationservice.navigatorKey. Vamos a usar este para mostar nuestro snackbar en nuestra aplicación. Pero en este caso vamos a usar en nuestro main, scaffoldMessengerKey. Vamos a crearlo para mostrar nuestro snackbar en la aplicación
+
+
 
