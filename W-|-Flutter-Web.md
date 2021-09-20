@@ -961,6 +961,18 @@ SidemMenuProvider.menuController = AnimationController(vsync: this, duration: Du
 ### Conectando el backend para el panel administrativo
 --Configurando el proyecto para usar MongoDb en como base de datos en nuestro proyecto.
 
+--También vamos a añadir el archivo para tener todas las rutas que vamos a consumir en nuestro backend a Postman, así tenemos acceso a todos los endpoints de nuestra aplicación
 
+--Después vamos a configurar en el backen para trabajar con nuestras variables
+
+
+-Conectar Backend con MongoAtlas
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26533970#overview)
+
+--Aquí vamos a crear el usuario para manejar nuestra BBDD
+
+--Después vamos a navegar en la terminar a la carpeta de nuestro backend, abrimos un CMD y vamos a lanzar el comando node app, para lanzar nuestro backend, debemos ver los mensajes. Servidor corriendo en puerto 8080. Base de datos lista.
+
+--También cuando navegamos a la dirección localhost/8080, vamos a ver nuestra aplicación corriendo ya que se nos va a mostrar un mensaje en la pantalla
 
 
