@@ -893,3 +893,17 @@ Hemos creado condiciones para que en función de si estamos autenticados nos lle
 --Vamos a usar MediaQuery, aunque también podemos usar LayotBuilder y otras opciones que nos van a ayudar a trabajar con las dimensiones de nuestras pantallas.
 
 
+-Navbar y Sidebar Responsive
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26367890#overview)
+
+--En este caso estamos jugando con if y con el tamaño gracias a MediaQuery para poder decidir los elementos que se van a renderizar en función del tamaño de la pantalla.
+
+-Controlador del sidebar
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26368334#overview)
+
+--Aquí vamos a crear lo necesario para animar el sidebar, esta clase es importante ya que asienta las bases o pautas para otras animaciones que tengamos que realizar en el futuro.
+
+--Después de crear el SideMenuProvider, tenemos que inicializar nuestro sideMenuProvider en el lugar donde queramos usarlo.
+
+
+
