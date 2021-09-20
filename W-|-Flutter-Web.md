@@ -917,3 +917,30 @@ SidemMenuProvider.menuController = AnimationController(vsync: this, duration: Du
 
 --Debemos tener en cuenta que para poder usar vsync, nuestro statefulWidget debe usar el mixin, SingleTickerProviderStateMixin, para poder usar el vsync en nuestro archivo.
 
+--Después en nuestro AnimatedBuilder tenogo que usar en los children, 
+`Transform.translate(`
+`offset: OffSet(SideMenuProvider.movement.value,0)`
+`child:Sidebar()`
+`)`
+
+-Cerrar el menú lateral
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26368590#overview)
+
+--Aquí estamos usando condiciones para poder mostrar lo que queremos cuando el menú esté abierto o cuando el menú esté cerrado.
+
+-Dashboard view y blank view
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26368702#overview)
+
+--Vamos a crear un blank page, esto nos va a servir para poder crear una nueva pantalla. Cuando queramos crear una nueva pantalla, vamos a copiar y pegar el código, y ya vamos a tener creada nuestra nueva pantalla.
+
+-Icons View y Ruta
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26368922#overview)
+
+--Aquí estamos usando Blank View para poder crear nuestro IconView, usando esto de plantilla nos ayuda a poder crear de forma rápida nuevas vistas para nuestras web/aplicación
+
+-Navegación utilizando el sidebar
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26369082#overview)
+
+--Aquí vamos a crear la navegación cuando tocamos en el sidebar, así como cerrando el menú lateral cuando estamos yendo a alguna ruta.
+
+
