@@ -975,4 +975,17 @@ SidemMenuProvider.menuController = AnimationController(vsync: this, duration: Du
 
 --También cuando navegamos a la dirección localhost/8080, vamos a ver nuestra aplicación corriendo ya que se nos va a mostrar un mensaje en la pantalla
 
+-Probar inserciones y queries
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26535078#overview)
+
+--Aquí vamos a probar nuestro backend desde Postman para probar nuestro endpoints.
+
+--Vamos a crear variables para configurar nuestro backend en nuestra aplicación.
+
+
+### Autenticación y protección de rutas
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26534088#overview)
+
+
+
 
