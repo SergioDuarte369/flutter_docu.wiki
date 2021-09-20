@@ -948,3 +948,19 @@ SidemMenuProvider.menuController = AnimationController(vsync: this, duration: Du
 
 --Aquí estamos viendo cómo solucionar el problema para que cuando recarguemos la página, se mantenga la opción seleccionada.
 
+--Ahora vamos a tener que crear en nuestro main, un nuevo ChangeNotifierProvider para poder manejar de forma global varios estados para nuestra aplicación.
+
+-Tarea Blank View, ruta y menú
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26371460#overview)
+
+-Detalles finales del panel
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26371466#overview)
+
+--Aquí vamos a eliminar una barra que tenemos en nuestra aplicación, esto está pasando debido a que estábamos usando un Padding y este provocaba que se nos mostrase un padding en nuestra aplicación.
+
+### Conectando el backend para el panel administrativo
+--Configurando el proyecto para usar MongoDb en como base de datos en nuestro proyecto.
+
+
+
+
