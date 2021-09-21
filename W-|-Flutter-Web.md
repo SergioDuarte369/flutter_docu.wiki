@@ -1051,3 +1051,74 @@ Vamos a crear una clase que nos va a ayudar a realizar las peticiones, esta vamo
 
 -Eliminar categoría
 [link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26552628#overview)
+
+-Snackbars de creación y actualizacion
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26552658#overview)
+
+--Aquí vamos a estar mostrando un snackbar cuando estemos creando y actualizando en nuestra aplicación.
+
+### Optimizaciones
+--Aquí tenemos un problema, el cual está redibujando constantemente nuestro dashboard, esto podemos apreciarlo en nuestas herramientas de desarrollo. Aquí  podemos ver lo que está pasando y a observarlo vamos a ver que se está redibujando de forma constante nuestra aplicación y esto supone una pérdida de rendimiento en nuestra aplicación.
+
+-Optimizaciones en el manejo de rutas
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26653482#overview)
+
+-Crear múltiples usuario en nuestra base de datos
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26661270#overview)
+
+
+### Manteniemiento de usuarios
+
+
+-Ruta y vista de usuarios
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26661426#overview)
+
+--Aquí vamos a crear una ruta para nuestros usuarios. Así como vamos a crear users_view.dart para manejar la vista de nuestros usuarios.
+
+-UsersView temporal
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26661604#overview)
+
+--vamos a crear users_datasource.dart para mostrar una tabla con nuestros usuarios.
+
+-UsersProvider
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26661856#overview)
+
+--Vamos a cargar nuestros registros y hacer filtros con nuestras columnas.
+
+--Vamos a crear un nuevo provider, llamado UsersProvider.
+
+--Aquí vamos a tener nuestros usuarios, y vamos a realizar varias operaciones para trabajar con nuestros usuarios.
+
+-Llenar la tabla con los usuarios
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26662360#overview)
+
+--Aquí estamos llenando nuestra tabla con los usuario que tenemos en nuestra base de datos.
+
+-Ordenar lista de usuarios
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26662528#overview)
+
+--Aquí vamos a crear un onSort en nuestro PaginatedDataTable para poder ordenar los resultados que tenemos  en nuestra base de datos para que podamos ordenarlos.
+--Para esto voy a craer en users_provider.dart funciones que van a ser genéricas para ordenar nuestros datos en las columnas.
+
+
+-Indicadores visuales de la columna ordenada
+--Vamos a crear una nueva propiedad para UsersProvider que nos va a ayudar con el sort de nuestra columnas, llamada sortColumnIndex.
+
+
+-UserView y ruta para un usuario independiente
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26663476#overview)
+
+--Para esto vamos a copiar nuestro blankView y vamos a cambiarle el nombre por users_view.dart y vamos a usarlo como base para crear nuestro users_view. Vamos a crear las propiedades necesarios para poder trabajar con usuarios, como uid;
+
+--También vamos a crear la nueva ruta en nuestro router, para userRoute, así como vamos a hacer el router.define. También tenemos que crear nuestros handlers para user.
+
+-Validar UID contra el backend
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26663494#overview)
+
+-Diseño de la pantalla de User View
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26663722#overview)
+
+--Aquí vamos a crear el UserViewBody esto lo hemos creado al extraer un widget de nuestro UserView para crear esto sin alargar tanto el código que tenemos en neustro statafulWidget.
+
+
+
