@@ -278,8 +278,51 @@
 
 --Aquí vamos a realizar peticiones de forma profesional a una API, así como vamos a trabajar con refresh tokens para poder refrescar el tiempo de vida de nuestros tokens
 
+### 3-Socket.io con Flutter
+
+--Aquí vamos a crear un chat para trabajar con socket.io
+
+--Nosotros vamos a conectarnos al chat de prueba de socket.io desde nuestra aplicación para recibir y enviar mensajes a este desde la aplicación que estmamos creando
+
+-Conectando con el websocket desde Flutter
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21610794#overview)
+
+--Aquí vamos a crear la clase de nuestro SocketClient como un singleton. Esto lo vamos a realizar de la siguiente forma. Así hemos creado el Singleton:
+
+`class SocketClient {`
+  `SocketClient._internal();`
+  `static SocketClient _instance = SocketClient._internal();`
+  `static SocketClient get instance => _instance;`
+`}`
 
 
+--El singleton nos permite acceder a la misma instancia de nuestra clase desde cualquier parte de nuestra aplicación.
+
+--También vamos a crear el método connect y disconnect para conectar y desconectar del socket
+
+
+
+-Comprobando el estado de la conexión al websocket
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21610848#overview)
+
+--Hemos creado un enum para mostrar los diferentes estados que puede tener nuestro Socket
+
+--También hemos creado un StramController.broadcast. También hemos creado un get para acceder a nuestro streamController.
+
+
+-Unirse al chat
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21611148#overview)
+
+
+-Mostrando una vista diferente cuando nos unimos al chat
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21611198#overview)
+
+-Observables con GetX
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21611290#overview)
+
+--Aquí vamos a usar observable para trabajar con nuestra variables de forma reactiva
+
+--Hemos cambiado de usar Streams a usar getx para manejar la lógica de nuestra aplicación, esto nos ayuda ahorrar bastantes líneas de código en nuestra aplicación.
 
 
 
