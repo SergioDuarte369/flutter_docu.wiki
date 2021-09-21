@@ -1118,7 +1118,41 @@ Vamos a crear una clase que nos va a ayudar a realizar las peticiones, esta vamo
 -Diseño de la pantalla de User View
 [link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26663722#overview)
 
---Aquí vamos a crear el UserViewBody esto lo hemos creado al extraer un widget de nuestro UserView para crear esto sin alargar tanto el código que tenemos en neustro statafulWidget.
+--Aquí vamos a crear el UserViewBody esto lo hemos creado al extraer un widget de nuestro UserView para crear esto sin alargar tanto el código que tenemos en nuestro statafulWidget.
+
+--Aquí vamos a trabajar con Table, así como con TableRow y con columnWidgets. ColumnWidth, lo hemos usado para poder determinar el ancho que queremos asignar a una de las columnas que vamos a tener en nuestro Table.
+
+
+-Espacio para el avatar del usuario
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26664538#overview)
+
+
+-Espacio para el formulario de actualización
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26664544#overview)
+
+
+-Formuario de actualizacion de usuario
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26664704#overview)
+
+--Vamos a crear user_form_provider.dart para tener el formulario de actualización de nuestro usuario.
+
+--Aquí vamos a crear nuestro propio formKey para este formulario en específico.
+
+--Tambien vamos a crear nuestro provider en nuestro main en el MultiProvider, así que tenemos este de manera global en toda nuestra aplicación.
+
+-Validaciones y valores actualizados del usuario
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26665548#overview)
+
+-Notificar Listeners cuando se cambia el usuario
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26665566#overview)
+
+--Tenemos que notificar cuando se cambia de usuario, para esto tenemos que crear un método que se encargue de realizar notifyListeners.
+
+--Para esto vamos a crear dentro de usuario un método copyWith para actualizar nuestro usuario con diferentes valores cuando sea necesario.
+
+-Actualizar usuario en el backend.
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26665676#overview)
+
 
 
 
