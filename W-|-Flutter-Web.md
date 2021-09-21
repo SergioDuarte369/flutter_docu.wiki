@@ -1018,5 +1018,14 @@ Vamos a crear una clase que nos va a ayudar a realizar las peticiones, esta vamo
 
 --Cuando queremos mostrar un snackbar tenemos que tener alguna referencia con la navegación. En este caso hemos estado usando un Navigationservice.navigatorKey. Vamos a usar este para mostar nuestro snackbar en nuestra aplicación. Pero en este caso vamos a usar en nuestro main, scaffoldMessengerKey. Vamos a crearlo para mostrar nuestro snackbar en la aplicación
 
+--Debemos tener en cuenta, la forma en la que queremos mostrar el showDialog, si queremos que cuando se muestro abarque o la barra superior y lateral queden detrás de este tenemos que usar el context del widget superior para que esto ocurra.
+
+
+-Modal para editar y agregar categorías.
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26548100#overview)
+
+--Este le vamos a usar para actualizar o crear una categoría. 
+
+--Para que Flutter sepa que sea un modal, tenemos que nuestro state en nuestro StatefulWidget extends de State<CategoryModal>
 
 
