@@ -84,13 +84,43 @@ Lost tipos de datos puedo enviar desde el cliente, para esto tenemos una tabla d
 
 --Después queremos ejecutar esta función cuando toquemos en el botón que hemos creado en nuestro home_page.dart. Para esto tenemos que crear una instancia de MyFirstPlatformChannel. Y después acceder al nombre de la variable que he creado para mi instancia y realizar variable.version(); --> Esto sería para ejecutar mi función en el onPressed del botón.
 
+-My First platform channel - 2
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21811940#overview)
+
+--Aquí vamos a crear el código necesario en Android para poder recibir el mensaje que estamos emitiendo desde nuestro cliente.
+
+--Para esto tenemos que abrir la carpeta Android en Android Studio.
+
+--Tras esto tenemos que ir a app/src/main/java/MainActivity. Esta va a ser la actividad principal de nuestra aplicación en Android
+
+**--TIP--** --Debemos tener cuidado que al crear nuestro proyecto hayamos habilitado la opción de Java para Android, así como de Swift en caso de desearlo para iOS, de lo contrario cuando vayamos a abrir esta carpeta, en lugar de tener nuestro mainActivity en Java, lo vamos a tener en Kotlin. Esto va a provocar que tengamos que realizar ciertos ajustes para poder trabajar con Java en este punto del proyecto.
+
+--En nuestra clase MainActivity, tenemos que hacer override a configureFlutterEngine. Después de super, vamos a definir una instacia de methodchannel. Aqui vamos a tener que definir una nueva instancia de methodchannel. Nuestro MethodChannel va a necesitar como parámetros un binaryMessenger y un String.
+
+--Para esto vamos a tener que crear una instancia de BinaryMessenger para poder tener este parámetro. Después vamos a usar este como primer parámetro de nuestro methodChannel, como segundo parámetro tenemos que usar el nombre que hemos definido en nuestro cliente para este methodChannel
+
+--Ahora necesitamos escuchar el mensaje de tipo version en nuestra instancia, para esto vamos a usar methodChannel.setMethodCallHandler(new MethodChannel.MethodCallHandler).
+
+Cuando hemos escrito esto, Android Studio va a completar el resto del código por nosotros. En caso de tener errores por las anotaciones NotNull, tenemos que tocar encima del error y tocar en añadir "Add anotations to classpath". Esto va a añadir lo necesario para que estas anotaciones no provoquen errores en nuestro código.
+
+--En el código autocompletado podemos ver que tendremos un nuevo método public void onMethodCall, que será el encargado de manejar cuando realizamos llamadas a nuestro método.
+
+--onMethodCall tiene 2 parámetros. Un MethodCall y un Result.  
+
+--Podemos crear una función lambda en lugar de tener tanto código, para esto tocamos encima de new MethodChannel-MethodCallHandler, usamos alt + intro y esto nos va a dar la opción de convertir nuestro código en una función lambda, esto nos va a ahorrar espacio.
+
+--Tras esto usamos un if(), dentro de este vamos a usar call.method.equals("version"). Aquí vamos a pasar el nombre que hemos usasdo en nuestro método. En caso de ser el método llamada como nosotros le nombramos va a realizar una operación para devolvernos la versión. En caso contrario vamos a usar el parámetro result para lanzar un error, esto lo hacemos con result.notImplemented.
+
+--Debemos usar en nuestro cliente un try/catch para que en caso de errores podamos mostrarlo en nuestro cliente.
+
+--Para obtener la version vamos a crear una función en nuestro mainActivity, que nos retorne la versión de Android.
+
+**--TIP--**Debemos recordar que en Java todas las clases extiende de Object, por lo que cuando nos pide como tipo de retorno Object, esto nos da una gran posibilidad como tipo de retorno
+
+**--IMPORTANTE--** --también debemos tener en cuenta la equivalencia entre los diferentes tipos de datos que estamos usando y la plataforma que usamos para trabajar en cada sistema operativo.
 
 
-
-
-
-
-
+--Aquí hemos creado un método para tener nuestra versión. El mensaje que ha sido emitido desde nuestro cliente Dart ha sido capturado en Java. Hemos trabajado con condicionales para saber si en caso de tener la version de GetAndroid, la devolvemos como result.success(version); en caso de no ser este el caso, hemos usado result.notImplemented en el else para devolver como error esto.
 
 
 
