@@ -267,5 +267,35 @@
 
 [link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21426438#overview)
 
+### 1-Construcción de UIs adaptables
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21571276#overview)
+
+-Creando el proyecto con terminal de comandos
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21571284#overview)
+
+### 2-APIs y Refresh tokens
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21571876#overview)
+
+--Aquí vamos a realizar peticiones de forma profesional a una API, así como vamos a trabajar con refresh tokens para poder refrescar el tiempo de vida de nuestros tokens
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Flutter Avanzado - Continuación 
 [link](https://www.udemy.com/course/draft/2991968/learn/lecture/19111742?start=0#overview)
