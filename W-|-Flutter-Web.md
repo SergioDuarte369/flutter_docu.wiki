@@ -1168,4 +1168,54 @@ Vamos a crear una clase que nos va a ayudar a realizar las peticiones, esta vamo
 --Vamos a realizar el despliegue de nuestro front y backend en cloudinary
 [link](https://cloudinary.com/)
 
+-Seleccionar una imagen
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26706902#overview)
+
+--Aquí tenemos el paquete para trabajar con selección de archivos
+[link](https://pub.dev/packages/file_picker)
+
+--Aquí vamos restringuir el tipo de archivos que vamos a permitir que se puedan subir.
+
+-Subir imagen al backend
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26707102#overview)
+
+
+-Mensaje de carga de imagen
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26707462#overview)
+
+--Aquí vamos a crear un indicador de carga para cuando estamos subiendo nuestra imagen
+
+
+-Mostrar imagen actualizada
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26707464#overview)
+
+-Mostrar imagen del usuario en la lista de usuarios
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26707512#overview)
+
+-Reduciendo la cantidad de importaciones
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26707586#overview)
+
+
+-General el build de producción
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26707654#overview)
+
+
+--IMPORTANTE-- Documentación para el build de las aplicaciones web
+[link](https://flutter.dev/docs/deployment/web)
+
+
+-Desplegar aplicación Flutter en la web
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26707766#overview)
+
+--Aquí vamos a realizar el despligue usando Heroku, debido a que el plan gratuíto que ofrende es bastante bueno
+
+-Variables de entorno y logs de Heroku.
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26707888#overview)
+
+
+-Actualizar versión de producción
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26708086#overview)
+
+
+
 
