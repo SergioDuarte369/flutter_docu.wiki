@@ -1153,6 +1153,19 @@ Vamos a crear una clase que nos va a ayudar a realizar las peticiones, esta vamo
 -Actualizar usuario en el backend.
 [link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26665676#overview)
 
+-Actualizar el listado de usuarios
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26667222#overview)
 
+--Vamos a crear en users_provider.dart un nuevo método refreshUser para refrescar nuestro usuario y notificar a las partes involucradas
+
+-Manejo de errores 
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26667436#overview)
+
+--Vamos a ir a user_view.dart y vamos a tener que realizar alguna comprobación de errores en getUserById para que en caso de tener errores nuestra aplicación no se rompa.
+
+### Carga de archivos y versión de producción
+
+--Vamos a realizar el despliegue de nuestro front y backend en cloudinary
+[link](https://cloudinary.com/)
 
 
