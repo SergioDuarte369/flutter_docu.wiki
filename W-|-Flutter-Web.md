@@ -1028,4 +1028,26 @@ Vamos a crear una clase que nos va a ayudar a realizar las peticiones, esta vamo
 
 --Para que Flutter sepa que sea un modal, tenemos que nuestro state en nuestro StatefulWidget extends de State<CategoryModal>
 
+--Después en donde queremos mostrarlo, vamos a usar un  showModalBottomSheet. Este modal lo vamos a usar para crear datos en nuestra aplicación
 
+
+-Contenido del modal de categoría
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26548324#overview)
+
+-Crear categorias
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26552396#overview)
+
+--Aquí vamos a crear una petición post que nos ayude a crear una categoría con los datos que le enviemos. 
+
+--En nuestro category_modal ya no necesitamos tener que escuchar los cambios en el provider, ya que no queremos escuchar cuando haya cambios.
+
+-Actualizar categoría
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26552502#overview)
+
+-Resolver tarea de actualiazción de categorías
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26552544#overview)
+
+--Aquí vamos a crear un método put en nuestro CageApi para manejar las peticiones que realizamos.
+
+-Eliminar categoría
+[link](https://www.udemy.com/course/flutter-web-fh/learn/lecture/26552628#overview)
