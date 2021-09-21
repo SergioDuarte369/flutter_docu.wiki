@@ -39,3 +39,62 @@ Generar un apk usando Android Studio y VScode.
 
 
 
+### Código nativo - Platform Channels con  Swift y Java.
+
+--Vamos a trabajar con Código nativo, vamos a usar Swift para iOS y Java para Android. 
+
+--Vamos a enviar código nativo para mostrarlo en nuestra aplicación de Flutter.
+
+--Para este proyecto vamos a usar getx para la navegación y otros.
+
+-Teoría
+--Escribiendo custom platform-specific code
+
+[Documentación](https://flutter.dev/docs/development/platform-integration/platform-channels)
+
+--Estas integraciones con código nativo por ejemplo para cámara, bluetooth o pasarelas de pagos entre otros que no tienen una librería para realizar la integración con Flutter. En estas ocasiones nos vemos obligados a realizar la integración de manera nativa.
+
+--En flutter nosotros podemos elegir nuestro lenguaje preferido para crear las integraciones. Para Ios, tenemos objetive C y Swift, para Android tenemos Java o Kotlin.
+
+--Para Ios se recomienda recomendar Swift, en Android se recomienda utilizar Kotlin, pero no hay planes para dejar el mantenimiento de JAva para realizar integraciones nativas para Android.
+
+
+--La arquitectura de un platform channel en flutter está estructurada de la siguiente forma:
+
+-**cliente**: Básicamente es nuestra aplicación el Flutter
+
+-**Host**: Es la plataforma específica, puede Android o iOS.
+
+--Nuestra aplicación Flutter envía un mensaje a la plataforma (iOs o Android), estás reciben el mensaje, obtienen los datos enviados por el cliente, realizan las acciones específicas, consumir una API o cualquier tarea que tienen que ver con el código nativo y después envían una respuesta de vuelta al cliente.
+
+Esté proceso es asíncrono para no bloquear la interfaz de nuestra aplicación móvil. 
+
+Lost tipos de datos puedo enviar desde el cliente, para esto tenemos una tabla de equivalencia para poder trabajar con estos.
+
+-Mi primer platform channel
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21811938#overview)
+
+-Vamos a empezar escribiendo el código necesario para trabajar con Plarform channels, en nuestro cliente.
+
+-Tras crear la clase, el cliente tiene que enviar un mensaje a los host (iOs, Android), para esto necesitamos una instancia de MethodChannel
+
+--Cuando creamos la instancia de nuestro MEthodChannel, tenemos que asignarle un nombre para poder trabajar con nuestro plarform channel, este nombre va a ser usado tanto desde nuestro cliente, como desde nuestro host. El nombre que se suele crear es paracedio a un package o a un bundle. Esto es una buena práctica a la hora de trabajar en la creacón de MethodChannel.
+
+--Para enviar un mensaje a las respectivas plataformas ,tenemos que usar invokeMEthod, que debe ser de tipo asíncrono. En esta función hemos usado el nombre version, generalmente debemos usar el mismo nombre que le damos a al método, este nombre lo pasamos como primer parámetro de dicho método.
+
+--Después queremos ejecutar esta función cuando toquemos en el botón que hemos creado en nuestro home_page.dart. Para esto tenemos que crear una instancia de MyFirstPlatformChannel. Y después acceder al nombre de la variable que he creado para mi instancia y realizar variable.version(); --> Esto sería para ejecutar mi función en el onPressed del botón.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
