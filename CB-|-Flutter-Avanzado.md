@@ -324,6 +324,94 @@
 
 --Hemos cambiado de usar Streams a usar getx para manejar la lógica de nuestra aplicación, esto nos ayuda ahorrar bastantes líneas de código en nuestra aplicación.
 
+-Mostrando los usuarios activos
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21611308#overview)
+
+--vamos a crear en nuestro archivo socket_client.dart el evento user joined para escuchar cuando un usuario se conecte a nuestra aplicación.
+
+-Emitiendo el evento typing y stop typing
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21611368#overview)
+
+
+-Escuchando los eventos typing y stop typing
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21611374#overview)
+
+--Ahora vamos a escuchar los eventos typing y stop typing desde nuestra aplicación.
+
+
+-Escuchando cuando un usuario abandona el chat
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21611378#overview)
+
+--Estamos escuchando cuando un usuario abandona el chat, así como vamos a mostrar el nombre del usuario que ha abandonado el chat, con una notificación en la parte superior de nuestra aplicación.
+
+
+-Mostrando los mensajes recibidos desde el chat web
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21611382#overview)
+
+--Aquí vamos a mostrar cuando tenemos un nuevo mensaje
+
+--Ahora vamos a guardar los mensajes que recibimos en una lista. Vamos a crear en models un model para chat_message.dart
+
+--Después vamos a crear una variable de tipo ChatMessage en nuestro socket_client, los messages serán una lista de chatMessage, en un principio será una lista vacía que se irá llenando con los mensajes que vayamos recibiendo en nuestra aplicación.
+
+--Después en nuestro socket_client, vamos a crear un método para dar forma a los mensajes y añadirlos a la lista de mensajes para después mostrarlos en nuestra aplicación.
+
+
+-Aplicando diseño al chat.
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21611394#overview)
+
+
+-Scroll después de enviar un mensaje
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21611408#overview)
+
+--Vamos a hacer que después de enviar un mensaje nos lleve al final de la lista de los mensajes que tenemos.
+
+--Para esto vamos a crear un scrollController para poder escuchar el scroll de nuestro listView. Tras haber creado esto cuando tenemos un mensaje nuevo en nuestro chat, esto va a hacer scroll automáticamente hasta el final cuando hemos enviado un mensaje.
+
+-Scroll cuando recibimos un mensaje
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21611412#overview)
+
+--Vamos a crear la funcionalidad para que cuando recibamos un mensaje nuevo en nuestra aplicación nos lleve hasta el final de la lista para ver el mensaje.
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21611412#overview)
+
+
+-Fin de la sección
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21611416#overview)
+
+--Aquí vamos a manejar un error cuando recibimos mensajes vacíos desde nuestro chat en la página web
+
+
+### Código nativo - Platform Channels con  Swift y Java.
+
+--Vamos a trabajar con Código nativo, vamos a usar Swift para iOS y Java para Android. 
+
+--Vamos a enviar código nativo para mostrarlo en nuestra aplicación de Flutter.
+
+--Para este proyecto vamos a usar getx para la navegación y otros.
+
+-Teoría
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
