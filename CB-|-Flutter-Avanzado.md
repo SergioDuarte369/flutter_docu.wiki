@@ -389,7 +389,28 @@
 
 --Para este proyecto vamos a usar getx para la navegación y otros.
 
--Teoría
+**--IMPORTANTE--**
+Todo el código y las anotaciones de esta parte, las tenemos que Código nativo.
+
+
+### Google Maps
+--Aqui vamos a trabajar con Google Maps en Flutter, crearemos marcadores, la ruta del dispositivo. Para manejar el estado vamos a usar el patrón BLoC.
+
+--Vamos a usar los paquetes permission_handler, para solicitar el acceso a la ubicación del dispositivo. Debemos tener en cuenta que en función de la versión del paquete, este ha sufrido cambios en la forma de cómo se realizar la implementacion. 
+
+--Tras esto vamos a importar el paquete de google_maps_flutter
+
+--vamos a tener que añadir los permisos en nuestro manifest, así como realizar las implementaciones que sean necesarias para usar google_maps.
+
+--Debemos tener un api-key de Google maps para poder usarlo.
+
+--También tenemos que realizar la implementación en iOS, esto podemos realizarlo desde vscode o también desde vscode.
+
+
+
+
+
+
 
 
 
