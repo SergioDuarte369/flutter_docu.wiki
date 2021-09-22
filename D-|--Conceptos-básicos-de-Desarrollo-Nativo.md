@@ -296,9 +296,79 @@ private FusedLocationProviderClient fusedLocationClient;
 -Event Channel - iOS
 [link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21813018#overview)
 
+--Aquí también vamos a crear el código necesario en nuestro cliente para el host Android.
+
+--Ahora en lugar de usar MethodChannel, vamos a usar algo parecido llamado Event Channel.
+
+
 
 -Event Channel Android
 [link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21813022#overview)
 
 --Ahora vamos a definir nuestro Event Channel. Para esto vamos a Geolocation y debajo de la definición de MethodChannel, voy a definir EventChannel
+
+--Para esto vamos a crear un EventChannel("Aquí tenemos un nombre, al igual que hemos usado en los platform Channels"). Siguiendo los mismas buenas prácticas. Nombre relacionado con nuestro paquete o bundle. En este caso hemos usado "app.meedu/geolocalitation-listener".
+
+--Tras esto vamos a crear un método init(), para incializar nuestro event.
+
+--A diferencia de un MethodChannel, un EventChannel lo que hacer es que escucha todo el tiempo los datos enviados desde el host. Por esto vamos a definir nuestro event de la siguiente forma.
+
+`event.receiveBroadcastStrem().listen((event){`
+`print(event);});`
+
+--Después tenemos que definir una propiedad StreamSubscription, ya que la necesitamos para poder pasarselo como tipo de dato en nuesto receiveBroadcastStream.
+
+--Después tenemos que crear un método dispose(), que voy a usar para detener la escucha de datos desde Geolocation. Esto lo hago haciendo _subscription.cancel(); --> Así vamos a cancelar nuestra StreamSubscription.
+
+--Después en nuestro main, tenemos que usar nuestro oninit(){
+Geolocation.instance.init() 
+}
+
+--Esto lo hemos hecho para escuchar nuestro cambios en Geolocation desde nuestro main. Igualmente vamos a hacer dispose desde nuestro main.
+
+--Tras esto vamos a realizar la implementación necesaria en nuestra parte de iOS.
+
+
+--Desde nuestro cliente tenemos que definir los datos que queremos pasarle al cliente desde nuestro host. 
+
+**--IMPORTANTE--** los datos que estoy enviando desde nuestro host, los vamos a recibir en nuestro cliente en la función init, para verlos tenemos que hacer un print("$event");
+
+--Tras esto corremos nuestra app, tras tocar en nuestro Start Tracking, vamos a estar recibiendo en nuestra consola, gracias al print que hicimos, los datos que se están enviando desde nuesto host.
+
+--Tras haberlos mostrado en consola, queremos mostrar estos datos en la pantalla de nuestro dispositivo.
+
+--Después desde nuestro Geolocation, vamos a acceder al event para poder tener la latitud y la longitud que se no está enviando desde el host para poder mostrarlo en nuestra aplicación
+
+
+-Event Channel en Android 
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21813022#overview)
+
+--Ahora vamos a mandar nuestros datos desde el host Andoid para poder escucharlos en nuestro código dart.
+
+--Para esto tenemos que crear un EventChannel. Esto va a tener dos parámetros. Tenemos que pasarle el BinaryMessenger y el nombre que hemos usado en nuestro eventChannel.
+
+--Tras esto tenemos que hacer eventChannel.setStreamHandler. Esto va a necesitar un EventChannel.StreamHandler.
+
+--Para esto lo vamos a implementar en nuestra en nuestra clase y después vamos a crear los métodos necesarios. Esto nos hace implementar los métodos, onListen y onCancel. 
+
+--Después tenemos que ir a onListen y tenemos que crear una propiedad privada para onListen para poder trabajar con EventChannel.EventSink.
+
+--Tras crear todo lo necesario, tenemos el código guardado para poder reusarlo más tarde. Vamos a correr la aplicación para recibir y poder ver los datos que se nos están enviando desde nuestro host en Android a nuestra aplicación.
+
+--Aquí hemos creado Platform Channels y Event Channels para poder enviar y estar recibiendo datos de forma repetitiva.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
