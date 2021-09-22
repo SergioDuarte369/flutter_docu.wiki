@@ -123,6 +123,88 @@ Cuando hemos escrito esto, Android Studio va a completar el resto del código po
 --Aquí hemos creado un método para tener nuestra versión. El mensaje que ha sido emitido desde nuestro cliente Dart ha sido capturado en Java. Hemos trabajado con condicionales para saber si en caso de tener la version de GetAndroid, la devolvemos como result.success(version); en caso de no ser este el caso, hemos usado result.notImplemented en el else para devolver como error esto.
 
 
+-Creando un Platform Channel para iOS
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21811944#overview)
+
+
+-Enviando datos desde dart a el código nativo - Para iOS
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21811986#overview)
+
+--Para pasar sdatos en la función que hemos creado, podemos usar el segundo parámetro para enviar el tipo de dato que deseemos.
+
+
+-Enviando datos desde dart a el código nativo - Android
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21811990#overview)
+
+--Vamos a pasar datos en el segundo parámetro de nuestro método en nuestro cliente.
+
+--Despues vamos nuestro Host, y hacemos. Log.i("Flutter", call.arguments.toString()).
+
+Flutter es el tag que le hemos asignado, call.arguments son los argumentos de call.Estamos haciendo un log de todo esto para mostrarlo. Esto nos va a mostrar en Android Studio, lo que hemos enviado desde flutter para mostrar. En este caso sería meedu.app.
+
+-En el caso de que queramos mostrar un número, primero tenemos que crear una variable int number = (int) call.arguments. Aquí vamos a tener nuestros call.arguments pero como un int. Después ya podemos mostrar en el Log.i, nuestro number. Esto lo hemos hecho ya que desde nuestro cliente hemos enviado un número entero.
+
+Tambíen podemos mostrar una lista de int. PAra esto hemos creado un ArrayList numbers = call.arguments. Después para mostrarlo hemos tenido que usar un foreach, dentro de este forarch hemos usado Log.i para mostrar cada uno de los items que hay dentro del nuestro ArrayList numbers.
+
+--También podemos enviar desde nuestro cliente, un map para pasarlo desde nuestro cliente al host. Desde Java este va a ser interpretado como un Hashmap
+
+--En Java usar Object, es casi como usar un dato genérico. Ya que todo en Java hereda de la clase Object.
+
+--En JAva vamos a tener que crear nuestro HashMap en una variable y después hacer un casting para que call.arguments pueda trabajar con este.
+
+--EN Java crearmos get para acceder a cada una de los key:values del hashmap y después los vamos a mostrar en el Log.i para ver el valor que contiene cada uno de estos.
+
+--Para acceder a estos datos cuando estamos enviando información desde nuestro cliente, podemos realizar lo siguiente lo cual simplifica un poco la forma de acceder al contenido del hashmap que estamos enviando. En lugar de hacer esto:
+`String name = (String)data.get("name");`
+
+Podemos realizar lo siguiente:
+`String name = call.argument("name");`
+
+--DEbemos tener cuidado, ya que esto sólo se puede realizar cuando estamos enviando un MAp desde el cliente.
+
+
+-Definiendo los permisos para nuestra librería de geolocalización
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21812010#overview)
+
+--Aquí vamos a crear una librería nativa para escuchar los cambios en la ubicación del dispositivo.
+
+--Después de crear nuestro MethodChannel en nuestro archivo, tenemos que crear un método para solicitar permiso al dispositivo en caso de no tenerlo.
+
+--Creamos varios método que vamos a usar para cuando queremos comprobar los permisos o cuando queremos pedirlos, así como para empezar o para pararde trackear  la localización.
+
+--También hemos creado en un enum, varios estados de permisos que podemos tener en nuestra aplicación, en función de si el usuario nos concede los permisos necesarios, los tenemos que pedir,etc... En función del permiso que tengamos, vamos a tener la navegación en nuestra apliación de una forma u otra.
+
+--Vamos a manejar la lógica en nuestra aplicación usando GetX.Para esto hemos creado varios controllers para manejar la lógica de nuestra aplicación.
+
+
+-Comprobar el permiso de ubicación - Android
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21812034#overview)
+
+
+--TIP--Cómo solicitar permisos de la app
+[link](https://developer.android.com/training/permissions/requesting)
+
+--Hemos convertido nuestra clase Geolocation en un Singleton. Esto se realiza de la siguiente forma.
+
+`  Geolocation._internal();`
+  `static Geolocation _instance = Geolocation._internal();`
+  `static Geolocation get instance => _instance;`
+
+--Vamos a tener que solicitar permisos para que el usuario decida si quiere concedernos permiso o no. A partir de Android 6, tenemos que mostrar un diálogo obligatorio, para que pueda darnos acceso o no a nuestra aplicación
+
+--Los permisos en las aplicaciones Android se encuentran en android/app/main/java/AndroidManifest.xml
+
+--Dentro de este archivo en la parte superior, debajo del tag manifest, vamos a crear tags users-permission, en android:name"Tenemos que añadir el nombre del permiso que necesitamos". Esto quedaría de la siguiente forma:
+
+`    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>`
+    `<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>`
+
+
+--Esto es un ejemplo de los permisos que hemos creado para nuestra aplicación para poder acceder a la localización del dispositivo.
+
+--Ahora vamos a realizar una refactorización, en lugar de crear nuestro methodChannel en nuestro main, vamos a crear una archivo, en donde vamos a crear esto de forma separada. Así el código va a estar más limpio y organizado.
+
+
 
 
 
