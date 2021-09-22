@@ -204,6 +204,63 @@ Podemos realizar lo siguiente:
 
 --Ahora vamos a realizar una refactorización, en lugar de crear nuestro methodChannel en nuestro main, vamos a crear una archivo, en donde vamos a crear esto de forma separada. Así el código va a estar más limpio y organizado.
 
+--Vamos a crear toda la lógica necesario dentro del archivo que hemos creado en nuestro host Android. 
+
+--Vamos a crear el método MethodChannel, dentro de esta clase. Dentro de esta clase en lugar de realizar la implementación como habíamos realizado antes, vamos a realizar la implementación en la creación de nuestra clase Geolocation, esto nos va a ayudar a poder implementar setMethodCallHandler de una forma mas elegante y sencilla en nuestra aplicación.
+
+--Despues en nuestro MainActivity, vamos a tener que crear una instacia de Geolocation y pasarle nuestro messenger que hemos creado en nuestro mainActivity.
+
+--Así hemos creado una archivo y tenemos el código más organizado y legible en nuestra aplicación.
+
+--Después en nuestro cliente hemos creado un switch para mostrar los diferentes estados que podemos tener en función de Estado de los permisos.
+
+--Después tenemos que ir a nuestro host Android. Vamos a crear un switch, dentro de esto vamos a tener que crear los diferentes estados que podemos tener en función del tipo de permiso que tengamos para trabajar en nuestra aplicación en función de esto, vamos a crear los diferentes estados que podemos tener.
+
+
+-Comprobar el permiso de ubicación - iOS
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21812040#overview)
+
+--Aqui tenemos la documentación para poder habilitar los permisos en iOS
+[link](https://developer.apple.com/documentation/corelocation)
+
+
+-Pantalla para solicitar el acceso de la ubicación - Android.
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21812116#overview)
+
+
+--En nuestro request_controller.dart,ahí vamos a tener que llamar al código necesario para acceder a la ubicación de nuestro dispositivo.
+
+-Solicitar permisos de ubicación en iOS
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21812260#overview)
+
+
+--TIP-- Código para abrir ajustes app en ios.
+// open the app permission in Settings app
+UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!, options: [:], completionHandler: nil)
+
+
+-Solicitar permisos de ubicación en Android
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21812262#overview)
+
+--Hemos creado un método para hacer request de los permisos necesarios, hemos manejado esto con un if, en caso de que la version del SDK no sea la que tenemos en uestro dispositivo.
+
+--Después en nuestro mainActivity, vamos a crear el método onRequestPermissionResult para manejar los permisos cuando hemos recibido el resultado de los permisos.
+
+--Ahora en nuestro mainActivity tenemos en onRequestPermission, requestCode que debe ser como el que pasamos, después tenemos permissions (aquí vamos a tener el número de elementos por el número de permisos que hemos solicitado, después tenemos grantResults, esto va a ser un valor 0 cuando nos den acceso y -1 cuando nos han denegado el acceso al permiso).
+
+Pero este método no lo vamos a realizar en el mainActivity, esto vamos a realizarlo en nuestra clase Geolocation. Para esto vamos a usar en nuestra clase Geolocation dentro del contructor de Golocation, vamos a crear un ShimPluginRegistry. Creamos una nueva instancia de este, como parámetro tenemos que pasarlo una instancia de FlutterEngine.
+
+**--IMPORTANTE--** Debo tener en cuenta que la forma de implementar PlatformChannels puede variar un poco de una versión a otra.
+
+--También debemos tener en cuenta que cuando tenemos conflictos con las librerías, esto nos va a provocar errores en nuestra aplicación que llevarán a provocar fallos en esta.
+
+**--TIP--** Cuando una librería o paquete de pub.dev, visitamos el repositorio en Github y este implementa, Android e iOS, esto significa que esta implementando Platform Channels. 
+
+
+
+
+
+
 
 
 
