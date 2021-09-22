@@ -283,10 +283,22 @@ private FusedLocationProviderClient fusedLocationClient;
 
 --Cuando estamos creando el fusedLocationClient, tengo que realizar la comprobación para saber si el usuario tiene los permisos necesarios, esto nos va a arrojar un error en nuestra aplicación. Para esto podemos realizar la comprobación o usar el comando @SuppressLint("MissingPermission");
 
+--Hemos cambiado el método stop para que sea público y vamos a llamarlo en destroy para que este se destruya en caso que se me olvide pararlo. Para esto vamos al mainActivity y llamamos a ondestroy para llamar a stop de la clase Geolocation. Vamos a tener que crear una instancia de geolocation en nuestro mainActivity, después voy a usar esta variable para pasarla al geolocation que ya estaba usando. Finalmente paso en onDestroy, this.geolocation.stop(); -- Esto va a destuir mi geolocation en caso de que se me olvide pararlo.
+
+--Después en nuestro cliente, en el home_controller.dart vamos a crear startTracking para que empiece a trackear la localización. Después pasamos esta función a nuestro home_page para empezar a trackear.   
+
+--Ahora vamos a definir que en caso de estar escuchando la ubicacion en nuestro dispositivo, el texto cambia a stop tracking.
 
 
+-Escuchando los cambio en la ubicación - iOS.
 
 
+-Event Channel - iOS
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21813018#overview)
 
 
+-Event Channel Android
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21813022#overview)
+
+--Ahora vamos a definir nuestro Event Channel. Para esto vamos a Geolocation y debajo de la definición de MethodChannel, voy a definir EventChannel
 
