@@ -256,9 +256,32 @@ Pero este método no lo vamos a realizar en el mainActivity, esto vamos a realiz
 
 **--TIP--** Cuando una librería o paquete de pub.dev, visitamos el repositorio en Github y este implementa, Android e iOS, esto significa que esta implementando Platform Channels. 
 
+--Debemos tener especial cuidado con las versiones y la compatibilidad con nuestros dispositivos.
+
+--Cuando tenemos que usar Sí o Sí una dependencia obsoleta. Tenemos que realizar lo siguiente. Primero tenemos que saber cuales son las versiones que no soportan Platform channel para Android. Para esto tengo que realizar lo siguiente. En el mainActivity tengo que realizar lo siguiente. GeneratedPluginRegistrant.registerWith(flutterEngine); Esto tendría que ir dentro de nuestra funcion configureFlutterEngine.
+
+--Después de esto vamos a la definicion de GeneratedPluginRegistrar y vemos que como último parámetro en esta función estamos pasando un String que va a ser un String, es probable que estamos teniendo un error en nuestra aplicación.
+
+--Si tenemos dependencias obsoletas esto provocará un error en la ejecución de nuestra aplicación en tiempo de ejecución.
 
 
+-Escuchando los cambios en la ubicación - Android
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21813012#overview)
 
+--TIP--Cómo solicitar los permisos de ubicación
+[link](https://developer.android.com/training/location/permissions)
+
+--Aqui vamos a crear los métodos start y stop que tenemos en nuestro cliente para que empezar a trackear la ubicación y dejar de hacerlo cuando usamos nuestro método stop.
+
+--Para escuchar la ubicación primero tenemos que encender el GPS en nuestro host Android. Esto lo podemos hacer en el dispositivo o podemos realizarlo de forma programático.
+
+--Ahora para escuchar los cambios tenemos que crear en nuestro archivo geolocation.dart. Dentro de nuestro método start, tenemos que crear fusedLocationClient.requestLocationUpdate. Para poder tener esto, vamos a tener que crear fuera de esta función en la parte superior de Geolocation.dart lo siguiente:
+
+private FusedLocationProviderClient fusedLocationClient;
+
+--Esto va a realizar unas importaciones en nuestro build.gradle. 
+
+--Cuando estamos creando el fusedLocationClient, tengo que realizar la comprobación para saber si el usuario tiene los permisos necesarios, esto nos va a arrojar un error en nuestra aplicación. Para esto podemos realizar la comprobación o usar el comando @SuppressLint("MissingPermission");
 
 
 
