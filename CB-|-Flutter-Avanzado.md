@@ -584,6 +584,25 @@ Todo el código y las anotaciones de esta parte, las tenemos que Código nativo.
 -Creando un botón para mover el mapa a la ubicación del dispositivo.
 
 
+### Here Maps Places API
+--Vamos a usar esta API para crear un buscador para lugares.
+
+-También vamos a realizar marcadores creados sobre un canvas para crear marcadores con info de mayor calidad.
+
+
+-Creando una cuenta de developer.here.com.
+
+--Alternativas a GoogleMaps. Tenemos mapbox, heremaps. Estas son alternativas a usar la API de google places. Esta es mejor y con disponibilidad en más países pero el precio también es superior al de la competencia.
+
+
+
+
+
+
+
+
+
+
 
 
 
