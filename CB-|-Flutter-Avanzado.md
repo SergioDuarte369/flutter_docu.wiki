@@ -406,9 +406,15 @@ Todo el código y las anotaciones de esta parte, las tenemos que Código nativo.
 
 --También tenemos que realizar la implementación en iOS, esto podemos realizarlo desde vscode o también desde vscode.
 
+--Estamos realizando el proceso de configuracion para la aplicación Android e iOS. 
+
+--Tenemos que generar un certificado Sha1. Esto lo realizamos de la siguiente forma
+
+--Para crear el certificado tan sólo tenemos que lanzar un comando en terminal para que nos genere un nuevo certificado.
 
 
-
+-Mostrando un GoogleMap en Flutter
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323134#overview)
 
 
 
