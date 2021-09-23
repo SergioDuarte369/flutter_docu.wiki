@@ -502,14 +502,86 @@ Todo el código y las anotaciones de esta parte, las tenemos que Código nativo.
 -Solucionando el error del completer
 [link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323172#overview)
 
+-Marcadores - parte 1
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323174#overview)
+
+--Para esto vamos a crear dentro de GoogleMap el parámetro onTap. Esto nos va a servir para que cuando estemos tocando podamos añadir eventos o realizar acciones.
+
+--También en GoogleMaps tenemos el la proiedad markers. Para poder trabajar con esta propiedad vamos a ir a nuestro home_state.dart y vamos a crear una propiedad Map<MarkerId, Marker> markers = Map();
+
+--Para después poder pasar y trabajar con estos markers en nuestro main, donde estamos creando nuestra instancia de GoogleMaps para poder mostrar el mapa.
+
+--Aquí hemos creado todo el proceso para trabajar con markers y con bloc, tras esto tenemos que ir a tap y pasarle el tipo de event onMapTap, al que vamos a añadir el position de nuestro onTap para que este se añada a nuestro map.
+
+-Marcadores parte 2
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323178#overview)
+
+--También podemos detectar cuando una persona toque en uno de los marcadores que hemos creado, para esto tenemos que crear en el marker cuando lo creamos, añadir en onTap.
+
+--En el tap de nuestro marker podemos crear parámetros para cuando hacemos drag en estos, así como podemos crear una imagen en lugar de usar marcadores. Si usamos draggable: true, podremos arrastrar nuestro marcador, para capturar la nueva position, tendremos que usar onDragEnd, para que cuando dejemos de mover el marcador se capture la posición en la que se ha dejado.
+
+--Podemos usar infoWindow para mostrar una ventana con información cuando toquemos en el marcador, esto lo podemos usar para mostrar informacion sobre el marcador en concreto o la ubicación en la que se encuentra. En esta infoWindow podemos pasar un title, snippe, anchor. 
 
 
+-Imágenes como marcadores - parte 1.
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323180#overview)
+
+-Imágenes como marcadores parte 2
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323184#overview)
+
+--Aquí vamos a estar trabajando con imágenes que tenemos en local en nuestra aplicación.
+
+-Imágenes como marcadores - parte 3
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323186#overview)
+
+--Aquí vamos a estar trabajando con imágenes de internet
 
 
+-Detectar si el GPS está encendido - Android parte 1.
 
 
+--Detectar si el GPS está encendido - Android parte 2
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323192#overview)
+
+--Podemos usar un paquete llamado location_permissions para poder usarlo en nuestra aplicación para que nos ayude para tener los permisos de localización en nuestro dispositivo de una forma sencilla.
 
 
+-App Lockito para simular la ubicación en Android
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323194#overview)
+
+--En caso de estar usando iOS tienen esta característica por defecto pero en el caso de Android para poder tener esto, vamos a tener que usar una aplicación externa que simule que el dispositivo se está moviendo.
+
+
+-Mover el mapa a la ubicación del dispositivo.
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323200#overview)
+
+
+-Dibujar líneas en el mapa
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323202#overview)
+
+--Aquí vamos a dibujar líneas en el mapa que nos van a ayudar a trazar nuestra ruta en futuras implementaciones. Ahora va a trazar la ruta según está realizando el movimiento.
+
+--Para esto vamos a usar la propiedad polylines.
+
+
+-Dibujar polígonos en el mapa.
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323202#overview)
+
+--Aquí podemos realizar dibujos con polígonos en nuestros mapas, también podemos personalizar el ancho del trazo, asi como el color, etc...
+
+
+-Mostrando un coche como la ubicación del dispositivo.
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323204#overview)
+
+
+-Rotando un marcador. 
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323208#overview)
+
+--Vamos a crear la posibilidad para que cuando el coche que usamos como nuestra ubicación cuando esté rotando este rote en función de la ubicación del mapa.
+
+--Para esto vamos a tener en cuenta la posición actual y la siguiente, en función de esto vamos a realizar unos cálculos que nos van a ayudar a poder realizar la rotación del coche.
+
+-Creando un botón para mover el mapa a la ubicación del dispositivo.
 
 
 
