@@ -488,9 +488,19 @@ Todo el código y las anotaciones de esta parte, las tenemos que Código nativo.
 --Definiendo la estructura del BLoC para nuestro HomePage
 [link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323162#overview)
 
+--IMPORTANTE-- Las clases abstractas no pueden ser instancias, tan sólo heredadas, esto sería como las interfaces en Java.
 
 
+-Mostrando la ubicacion actual en el mapa
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323166#overview)
 
+--Vamos a tener que realizar algunos ajustes para que nuestra aplicación pueda funcionar en iOS sin tener problemas.
+
+--La API de geolocator nos ayuda con la localización de nuestro dispositivo, así como para escuchar los cambios que se produzcan en esta. Aquí también podemos ajustar diferentes parámetros para que nos devuelva nuestra ubicación cada vez que esta cambie una cierta distancia.
+
+
+-Solucionando el error del completer
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323172#overview)
 
 
 
