@@ -416,17 +416,77 @@ Todo el código y las anotaciones de esta parte, las tenemos que Código nativo.
 -Mostrando un GoogleMap en Flutter
 [link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323134#overview)
 
+--Cuando queremos mostrar un mapa de Google Maps es importante que el container o Widget que usemos para mostrar el map, tiene que tener las dimensiones definidas
+
+-Aplicando estilos al mapa
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323142#overview)
 
 
+--Vamos a dar estilo al mapa, también vamos a crear un onMapcreated que nos va a servir para dar estilo y otra configuración a nuestro mapa, para esto tenemos que usar como parámetro un GoogleMapController.
+
+--Vamos usar este controller para modificar algunas propiedades en el mapa, para esto es recomendable almacenar este controller en una propiedad de nuestro State.
+
+-Creando el Splash Screen
+
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323146#overview)
+
+--Ahora vamos a usar permission_handler para solicitar los permisos al usuario para acceder a la ubicación del dispositivo.
+
+--TIP-- En ocasiones tenemos erroes a la hora de importar paquetes, si comprobamos que todo está correcto y no los reconoce, tenemos que cerrar y volver a abrir el editor de código. 
+
+--Después el paquete permission_handler nos va a ayudar a manejar las peticiones para poder acceder a los permisos de la aplicación a los usuarios.
+
+--Ahora vamos a tener un if  para en caso de tener accesso granted. En caso de tenerlo, tenemos que navegar hacia una pantalla y en caso de no tenerlo vamos a llevar al usuario a otra pantalla para que nos conceda los permisos necesarios.
+
+--Hemos creado el condicional para en función de tener los permisos nos lleve a una página o nos lleve a otra.
 
 
+-Permisos de ubicación - parte 1
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323150#overview)
+
+--Debemos tener los permisos en nuestra aplicación o cuando estemos en modo de producción porque si no, no vamos a poder tener ciertas funciones en producción en la aplicación.
+
+--En este caso vamos a tener el de interner y de acceso a la localización. Aquí tenemos los permisos que hemos usado en la aplicación.
+
+`  <uses-permission android:name="android.permission.INTERNET" />`
+  `<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />`
+  `<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />`
+
+**--TIP--** Aquí tenemos el enlace para acceder a los permisos que tenemos disponibles para usar en nuestra aplicación gracias al paquete permission_handler.
+
+[link](https://github.com/Baseflow/flutter-permission-handler/blob/master/permission_handler/example/android/app/src/main/AndroidManifest.xml)
+
+--TEnemos que tener cuidado con los permisos en iOS, y tenemos que eliminar los permisos que no estamos usando, ya que en caso de tener permisos que no estamos usando en nuestra aplicación en iOS, esto puede suponer un motivo para que nuestra aplicación no sea admitida en el apple store.
+
+--También debemos tener en cuenta los ajustes que tenemos que realizar en el Podfile, tener todo en orden es importante para evitar que el app store no publica nuestra aplicación por ciertos errores en la creación de esta.
+
+-Permisos de ubicación - parte 2
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323152#overview)
 
 
+--Aquí hemos creado una función que va a tener los diferentes caso que tenemos en función del tipo de permisos que se nos ha concedido.
+
+--Aquí también hemos implementado with WidgetsBindingObserver. Después de esto vamos a override el método didChangeAppLifecycleState.
+
+--Esto lo estamos usando para que nos imprima el estado de nuestra aplicación en cada momento, así sabremos cómo está nuestra aplicación. Cuando tenemos acceso al estado de nuestra aplicación, vamos a realizar un if para comprobar y en función de cómo esté la aplicación vamos a realizar una acción u otra.
+
+--También hemos creado métodos para que nos lleven a disintas pantallas de nuestra aplicación.
 
 
+-Permisos de ubicación parte - 3
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323154#overview)
+
+--Debemos tener cuidado, aquí vamos a tener que correguir un error por el cual se está renderizando dos veces nuestro mensaje, para evitar esto vamos a crear un bool
 
 
+-Permisos de ubicación parte 4 - iOS
+--Aquí vamos a comprobar si esto funciona también en un dispositivo iOS
 
+--Aquí vamos a realizar una comprobación para saber si el sistema operativo es iOS. Para esto vamos a importar el paquete dart.io, pero solamente los Platform. Con esto podemos comprobar en que sistema operativo estamos trabajando para poder realizar comprobaciones en función de cada sistema operativo y realizar operaciones determinadas.
+
+
+--Definiendo la estructura del BLoC para nuestro HomePage
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21323162#overview)
 
 
 
