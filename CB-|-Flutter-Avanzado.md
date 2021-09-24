@@ -595,10 +595,17 @@ Todo el código y las anotaciones de esta parte, las tenemos que Código nativo.
 --Alternativas a GoogleMaps. Tenemos mapbox, heremaps. Estas son alternativas a usar la API de google places. Esta es mejor y con disponibilidad en más países pero el precio también es superior al de la competencia.
 
 
+-Mostrando los resultados de la búsqueda.
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21342872#overview)
 
 
+-Mostrando la dirección de un lugar en los resultados de búsqueda.
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21342880#overview)
 
+--Para poder realizar esto vamos a tener que usar Flutter-html para poder transforma la dirección que viene en HTML para poder mostrarla facilmente en Flutter. Para esto vamos a usar la librería Flutter HTML
 
+-SearchDelegate buildSuggestions.
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21343426#overview)
 
 
 
