@@ -607,10 +607,51 @@ Todo el código y las anotaciones de esta parte, las tenemos que Código nativo.
 -SearchDelegate buildSuggestions.
 [link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21343426#overview)
 
+-Dibujar el marcador del lugar seleccionado
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21343438#overview)
+
+-CustomPainter
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21343446#overview)
+
+--Para crear un CustomPainter tenemos que crear una clase que extienda de CustomaPainter. Fuerda de nuestra clase principal. Además debemos override 2 métodos, paint y shouldRepaint.
+
+--ShouldRepaint, es para saber si tenemos que redibujar nuestro painter o no. Paint es para definir el lienzo y el tamaño que queremos usar para este.
+
+--Después en nuestro statefull o statless widget que estemos usando, tenemos que pasar a nuestro Widget CustomPaint, en la propiedad painter, tenemos que pasar la clase que hemos creado extendiendo CustomPainter para que podamos mostrarla aquí.
+
+--Tras esto en nuestra clase MyCustomMarker tenemos que crear una instancia de Paint, esto va a ser el pincel que vamos a usar para pintar. Creamos la instancia y tenemos que asignar el color de este paint.
+
+--Tras esto tenemos que crear un Rect, vamos a definirlo usando Rect.fomLTWH, para pasar un valor que tome el máximo de ancho o alto posible, tenemos que usar size.width, o size.height.
+
+--Cuando queremos centar algo, en un Widget en donde trabajamos con altura y anchura, tenemos que hacer size.width o size.height/2, asi estaremos centrando esto en la mitad de su tamaño
+
+-CustomPatiner como un Marker
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21343452#overview)
+
+-Vicinity null
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21364606#overview)
+
+-Aquí tenemos que tener en cuenta que en algunas ocasiones vicinity va a ser null. Debemos manejar esto en nuestro código para evitar que tengamos errores en la ejecución de nuestra aplicación.
 
 
+### Clon tipo Uber
+
+-Aquí vamos a continuer con la creación del proyecto que habíamos empezado, vamos a continuar añadiendo funciones para poder crear un clon de uber.
 
 
+-Creando un marcador flotante
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21411846#overview)
+
+-Cambiando el texto del marcador flotante
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21412052#overview)
+
+-Confirmando el destino del viaje
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21412056#overview)
+
+-Probando API de Heremaps apra reverse geocode en Postman
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21412060#overview)
+
+--Esto lo que hace es que nos convierte una latitud y una longitud en una localización en el mapa.
 
 
 
