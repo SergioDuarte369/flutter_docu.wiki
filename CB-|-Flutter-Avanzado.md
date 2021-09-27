@@ -653,6 +653,190 @@ Todo el código y las anotaciones de esta parte, las tenemos que Código nativo.
 
 --Esto lo que hace es que nos convierte una latitud y una longitud en una localización en el mapa.
 
+-Botón y pantalla a dónde vas
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21412450#overview)
+
+
+-Campos de text para el origen y el destino
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21412462#overview)
+
+-Ubicación del usuario como el punto de origen por defecto
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21412468#overview)
+
+-Dio CancelToken
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21412512#overview)
+--Aquí hemos creado cancelToken para que cuando termine nuestras solicitudes a la API vuelva a nulo, o cuando tengamos un internet lento o la API esté funcionando de forma lenta, vamos a usar este cancel() para cancelar la solicitud que estamos realizando a la API.
+
+-La clase Debounce
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21412516#overview)
+
+--Aquí vamos a usar esto para que cuando estemos realizando llamadas, estas nos ejecuten inmendiatamente hasta que el usuario ha escrito varios caracteres y cuando esté haya terminado de escribir realizar la llamada, esto nos va a ayudar a ahorrar llamadas innecesarios, que en caso de APIs en producción, nos va a conllevar a un incremento en nuestros costes.
+
+--Aquí estamos creando una clase para ayudarnos a realizar las llamadas cada cierto tiempo para evitar realizar llamdas innecesarias a la API cuando el usuario todavía no ha terminado de escribir la búsqueda deseada.
+
+
+-StramSubscripton para escuchar las búsquedas exitosas.
+--Vamos a crear un StreamSubscription para escuchar las búsquedas exitosas que tengamso cuando realizamos nuestras llamadas.
+
+-Mostrando resultados de búsqueda
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21412618#overview)
+
+-Mostrando el historial
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21412624#overview)
+
+
+-HereMaps routing API
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21412990#overview)
+
+-Dibujando la ruta en el mapa
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21413018#overview)
+
+
+-Limpiando los campos de texto del origen y el destino
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21425242#overview)
+
+-Modificar origen y destino utilizando nuestros Markers
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21451350#overview)
+
+
+### Ubicación en segundo plano.
+--Aquí vamos amostrar la ubicación aunque la aplicación esté en segundo plano con la pantalla apagada o la aplicación minimizada.
+
+--Aquí vamos a trabajar con Platform Channels para poder realizar esto en nuestra aplicación.
+
+--Para esto vamos a crear un archivo socket_client.dart y vamos a crear un Singleton que nos va a ayudar a conectar con nuestro Socket que hemos creado en TypeScript.
+
+--Tras esto tenemos que usar el método connect para conectar con nuestro Socket que hemos creado. Para la conexión vamos a usar nuestra Url.
+
+--Despues dentro de este connect, tengo que escuchar los métodos que hemos creado en nuestro backend para poder escucharlos desde aquí
+
+--También tenemos que crear un método para desconectar, asi como otro para enviar la localización.
+
+--Aquí también tenemos en utils el método format para formatear el formato para mostrar la latitud y la longitud de nuestra ubicación.
+
+
+-Creando el PlatformChannel en Dart (Cliente)
+[link](https://developer.android.com/about/versions/oreo/background-location-limits)
+
+**--DOCUMENTACION--**
+[link](https://developer.android.com/about/versions/oreo/background-location-limits)
+
+
+--Usando Foregroud service para mostrar que estamos ejecutando algo y seguir mostrándolo.
+
+--Vamos a crear lo necesario en el cliente en native/background_location.dart
+
+--Aquí también vamos a crear un Singleton para nuestro  BackgroundLocation.
+
+--Tenemos que crear aquí un método start para poder empezar a rastrear la localización 
+
+-Foreground Service Android
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21487270#overview)
+
+
+[link](https://developer.android.com/training/notify-user/channels)
+
+--Aqui vamos a crear la forma de poder ejecutar nuestra aplicación en segundo plano. La implementación en Android la vamos a realizar usando Java como lenguaje.
+
+--En Android vamos a tener que crear todo lo necesario para poder trabajar con Platform Channels, así como tener todas las funcionalidades que deseamos en Android. Estas las hemos creado en el folder Android en app/src/main/hava/MainActivity y en BackgroundLocationService.
+
+--Hemos creado el archivo BackgroundLocationService para manejar todo el servicio que se va a encargar de manejar nuestra localización en segundo plano.
+
+--Cuando creamos un servicio, tenemos que ir a AndroidManifest y declarara el service allí. También debemos añadir todos los permisos que necesitamos para manejar nuestro service.
+
+--Los service tienen un ciclo de vida. Para más información tenemos que ir a la documentación y explorarla.
+
+
+-Background Location en iOS
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21487272#overview)
+
+-Event Channel iOS
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/21487280#overview)
+
+
+
+### Animaciones en Flutter
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/16984756#overview)
+
+
+-Creando una animación básica.
+
+--PAra poder trabajar con animaciones en Flutter tenemos que crear una instancia de AnimationController. Después en initState tenemos que definir los valores de nuestro animationController.
+
+--Después para poder usar vsync, tenemos que extender en nuestra clase with TickerProviderStateMixin para poder usar la propiedad vsync en nuestra animación. En caso de no extender de este mixin no podemos trabajar con vsync en nuestra aplicación.
+
+--Después como vamos a animar nuestro contador, vamos  a declarar la varible de tipo Animation<double>, para que pueda manejar números para el counter sobre el que estamos ralizando una animación. 
+
+--Sobre este counter vamos a crear un Tween. Este tween tenemos que llamar a un animationController que tenemos que crear para poder llamarlo en este caso.
+
+--Tenemos que añadir listener a este counter para estar escuchando los cambios cada vez que cambie el valor.
+
+-Comprobando el estado de la animación
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/16984762#overview)
+
+
+--También vamos a crear un Animation para el color, para que cambie el color cuando estamos realizando la animación.
+
+
+-Tween sequences
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/16984768#overview)
+
+--Aquí vamos a trabajar con un TweensequenceItem, este nos permite poder pasar más de un TweenSequenceItem para poder mostrar varios colores en nuestra secuencia de nuestra aplicación.
+
+--En nuestros tweenSequences tenemos que definir el peso que va a tener cada uno de los tweens dentro de nuestra secuencia.
+
+-Cambiando las propiedades de una animación
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/16984780#overview)
+
+--La duración de la animación la tenemos dentro del AnimationController en Duration.
+
+-Animaciones con AnimatedWidget
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/16984788#overview)
+
+--Aquí vamos a crear un Texto animado para esto vamos a extender de la clase AnimatedWidget
+
+-Animaciones con Transform.translate
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/16984794#overview)
+
+--Aquí vamos a realizar una animación para mover un cuadrado que tenemos en nuestra aplicación. Esta animación se conoce como translate. Transform.translate
+
+-Animaciones con Transform.scale.
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/16984808#overview)
+
+--Aquí vamos a realizar una animación de escalado, para escalar el tamaño del cuadrado que tenemos en nuestra pantalla.
+
+-Animaciones con Transform.rotate
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/16984822#overview)
+
+-Menú semicircular
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/16984918#overview)
+
+### WebRTC con Flutter parte1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
