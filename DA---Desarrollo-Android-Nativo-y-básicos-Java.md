@@ -135,5 +135,122 @@ String tablero [][] = new String[8][8];
 
 --Cuando estamos creando elementos en nuestra parte lógica, necesitamos un context, ya que necesita saber donde vamos a renderizar ese Toast, ese elemento. 
 
---Cuando usamos this, para el activity, usamos this, para saber desde donde tenemos que renderizarlo.
+--Cuando usamos this, para el activity, usamos this, para saber desde donde tenemos que renderizarlo. Podemos usar this, en un activity para referirnos al context de dicho activity.
+
+
+--Los lifecycles dentro de nuestra aplicación. Dentro de nuestras apps vamos a tener.
+
+-En una aplicación Android vamos a tener onCreate, después tenemos onStart, tras esto podemo ir a onResume o onRestart, después a onPause o onStopped. Finalmente cuando se destruye nuestra aplicación vamos pasamos a onDestroy.
+
+--Todos los activities van a tener estos ciclos de vida.
+
+--Aquí vamos a realizar un ejemplo para mostrar el funcionamiento de los ciclos de vida, lanzando Toast en nuestra pantalla para que podamos ver en que momento se lanza cada uno.
+
+
+--Cuando la palicación está en started (es visible), cuando está resumed (tambien es visible), cuando está paused (parcialmente visible), cuando está stopped (está oculta). Cuando hacemos onDestroy, se destruye la aplicación por lo que ya no tendremos aplicación.
+
+**--TIP--**
+Aquí vamos a usar this, para llamar al context o al activity desde dentro de un activity. Esto va a ser necesario en diversos métodos.
+
+
+
+-Librerías de terceros mediante Gradle
+--Ahora vamos a ver cómo importar las librerías de terceros en nuestra aplicación mediante gradle.
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5964908#overview)
+
+
+-Recursos externos para Temas Material Design e iconos.
+
+[Material Paletter icons](https://www.materialpalette.com/icons)
+
+[Material design icons](https://materialdesignicons.com/)
+
+[icon monster](https://iconmonstr.com/)
+
+[icons8](https://icons8.com/icons/android)
+
+[flaticons](https://www.flaticon.com/)
+
+[Material colors](http://materialcolors.com/)
+
+[Material Palette](https://www.materialpalette.com/)
+
+
+### Diseñando en Android
+
+-Elementos de la UI
+
+-Propiedades de elementos de la UI
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5945070#overview)
+
+
+_**Cómo implementar funcionalidad a la UI - 3 Formas**_
+
+-Añadir Funcionalidad a elementos UI - 1
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5945072#overview)
+
+--Aquí vamos a crear métodos y los vamos a llamar desde nuestro activity.xml
+
+--Estos métodos deben ser públicos, así como van a requrir un View como parámetro del método, para poder ser mostrados.
+
+--Cómo va a saber nuestro método en qué vista tiene que renderizarlo. Esto es debido a que tenemos el método setContentview(R.layout.activity_main). Gracias a esto podemos mandar las funciones y que sepa dónde tiene que pasarlas a pesar de tener gran númeto de activities en nuestra aplicación.
+
+--Cada activity tiene un contect, van de la mano en las aplicaciones Android, esto nos va a ayudar para poder referenciar los métodos y funciones en nuestras aplicaciones, así como para ayudarnos en dónde queremos mostrar nuestros métodos.
+
+--Para hacer referencia a un context en un activity, haremos MainActivity.this, para haer referencia a este. En caso de estar en otro activity, haremos lo mismo, usamos el nombre del activity.this.
+
+--Tenemos que crear un toast, tenemos que tener en cuenta que al final de este toast, tenemos que usar.show(), para poder enseñar este método.
+
+--Los Toast, es un método que se suele usar para mostrar mensajes en nuestras aplicaciones de forma 
+sencilla.
+
+
+-Añadir funcionalidad a elemento UI - parte 2
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5945128#overview)
+
+--Ahora vamos a crear el onClick para poder trabajar con este desde el código para poder hacer el onClick desde nuestro código en Java en lugar de crear esto desde nuestro xml.
+
+--Esto lo vamos a realizar creando una variable Button en nuestro código Java, tras esto tenemos que buscar el id de nuestro botón desde nuestro Java. Para esto vamos a usar findViewById(R.id.button). Esto significa que tenemos que hacer referencia a R.id.nombreIdButton.
+
+--Debemos tener en cuenta que findViewById, este hereda de View, por lo que debemos tenerlo en cuenta para evitar tener errores en nuestra aplicación.
+
+--Tras esto asignamos nuestra variable button a findViewByID, para que lo tengamos en esta variable. Debemos realizar un casting a findViewById para que este se comporte como un Button. Esto lo realizamos de la siguiente forma `btn = (Button) findViewById(R.id.buttonMain);`
+
+--Tras esto tenemos que realizar btn.setOnClickListener, en esta método tenemos que sobreescribir el onClick. Ahora dentro de este onClick podemos crear lo que queramos que se muestre cuando toquemos el botón, esto podría ser, mostrar un Toast cuando tocamos en el botón.
+
+**--IMPORTANTE--** Es recomendable crear las funciones desde nuestro código Java en lugar de crearlo desde el xml, esto podría crear errores en nuestra aplicación.
+
+
+-Añadir funcionalidad a elementos UI - 3
+--Aquí vamos a mostrar otra forma para poder mostrar el onClick cuando toquemos en un botón en nuestra aplicación.
+
+**--TIP--** --Debemos buscar la mejor forma de crear nuestro código en nuestra aplicación. Crear los métodos en nuestro xml (interfaz) no es una buena práctica ya que esto va a provocar que mezclemos la lógica con la interfaz y esto no es recomendable.
+
+--La tercera forma para implementar nuestro botón, va a ser de la siguiente forma. Vamos a realizar una implmentación en nuestra clase, para esto hacemos implements View.OnClickListener, tras esto vamos a tener un error, y nos va a pedir que realicemos la sobreescritura del método onClick en nuestra clase, dentro de esta vamos a crear la lógica del método.
+
+--Ventajas de esta forma, nos ayuda a tener el código más limpio.
+
+--Desventajas, en caso de tener que volver a implementar otro onclick, nos vamos a poder crear otro onClick en nuestro archivo. 
+
+--Debemos tener en cuenta que cuando hagamos esto, sólo podemos tener un evento del que estemos implementando. 
+
+
+-Intent Explícito con datos
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5945078#overview)
+
+--Ahora vamos a crear otro activity, pasaremos datos desde nuestro mainActivity al otro, el segundo será el encargado de mostrar los datos.
+
+--Vamos a trabajar con un botón, queremos que cuando toquemos en onClick, esto nos envíe un String a nuestro segundo activity.
+
+--Para crear un nuevo activity, tenemos que hacer click derecho/new/acitivity --> aquí vamos a tener que seleccionar el tipo de activity que queremos en nuestra aplicación.
+
+
+
+
+
+
+
+
+
+
 
