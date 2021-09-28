@@ -814,39 +814,136 @@ Todo el código y las anotaciones de esta parte, las tenemos que Código nativo.
 ### WebRTC con Flutter parte1
 
 
+### WebRTC con Flutter parte2
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/17250748#overview)
 
 
+### Creando Paquetes y Plugins instalables
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/17512656#overview)
+
+-Probando nuestro package en una app
+
+-Instalando nuestro package con git
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/17512686#overview)
+
+-Publicando en pub.dev
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/17512696#overview)
 
 
+-Creando un plugin
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/17561120#overview)
+
+--Cuando creamos un plugin, este va a contener código nativo.
+
+-Migrando nuestro platform channel iOS a un plugin
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/17561296#overview)
 
 
+-Migrando nuestro Platform channel Android a un plugin
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/17561470#overview)
 
 
+### Flavors en Flutter
+[link](https://www.udemy.com/course/flutter-avanzado/learn/lecture/17738864#overview)
 
+--Aquí vamos a usar Flavors para poder tener una app gratuíta y otra de pago usando el mismo código para ambas pero usando flavors para crear la restricción, además de mostrar alguna característica distinta cuando hagamos esto.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+--Aquí vamos a crear que la versión gratis va a tener unos colores y consumir una API diferente que la versión de pago.
 
 
 
 
 ## Flutter Avanzado - Continuación 
 [link](https://www.udemy.com/course/draft/2991968/learn/lecture/19111742?start=0#overview)
+
+
+### Pantalla de Login y diseños responsive
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/19303386#overview)
+
+
+### Facebook y Google login con Firebase
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/19303386#overview)
+
+
+### Inicio de sesión vía email y contraseña con firebase
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/19316426#overview)
+
+
+### Slivers
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/20061880#overview)
+
+
+### Clippers
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/19484998#overview)
+
+
+### Bases de datos NoSQL (Sembast)
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/20061924#overview)
+
+### Deezer API
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/20062036#overview)
+
+
+### Music Player
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/20062036#overview)
+
+### Creando el backend para procesar pagos con stripe
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/20058192#overview)
+
+
+-Creando un payment intent
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/20058192#overview)
+
+-Middleware de autenticación
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/20058198#overview)
+
+
+-Obteniendo un idToken para probar el middleware
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/20058204#overview)
+
+
+-Deploy de la api
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/20058212#overview)
+
+### Pagos con Stripe en Flutter
+
+-Creando la pantalla para ingresar la tarjeta
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/20084396#overview)
+
+
+-Validando la tarjeta
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/20084400#overview)
+
+--Aquí vamos a validar el número de la tarjeta, fecha expiraciónn y el CVV
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/20084400#overview)
+
+-Consumiendo la ruta /create-payment-intent
+[documentación API](https://documenter.getpostman.com/view/3918508/SztA7UdX)
+
+-Creando el platform channel en dart
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/20084718#overview)
+
+--Podemos usar stripe-payment. Pero debemos comprobar el estado de este paquete ya que antes no podia realizar la doble comprobación o 3d secure. Además de no soportar las últimas características de Stripe.
+
+--Para evitar estos errores vamos a crear Platform Channels para trabajar con Android e iOS nativo para poder realizar esto correctamente.
+
+--Para poder usar estos SDKs nativos vamos a usar platform Channels.
+
+
+-Inicializando el sdk de Stripe en iOS con Android Java
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/20085088#overview)
+
+-Inicializando el sdk de stripe en iOS
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/20085092#overview)
+
+
+-Aceptar pagos Android Java
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/20103372#overview)
+
+-Probando pagos desde Flutter con Android
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/20103644#overview)
+
+-Comprobando el estado de un pago
+[link](https://www.udemy.com/course/draft/2991968/learn/lecture/20128180#overview)
+
+
