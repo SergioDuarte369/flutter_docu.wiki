@@ -235,7 +235,9 @@ sencilla.
 --Debemos tener en cuenta que cuando hagamos esto, sólo podemos tener un evento del que estemos implementando. 
 
 
--Intent Explícito con datos
+-**Intent Explícito con datos**(IMPORTANTE)
+--En estos tenemos que decir desde dónde hasta dónde nos lleva nuestro intent.
+
 [link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5945078#overview)
 
 --Ahora vamos a crear otro activity, pasaremos datos desde nuestro mainActivity al otro, el segundo será el encargado de mostrar los datos.
@@ -244,13 +246,144 @@ sencilla.
 
 --Para crear un nuevo activity, tenemos que hacer click derecho/new/acitivity --> aquí vamos a tener que seleccionar el tipo de activity que queremos en nuestra aplicación.
 
+--Cómo vamos a acceder de una ativity a otro. Tenemos que crear un Intent, este es el encargado de realizar esto en Android.
+
+--Para enviar desde un activity, tengo que realizar lo siguiente. Creo el intent, tengo que dar la clase en la que estoy y  a la que voy. Tras esto tengo que añadir putExtra de lo que voy a mandar con nuestro intent, finalmente tengo que hacer startActivity. Esto es lo que realizo desde la clase que quiero enviar. 
+
+`       Intent intent = new Intent(MainActivity.this, SecondActivity.class);`
+               `intent.putExtra("Testing", GREETER);`
+               `startActivity(intent);`
+
+
+--Ahora tenemos que trabajar desde la clase a la que estoy enviando el contenido. Desde esta vamos a crear un textView, tendremos que recibir el contenido que estamos enviando desde nuestro mainActivity.
+
+--Para esto tenemos que crear una variable donde vamos a almacenar nuestra variables, tras esto asignamos nuestra variable a un findViewById, y tenemos que hacer referencia a nuestro textView. 
+
+--Tras esto tenemos que conseguir la información que hemos enviado desde la otra clase para poder mostrarla aquí.
+
+--Para mostrarla hacemos lo siguiente:
+Bundle bundle = getIntent().getExtras();
+
+--Tenemos que realizar la comprobación para saber que no sea null, dentro de esta comprobación hacemos que `textView.setText(greeter);`
+
+--Aquí hemos usado nuestra variable greeter que ha venido como extra en nuestro bundle, para mostrarla en en nuestro textView.
+
+--Aquí vamos a mostrar el código que hemos usado en el activity en donde hemos recibido los datos.
+
+` textView = (TextView) findViewById(R.id.textViewMain);`
+        `Bundle bundle = getIntent().getExtras();`
+`String greeter = bundle.getString("Testing");`
+`textView.setText(greeter);`
+
+
+--Hemos manejado esto dentro de un if, para que en caso de ser null el valor no tengamos errores en nuestra aplicación.
 
 
 
+-**Intent implícito** (Importante)
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5945080#overview)
+
+--Aquí vamos a usar un intent implícito para realizar llamadas desde nuestro código. 
+
+--Aquí cuando estamos usando ImageButton, tenemos que especificar la ruta para los iconos que estamos usando. Para esto usamos `android:src="@android:drawable/ic_menu_call"`
+
+--En caso de no querer tener el fondo del icono, hacemos lo siguiente.
+
+`android:backgroud="@null" `o también podemos hacer
+`android:background:color/transparent`
+
+--De esta forma le estaremos quitando el fondo al icono.
+
+
+--Otra forma de asignar la imagen del fondo es la siguiente:
+`android:background="android:drawable/ic_menu_call"`
+
+
+--La última forma es más directa pero debemos tener en cuenta que es lo que queremos realizar, así como si queremos poder modificar el fondo de nuestra ImageButton o no.
+
+
+**--IMPORTANTE--**
+--En nuestros layouts, tenemos un elemento root o que es el layout padre, dentro de este podemos crear más Layout para crear diferentes alineaciones y layouts dentro unos de otros. NO podemos dejar un elemento fuera del root layout.
+
+--Esto lo podemos usar para dar un padding a unos elementos y otro padding a otros, debemos trabajar en esto con cuidado, para poder tener el padding que deseamos en cada uno de nuestro elementos.
 
 
 
+--Tras esto para capturar nuestros elementos desde el código, tenemos que crear una variable para cada uno de estos, teniendo en cuenta del tipo que son. Tras esto tenemos que instanciarlos, asignándolos a `findViewById(R.layout.idName);`
+
+
+--Así hemos creado las variables:
+
+`    private EditText editTextPhone;`
+    `private EditText editTextWeb;`
+    `private ImageButton imgBtnPhone;`
+    `private ImageButton imgBtnWeb;`
+    `private ImageButton imgBtnCamera;`
+
+--El segundo paso es asignarlas para a findViewBiId(R.layout.nombreVariable);
+
+--Así lo hemos realizado:
+
+`        editTextPhone = (EditText) findViewById(R.layout.editTextPhone);`
+        `editTextWeb = (EditText) findViewById(R.layout.editTextWeb);`
+        `imgBtnCamera = (ImageButton) findViewById(R.layout.ImageButtonPhone);`
+        `imgBtnWeb = (ImageButton) findViewById(R.layout.imgBtnWeb);`
+        `imgBtnCamera = (ImageButton) findViewById(R.layout.imgBtnCamera);`
+
+
+--Tras esto tenemos que crear que cuando toquemos en estos, se produzca algo, para esto vamos a crear el método setOnClickListener.
+
+-Intent implícito para teléfono - parte 1
+
+--Aquí vamos a mostrar cómo se mostraban los permisos anteriormente a la API 23 y cómo se realizan ahora. Anteriormente en el momento de instalar la aplicación directamente desde el play store, teníamos que conceder los permisos necesarios. Ahora tras esto, tras descargar la aplicación e ir a usarla, es cuando vamos a tener que conceder los permisos para la aplicación.
+
+--Cuando algún permiso es Granted, tendremos un 0, cuando es denegado, tendremos un 1.
+
+--Esto sería el permiso para poder hacer llamadas con el teléfono.
+ `  <uses-permission android:name="android.permission.CALL_PHONE" />`
+
+--Ahora dentro de las comprobaciones que tenemos que realizar tenemos que comprobar la versión que está usando nuestro sistema operativo, para en función de cual sea esta versión, hagamos una comprobación como se realizaba anteriormente o realizar como se hace ahora.
+
+
+--Aquí tenemos el código para realizar la comprobación del sistema operativo que tiene el dispositivo:
+`            @Override`
+            `public void onClick(View view) {`
+
+                `String phoneNumber = editTextPhone.getText().toString();`
+                `if(phoneNumber != null){`
+                   `/* Intent intentCall = new Intent(Intent.ACTION_CALL, Uri.parse("tel: " + phoneNumber));`
+                    `startActivity(intentCall);*/`
+
+                    `if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.M){`
+                        `NewerVersions();`
+                    `} else{`
+                        `OlderVersions(phoneNumber);`
+                    `}`
+                `}`
+            `}`
+
+
+--Tras esto se ejecutará el método para dispositivos más nuevos o los viejos para realizar la petición de los permisos necesarios de forma correcta para cada uno de estos.
+
+--Tenemos que sobreescribir el método onRequestPermissionsResult. En este método vamos a recibir varias parámetros, entro los que vamos a tener el requestCode, este requestCode, va a ser el código que nosotros le hemos proporcionado anteriomente cuando hemos creado requestPermissions(), dentro de esto hemos pasado el código y este es el que tenemos que pasar ahora cuando hemos override onRequestPermissionsresult, aquí vamos a rescatar este código para que la app sepa a que código de que permiso nos estamos refiriendo en este caso.
+
+
+-Intent Implícito teléfono - parte 2
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5945084#overview)
+
+--Aquí vamos a trabajar con las versiones anteriores para ver cómo ser comporta nuestro código
+
+
+--En caso de que tengamos que realizar varias peticiones para saber si tenemos los permisos, tenemos que crear el caso, tras esto tenemos que pasarlo en el swich, ahi vamos a realizar las comprobaciones para saber si todos los permisos están correctos.
+
+
+-Intent implicito teléfono. Mejorando UX
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5945088#overview)
 
 
 
+--vamos a realizar unas mejorar para que en caso de que ya hemos sido preguntados por los permisos, no se nos pregunte de nuevo para mejorar la experiencia de usuario.
 
+--Ahora vamos a crear un método para saber si se ha respondido o no y otro para comprobar cada uno de los permisos.
+
+--Aquí vamos a añadir flags a nuestros intent, aquí vamos a añadir varias flags. Esto se usa para 
