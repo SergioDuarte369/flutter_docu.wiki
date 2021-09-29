@@ -468,6 +468,111 @@ Bundle bundle = getIntent().getExtras();
 
 ### List View & Grid View
 
+-Simple List View
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5945146#overview)
+
+--Aquí vamos a usar un List View, vamos a empezar implementándolo de forma simple.
+
+--Un List View, es una lista de Views. Una lista de vistas que pueden ser desde una vista personalizada hasta un botón.  Por ejemplo el feed de twitter, las conversaciones de whatsapp, la agenda de contactos de nuestro teléfono.
+
+--Lo primero que tenemos que realizar es crear el elemento en nuestro layout, tras esto vamos nos vamos a nuestro activity en Java y tenemos que traer el elemento aquí con código para poder manipularlo.
+
+--Primero tenemos que crear una variable, después tenemos que asignar esta variable y usar findViewVyId, para poder acceder al elemento que queramos.
+
+--Tras esto vamos a llenar nuestra lista con los datos con los que queremos trabajar.
+
+--Para llenar esta lista podemos realizarlo de varias formas.
+
+--Esta sería una forma de crear la lista y llenarla con los valores del tipo que deseamos.
+
+ `       List<String> names = new ArrayList<String>();`
+        `names.add("Sergio");`
+        `names.add("Noelia");`
+        `names.add("Pepe");`
+        `names.add("Pepa");`
+
+--Así es más parecido a como se realiza en C++.
+
+`//        List<String> names2 = new ArrayList<String>(){{`
+`//            add("Sergio");`
+`//            add("Noelia");`
+`//            add("Pepe");`
+`//`
+`//        }};`
+
+
+--Cuando ya tenemos la lista de valores con la que vamos a trabajar, necesitamos un adapter, para ayudarnos a mostrar nuestros datos. Esto sería la forma que queremos usar para la renderización de nuestros datos. Para esto podemos crear nuestro layout personalizado o podemos usar algunos genéricos que tenemos en Android por defecto.
+
+--En caso de trabajar con un array<String>, tenemos un ArrayAdapter para poder convertir los datos para mostrarlos en el layout.
+
+--Un adapter es la forma visual en que mostramos nuestros datos.
+
+--Después para crear la unión entre nuestro adaptador y el listView, vamos a usar `listView.setAdapter(adapter);`
+
+
+--Normalmente no vamos a usar un adaptador por defecto, vamos a realizar ciertas modificaciones en este para que cumplan los objetivos que queremos mostrar en nuestra aplicación.
+
+
+-Simple ListView - Click
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5945148#overview)
+
+
+--Ahora vamos a crear la funcionlidad para cuando toquemos en cada uno de los elementos de la lista para poder realizar un evento en estos.
+
+--Para poder acceder a cada elemento de nuestro ListView, tenemos que crear un setOnOtemClickListener, dentro de este para acceder a cada una de las posiciones de nuestro array, tenemos que hacer `names.get(position)`
+
+--Cuando hacemos names.get(position), aquí lo que estamos haciendo es que estamos accediendo a nuestro array y dentro de este usamos get para acceder a la posición. Tras esto para acceder a la posición tenemos que usar el nombre que hemos dado a la variables para la posición cuando hemos crear nuestro onItemClick. Así estaremos accediendo a la posición de cada uno de los elementos que queremos mostrar.
+
+
+-ListView personalizado básico - layout
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5945150#overview)
+
+--Ahora vamos a ver cómo poder crear un layout con mayor personaslización.
+
+
+**--TIP--**
+--Aquí hemos usado una orientación  con LinearLayout, esto podemos configurarlo para que sea de tipo horizontal o vertical, esto nos va a ayudar a mostrar nuestros elementos unos detrás de otro, usando la alineación que nosotros le hemos dado, puede ser vertical y horizontal.
+
+--Para poder centrar nuestra imagen, podemos usar layout_gravity, en este podemos realizar la orientación vertical y horizontal.
+
+--Para dar un margen, vamos a usar layout_margin.
+
+-ListView personalizado básico - adaptador
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5945152#overview)
+
+--Ahora tenemos que crear el adaptador personalizado para poder mostrar el layout personalizado que hemos creado.
+
+--Para esto vamos a crear una clase que va a heredar de BaseAdapter, que es una clase abstracta, por lo que tenemos que realizar override para implementar estos métodos abstractos en nuestra aplicación.
+
+--Si creamos esta clase en nuestro main, fuera de este, vamos a tener errores, por lo que vamos a tener que moverla a un archivo independiente para evitar estos errores.
+
+--Dentro de esta clase vamos a crear las propiedades necesarios, en esta caso hemos creado context, layout y una lista<String> names.
+
+--También hemos tenido que crear un constructor para este, con todas las propiedades de la clase.
+
+--En el override que hemos hecho, los métodos getitem y getitemId no vamos a usarlos mucho, por lo que no merecen mucho la pena realizar su implementación, debido a su excaso uso.
+
+--El método más importante va a ser getView, esto va  ser la vista que se va a transformar.
+
+--En este método vamos a tener una vista, para esto vamos a tener que crear un view y vamos a tener que pasarle converView.
+
+
+-ViewHoldder patter en Adapter
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5945154#overview)
+
+--Vamos a ver cómo mejorar el rendimiento de nuestra aplicación cuando estamos usando ListViews.
+
+--Ahora vamos a implementar el patrón View Holder, este nos permite aumentar el rendimiento de nuestra aplicación, ya que no va a tener que realizar la llamada a findViewById, ya que esto provoca el consumo de gran cantidad de recursos. Cuando hemos aplicado el patrón View Holder, esto nos ayuda a que cuando queremos volver a elementos que ya hemos mostrado en algún momento va a mostrarlo de allí, por lo que no está cargando todo el tiempo. 
+
+--Esto va a mejorar el rendimiento de nuestra aplicación cuando estamos trabajando con gran cantidad de datos en nuestras listas.
+
+
+-GridView
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5945156#overview)
+
+--Aquí vamos a crear listas de tipo grilla.
+
+
 
 
 
