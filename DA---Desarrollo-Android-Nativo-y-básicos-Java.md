@@ -387,3 +387,88 @@ Bundle bundle = getIntent().getExtras();
 --Ahora vamos a crear un método para saber si se ha respondido o no y otro para comprobar cada uno de los permisos.
 
 --Aquí vamos a añadir flags a nuestros intent, aquí vamos a añadir varias flags. Esto se usa para 
+
+
+--Los flags son usados para crear una nueva tarea, por ejemplo cuando estamos en Instagram y nos lleva a un navegador, en caso de tocar atrás salimos de esta. Para esto usamos los flags, tanto para crear una nueva tarea, como para cuando volvemos atrás que esta se excluya de las recientes para que no sea tomada en cuenta en nuestro historial. Esto se hace para prevenir que cuando volvamos a tocar atrás vuelva a la pantalla anterior que sería volver al navegador, para evitar esto, tenemos que usar los flags. 
+
+--Los flags también los vamos a usar para cuando estamos en el login, y tras esto tocamos en volver atrás o en un spashScreen, para evitar que en estos casos se pueda volver atrás, vamos a usar los flags.
+
+--Esto se va a guardar en los datos de nuestra aplicación, en donde vamos a guardar los permisos que tenemos en nuestra aplicación, así como los datos que tenemos en esta.
+
+
+
+-Intent implícito Web
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5945092#overview)
+
+--Aquí vamos a abrir un navegador web con la dirección web que escribamos en nuestro campo de texto que hemos creado.
+
+--Para esto vamos a tener que crear un Intent. 
+
+--Aquí tenemos el código que hemos usado para crear nuestra intent para abrir una nueva ventana para poder entrar en internet
+
+`        imgBtnWeb.setOnClickListener(new View.OnClickListener() {`
+            `@Override`
+            `public void onClick(View view) {`
+                `String url = editTextWeb.getText().toString();`
+                `if(url != null && !url.isEmpty()){`
+                    `Intent intentWeb = new Intent();`
+                    `intentWeb.setAction(Intent.ACTION_VIEW);`
+                    `intentWeb.setData(Uri.parse("https://" + url));`
+                    `startActivity(intentWeb);`
+                `}`
+                
+            `}`
+        `});`
+
+
+
+-Intent Implicitos - Otros
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5945094#overview)
+
+--Para esto tenemos que crear lo necesario para nuestro intent y tras esto tenemos que ejecutar startActivity(nombreActivity);
+
+--Aquí también hemos realizado la llamada sin tener que pedir los permisos, la diferencia es que aquí te lleva al teclado con el número marcado y para poder llamar tienens que tocar en el botón de llamada. No es mucho más esfuerzo para los usuarios pero puede ayudar para poder crear las llamadas sin mucho esfuerzo en nuestra aplicación.
+
+
+-Intent implícito - Forzar pregunta.
+
+--Para poder mostrar nuestro dispositivo podemos usar aplicaciones como Mobizen o similares que nos ayudan a poder mostrar nuestro dispositivo en la pantalla de nuestro ordenador.
+
+
+-Intent Implicity - Camara
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5945102#overview)
+
+--Tenemos la ventaja de que para mostrar los diferentes clientes que tenemos por ejemplo para enviar texto plano. creamos un chooser, esto nos va a mostrar las diferentes opciones que tenemos para enviar este tipo de datos que queremos enviar. Tras seleccionar el que queremos, lo que hemos creado, en caso de haber creado algo, vamos a tenerlo allí. Como en el caso de haber creado destinatarios y más.
+
+
+-Icono, Nombre App y Up Button
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5945104#overview)
+
+
+--Para configurar imágenes desde Android Studio, tenemos que realizar lo siguiente.Vamos a File, new y tras esto image asset. Aquí podemos realizar la configuración para la imagen que vamos a usar.
+
+
+--Para cambiar el nombre de la aplicación, tenemos que ir a Strings.xml,  allí podemos modificar el nombre de nuestra aplicación.
+
+--Dentro de nuestro manifest, vamos a configurar para que cuando toquemos atrás en lugar de ir a otras páginas podamos regresar a la actividad que hemos configurado como nuestro parentActivityName.
+
+--También podemos pasar metadatos dentro de nuestras actividades para decir cuanl va a ser la actividad del padre.
+
+
+-Ejercicio:
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5944794#overview)
+
+--Aquí vamos a implementar una interfaz, para esto vamos a tener que realizar override de todos lo métodos de la interfaz para realizar nuestra propia implementación.
+
+--Después en nuestra interfaz tenemos que marcar el valor máximo y mínimo que podemos tener en nuestra seekBar.
+
+
+--Cuando tenemos varios radioButton, y los ponemos dentro de un RadioGroup, esto nos va a ayudar a que en caso de tener uno marcado, el otro no se va a marcar.
+
+
+### List View & Grid View
+
+
+
+
+
