@@ -573,7 +573,114 @@ Bundle bundle = getIntent().getExtras();
 --Aquí vamos a crear listas de tipo grilla.
 
 
+--En nuestro Android Manifest, tenemos un intent-filter que nos ayuda a decir cual es nuestro activity principal en nuestra aplicación. Nosotros podmeos modificar para cambiar la actividad principal que quremos mostrar en nuestra aplicación.
 
 
+-Botón option Menu
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5945158#overview)
 
+--Esto nos sirve para añadir nuevos valores a nuestro ListView o a nuestro GridViews.
+
+
+--Tenemos que sobreescribir varios método onCreateOptionsMenu y onOptionsItemSelected.
+
+
+-Context Menu
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5945160#overview)
+
+--Aqui también tenemos que override dos métodos. 
+
+onCreateContextMenu y onContextItemSelected 
+
+
+### Card View & Recicler View
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5948844#overview)
+
+
+--Este es un widget que  extiende de ListView, este es una versión más flexible y avanzada de este. Este tiene un elemento, el layoutManager, puede ser de 3 tipos:
+-LinearLayoutManager
+-GridLayoutManager
+-StaggeredLayoutManeger
+
+
+--ReciclerView nos obliga a tener que implementar el patrón View Holder.
+
+--En nuestro Graddle, vamos a añadir algunas dependencias, para poder trabajar con estas en nuestro proyecto.
+
+--Para esto tengo que crear una clase, en este caso llamada MyAdapter, la cual va a extender de `RecyclerView.Adapter<MyAdapter.ViewHolder>`
+
+
+-Recycler View - Adapter - 2
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5948846#overview)
+
+
+-Recycler view - Adapter - parte 3
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5948848#overview)
+
+[Documentation](https://developer.android.com/guide/topics/ui/layout/recyclerview?hl=es-419)
+
+
+-Recycler view  - Añadir y Borrar
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5948850#overview)
+
+
+-recycler view - List y Grid
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5948852#overview)
+
+-CardView 
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5948854#overview)
+
+
+[Documetación CardView](https://developer.android.com/guide/topics/ui/layout/cardview?hl=es-419)
+
+-CardView Ripple
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5948856#overview)
+
+
+-Recycler view + CardView 1
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5948858#overview)
+
+--Cuando usamos un CardView en nuestros layout, este hace de layout, por lo que podemos prescindir de el Layout que estemos usando en nuestra layout, en caso de tener un layout.
+
+
+--Aquí vamos a usar una librería para poder trabajar con las imágenes, ya que si queremos implementarlo sin ninguna librería, va a ser complejo realizarlo. Esta librería se llama Picasso.
+
+--Aquí vamos a realizar una implementación básica de este para poder manejar las imágenes con mayor facilidad.
+
+
+### Persistencia de datos
+
+-SqLite - Ejemplo
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5961580#announcements)
+
+-RealM - Ejemplo
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5961584#announcements)
+
+
+-RealM - Leer ficher db **--IMPORTANTE--**
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5961586#announcements)
+
+
+-RealM - Crear modelos
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5961588#announcements)
+
+
+--Para instalar RealM, tenemos que ir a nuestro Gradle, tenemos que añadir varias líneas para la instalación en los dos Gradle de nuestro project y del module app, para poder tener RealM en nuestra aplicación.
+
+
+### Shared preferences
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6142876#announcements)
+
+--Vamos a usarlas para almacenar ciertos valores en algunos caso de nuestra aplicación, esta será usada por ejemplo cuando queremos guardar un token o algún dato de menor importancia dentro de nuestra aplicación.
+
+
+-Conceptos
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6142892#announcements)
+
+
+-Añadiendo valores a Shared Preferences
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6143114#announcements)
+
+-Cerrar sesión, borrar y leer Shared preferences 
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6143268#announcements)
 
