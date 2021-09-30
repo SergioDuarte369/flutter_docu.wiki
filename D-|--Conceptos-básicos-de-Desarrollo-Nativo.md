@@ -358,17 +358,3 @@ Geolocation.instance.init()
 --Aquí hemos creado Platform Channels y Event Channels para poder enviar y estar recibiendo datos de forma repetitiva.
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
