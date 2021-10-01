@@ -96,5 +96,43 @@ Recursos
 --Esquema del contenido del curso.
 [link](https://academy.binance.com/es/articles/history-of-cryptography)
 
+--Repositories
+[Repositories](https://github.com/TheWCKD/Dart-from-Novice-To-Expert)
+
+
+-------------------------
+
+
+
+
+## Installing the Dart SDK
+--SDK: Doftware Development Kit, colleción de herramientas que facilitan la creacion de aplicaciones. Esto incluye compiladores, analizadores, debuggeadroes, librearías,etc...
+
+-Cuando instalamos Dart SDK, podemos usar la línea de comando, aplicaciones en el servidor y aplicaciones que no son de flutter.
+
+-A partir de Flutter 1.21, Flutter SDK incorpora Dart SDK. Por lo que teniendo una versión posterior a 1.21, vamos a tener Flutter y Dart en nuestro ordenador.
+
+--TIP-- Podemos usar Dartpad, para realizar pequeñas pruebas en dart o flutter sin tener que crear un proyecto.
+
+-Dart SDk está soportando en Windows, Linux, MacOS.
+
+
+--TIP--
+Debemos tener en cuenta que dart tiene canales de release:
+
+-Estable: para producción, cada 3 meses tenemos una nueva versión. Ej: 2.12.4 (Major, minor, patch) 
+
+-Beta: Preview releases, antes de tenerlos en beta, pero esto es recomendable sólo para testar, este suele actualizar cada mes. Ej: 2.13.0-211.6.beta (prerelease, prerelease patch)
+
+-Dev:  Aquí se suelen incluir los últimos cambios. Este canal suele actualizarse dos veces por semana. Ej 2.14.0-32.0.dev (prerelease, prerelease patch)
+
+En los canales Beta y Dev, tenemos la siguiente numeración para las versiones. 
+
+--Es recomendable usar siempre la última versión estable.
+
+
+-Installing the SDK, aquí vamos a realizar la instalación usando Chocolatey packet manager
+
+--Una de las ventajas de realizar las instalaciones con chocolatey, es que va a realizar las instalacios de las variables de forma automática, por lo que se facilita la instalación de cualquier paquete.
 
 
