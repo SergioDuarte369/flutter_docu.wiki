@@ -59,7 +59,7 @@ Si una variable de Dart is no nullable, esto será siempre así. La no nullabili
 
 --Cuando estamos desarrollando tenemos por lo menos dos fases en el desarrollo. 
 
--Fase de desarrollo:
+**-Fase de desarrollo:**
 --Que sea facil de testear, fácil de debuggear el código, métricas, ciclos rápidos de código, recompilación incremental. Para esto vamos a usar el JIT, para que sea más rápida la compilacion de nuestro código. JIT, se encarga de compilar el código que necesita cuando lo necesita. Por ejemplo tenemos una aplicacion con 10000 líneas de código, JIT sólo va a compilar las que necesita y no toda la aplicación, también cuando hemos corrido la aplicación una vez, la siguiente sólo las líneas que han cambiado en lugar de cambiar todas las líneas. Esto incluye incremental recompilación. JIT es el principal responsable de hot reload lo que nos permite compilar la aplicación más rápido para ver los cambios instantaneos.  Aunque esto nos ayuda, este (JIT), no es el mejor ni el más óptimo para compilar aplicaciones en fase de producción. 
 
 Esto es debido a lo siguiente:
@@ -68,10 +68,33 @@ Esto es debido a lo siguiente:
 --En la fase de producción, el usuario no le importan las características que JIT incluye, como la rapidez para testear, debuggear o hacer hot reload. Todo lo que importa es que la aplicación arranque y corra tan rápido como se pueda en el dispositivo.
 
 
--Fase de producción
+-**Fase de producción** 
+--En esta fase se usa Ahead of time Compiler. Este se encarga de compilar todo el código y lo hace antes de cada build de nuestra aplicación.
+
+-La aplicación debe arrancar rápido
+-La aplicación debe correr rápido
+-La app no necesita características extra para el debug de esta aplicación.
+-La app no necesita que se realicen Hot-reload.
+-La app debe compillar a código de máquina.
+
+
+-**Web Apps**
+--En el caso de las aplicaciones web, dart usa:
+
+**-Fase de desarrollo:**
+En esta fase usar **dartdevc**. Dart development Compiler
+
+**-Fase de producción:**
+Para la fase de producción usa, **dart2js**
 
 
 
+
+--------------------
+Recursos
+
+--Esquema del contenido del curso.
+[link](https://academy.binance.com/es/articles/history-of-cryptography)
 
 
 
