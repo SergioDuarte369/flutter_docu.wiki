@@ -136,3 +136,57 @@ En los canales Beta y Dev, tenemos la siguiente numeración para las versiones.
 --Una de las ventajas de realizar las instalaciones con chocolatey, es que va a realizar las instalacios de las variables de forma automática, por lo que se facilita la instalación de cualquier paquete.
 
 
+## The structure of a Dart Project
+
+--El mejor editor para trabajar con Dart, es vscode, gracias a la gran cantidad de extensiones que tiene que nos ayudan a poder trabajar con Dart de una forma sencilla.
+
+
+-Creación de proyectos:
+
+--Podemos crear los proyectos directamente desde la consola. También tenemos la opción de instalar la extensión de Dart en vscode, lo que nos va a ayudar a poder crear proyectos de forma fácil desde nuestro editor.
+
+--Cuando tenemos instalada esta extensión podemos crear facilmente un proyecto, desde vscode, esta extensión se va a encargar de correr los comandos necesarios pero sin que tengamos que escribir nosotros los comandos.
+
+--Podemos correr el proyecto desde la termianl o usando vscode para ayudarnos a correr el proyecto sin tener que escribir los comandos necesarios.
+
+
+--Aquí vamos a ver cómo pasar diferentes argumentos cuando estamos lanzando comando el flutter
+[36:00](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=2)
+
+-Debuggear una aplicación Dart.
+--Para esto podemos usar el debug que tenemos en vscode, usando f5, para debuggear neustra aplicación. Esta es la forma más sencilla para poder hacerlo. Para poder hacerlo de una forma más avanzada, vamos a hacer uso de las Dart Dev tools, con estas podemos realizar un debuggeo más avanzado. 
+[40:52 | Debuggeo Avanzado](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=2)
+
+--Aquí podemos ver el rendimiento, CPU, Memoria, Debugger, Nwtwork y otras métricas para poder debuggear nuestra aplicación.
+
+
+## Dart Components
+--Vamos a ver los componentes de dart, para ayudarnos e entender mejor en general Dart. Aquí vamos a ver la distribución que tenemos en nuestros proyectos en Dart.
+
+--.dart_tool, .packages, .pubspec.lock, pubspec.yaml: Están relacionados con los Dart Packages.
+--lib: Está relacionado con las librerías 
+--analysis_options.yaml: Dart Linting
+--test: Dart Testing
+--bin: CMD Apps (dart run)
+--.vscode: Vscode run configurations.
+--.gitignore, README.md: Git source control files
+
+
+-El primer componente que vamos a ver son los Dart Packages:
+
+--Dart Packages: Los proyectos de Dart, no existen, lo que llamamos proyectos o projects, en realidad es un package.
+
+--Para conseguir package para nuestra aplicación, tenemos la plataforma pub.dev. Aquí tenemos los paquetes necesarios para ayudarnos a realizar tareas de una forma más sencilla. Aquí podemos encontrar paquetes para realizar peticiones a una API, interactuar con una base de datos y realizar otras tareas.
+
+--Tenemos que diferenciar que los paquetes que se suben a pub.dev van a ser llamados Library Package. Los que no se van a subir a pub.dev son llamadas Application Package.
+
+--Podemos usar gran cantidad de librerías, gracias al package manager para dart y flutter, llamado pub.dev.
+
+--En el archivo pubscec.yaml, vamos a tener los paquetes que estamos usando en nuestra aplicación. Vamos a tener paquetes, o dependencias que va a ser usadas para el desarrollo o para producción. Es importante diferenciar esto.
+
+--package_config.json, aquí vamos a encontrar gran cantidad de información de los packages. también podemos ir a pubspec.lock. Aquí vamos a tener gran cantidad de información también sobre los paquetes que estamos usando.
+
+--En el package_config.json, si exploramos este archivo vamos a encontrar gran cantidad de información sobre nuestro proyecto.
+
+
+
