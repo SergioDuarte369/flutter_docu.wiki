@@ -174,7 +174,7 @@ En los canales Beta y Dev, tenemos la siguiente numeración para las versiones.
 
 -El primer componente que vamos a ver son los Dart Packages:
 
---Dart Packages: Los proyectos de Dart, no existen, lo que llamamos proyectos o projects, en realidad es un package.
+**--Dart Packages:** Los proyectos de Dart, no existen, lo que llamamos proyectos o projects, en realidad es un package.
 
 --Para conseguir package para nuestra aplicación, tenemos la plataforma pub.dev. Aquí tenemos los paquetes necesarios para ayudarnos a realizar tareas de una forma más sencilla. Aquí podemos encontrar paquetes para realizar peticiones a una API, interactuar con una base de datos y realizar otras tareas.
 
@@ -186,7 +186,353 @@ En los canales Beta y Dev, tenemos la siguiente numeración para las versiones.
 
 --package_config.json, aquí vamos a encontrar gran cantidad de información de los packages. también podemos ir a pubspec.lock. Aquí vamos a tener gran cantidad de información también sobre los paquetes que estamos usando.
 
---En el package_config.json, si exploramos este archivo vamos a encontrar gran cantidad de información sobre nuestro proyecto.
+--En el package_config.json, si exploramos este archivo vamos a encontrar gran cantidad de información sobre nuestro proyecto. En la parte inferior vamos a encontrar el nombre de nuestro proyecto entre otra información.
+
+**--IMPORTANTE--**
+_¿Cuál es la diferencia entre un paquete o una librería?._
+
+--Un package puede tener una o más librerías. Las librerías son la única parte que son accesibles para todos. Lo único que puedes acceder es a las librerías que están escritas en el **lib**. Esto es todo lo que podemos acceder cuando importamos un package.
+
+
+**-Dart Linting**
+--Este es el segundo componente. Para hacer linting, tenemos que crear una serie de lint_rules para definir las reglas que vamos a seguir para mostrar los errores en nuestro código.
+
+--En el archivo analysis_options.yml, aquí vamos a ver las lint_rules que tenemos incorporadas. Ahí vamos a ver las rules que vamos a tener. También podemos encontrar un package como pedantic, en este caso, tenemos que ir a dependencias. y dentro de este ir a lib, ahi vamos a ver todas las lint_rules que vamos poder importar de este paquete.
+
+--Aquí podemos usar very_good_analysis y pedantic como paquetes para poder usar las lint_rules dentro de nuestras aplicaciones para tener un conjunto de reglas para nuestro código. P
+
+
+**-Dart Tests**
+-Los tests son unos de los pilares en el desarrollo y mantenimiento de nuestro código, es recomendable hacer un test por cada una de las funciones que estamos agregando a nuestra aplicación.
+
+--En vscode tenemos un panel dedicado para correr los test, también podemos correr estos desde nuestra terminal usando comandos.
+
+
+## Dart running Workflow | JIT & AOT compilers
+
+Debemos tener en cuenta que tenemos las fase de desarrollo y la fase de producción en nuestras aplicaciones. Debemos partir de esta fase para saber qué vamos a necesitar y qué podemos esperar de Dart en cada una de estas fases.
+
+-Aquí esperamos que Dart sea (Fase de Desarrollo | JIT):
+(Enfocada a el desarrollador, la fase de desarrollo, proveyendo herramientas útiles para el desarrollo y el hot-reload)
+-Rápido y estable flujo de trabajo
+-Rápido analizando y reformateando
+-Rápida compilación y recompilación
+-Técnicas de optimización del código.
+-Herramientas de debuggeo intuitivas.
+
+--En esta fase es donde escribimos, corremos y debuggeamos nuestro código.
+
+
+-Fase de Producción:
+(Eliminando la herramientas del desarrollador, proveyendo arranque rápido y optimizando la aplicación | AOT)
+-Centrada en la experiencia del usuario
+-Arranque rápido
+-Utilidad, confiabilidad y estabilidad
+-Buena apariencia e interactividad
+-Testear la aplicación en un entorno real.
+
+
+--Los usuarios y desarrolladores quieren que la aplicación sea rápida y optimizada.
+
+
+**_-Cómo Dart corre una aplicación._**
+ 
+El Dart VM es una colleción de componentes que se est´n enfocados a ejecutar nuestro código dart  de forma nativa. Algunos de estos componentes destacados son:
+
+--El sistema Runtime
+--Los componentes de experiencia de desarrollo (Debugging y Hot Reload)
+--JIT & AOT compilation pipelines
+
+Dart VM es una máquina virtual ya que nos proporciona un ambiente para poder correr nuestras aplicaciones. El código dentro del Dart Vm está corriendo dentro dentro de unos isolates Dart Universe que tienen su propia memoria, conocida como Heap, su propio thread de control llamado el mutator thread y sus propios helper's thread. Heap es un collector de basura que se encarga reclamar la memoria que era usada, pero que ha dejado de ser usada. 
+
+Cada isolate tienen su propio Mutator Thread que ejecuta el código Dart de múltiples helper threads los cuales manejan tareas internas.
+
+_Cuál es el proceso para pasar del código fuente a nuestra aplicaciones finales_
+
+-Dart Vm puede ejecutar el código de 2 formas distintas:
+1-Puede pasar el código fuente usando JIT/AOT compiler
+2-De snapshots (JIT, AOT o del kernel)
+
+--La principal diferencia depende de cuando y cómo se convierte el código fuente a un código ejecutable.
+
+
+_-Qué pasa cuando corremos el código fuente usando el JIT Compiler._
+
+--Nuestro codigo fuente se pasa a un Kernel Binary (.dill), usando el paquete CFE (Commom front end). Cuando este .dill es pasado a nuestro Dart VM aquí este va ser parseado para crear varios objetos representatimos de las entidadesd del programa como clases, librerias. 
+
+
+**-INTERESANTE-**
+--En caso de que queramos ver cómo es el kernel binary, podemos ejecutar el siguiente comando para que convierta nuestro código que tenemos en Dart a .dill.
+
+`dart compile kernel {file-path}`
+
+--Esto se realiza de forma lazy, esto significa que primero pasa una información básica de cada una de estas entidades, cada entidad apunta al kernel binary, en caso de que sea necesario, just in time, en el momento que se tenga que usar (JIT). La información está completamente deserializado, esto permanece dentro de la memoria del vm's, es decir dentro de la memoria Heap. 
+
+--Aquí tenemos más info detallada de lo que ocurre durante este proceso
+[link | 1:04](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
+
+--Todo esto se realiza para poder generar código ejecutable rápido.
+
+_-Corriendo el código funente usando AOT Compiler_
+[link - 1:06](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
+
+--ESto empezó como una alternativa para las plataformas que no soportaban JIT
+
+
+-Corriendo el código Dart de un snapshot
+[link | 1:10](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
+
+--Un snapshot contienen un representación eficiente de todas las entidades que hay dentro del VM Heap. Esto es serializado en un binary, que puede ser deserializado.
+
+Tenemos 3 tipos de snapshot:
+--Jit-snapshot
+--AOT-snapshot
+--Kernel-snapshot
+
+--Aquí tenemos la explicación prolongada de esto
+[link | 1:12](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
+
+## Todo sobre los paquetes de Dart
+
+--Para añadir paquetes a nuestro proyecto tenemos que hacer dart pub add
+
+--El pubspec.yaml más simple contiene simplemente:
+-El nombre del proyecto
+-El environment del proyecto, que especifica la versión del SDK con la que vamos a trabajar
+
+-Debemos tener en cuenta los campos que podemos tener en nuestro pubspec.yaml
+
+--En esto podemos tener:
+
+--Para más info, ver el vídeo
+[link | 1:20](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
+
+-name: Aquí debemos tener el nombre del proyecto, en letras minúsculas, sin espacios y separado con barra baja.
+
+-version: Aquí vamos a tener la versión de nuestro package. Ej: 1.2.3 --> El primero el major, el segundo es el minor, el tercero es el patch, después de esto puede venir el prerelease.
+
+-descripcion: Contiene el pitch para nuestro paquete, tiene que ser en Inglés
+
+-homepage, repository, issue_tracker, documentation. --> Aquí vamos a tener las URLs para cada uno de estos, pero estos son opcionales.
+
+-executables: Aquí podemos tener más de un script ejecutable publicos. 
+
+-publish_to: El uso por defecto es para pub.dev. Debemos especificar none, para evitar que el paquete sea publicado.
+
+-environment: Es la versión sobre la que va a estar creada nuestra aplicación, estas versiones van evolucionando con el tiempo, esto va a ser un String.
+
+-dependencies: aQuí vamos a tener los packages de los que nuestro package(proyecto) va a depender de estos.
+
+--Cuando estemos creando proyectos, vamos a oir de:
+
+-Dependencias inmediatas. La diferencia entre estas y la transitivas. Es cuando nuestro paquete depende directamente de una dependencia.
+
+-Dependencias transitivas. Las diferencias transitivas, es cuando un paquete del que depende nuestra aplicación, depende de otros paquetes que no estamos usando directamente en nuestra aplicación.
+
+-Dependencias de desarrollo. La diferencia entre estas y las de desarrollo. Es que estas sólo van a ser usadas en el desarrollo de nuestra aplicación
+
+-Dependencias regulares o normales. Estas son las que van a ser usadas tanto en la fase de desarrollo como en la fase de producción de nuestra aplicación.
+
+
+**-TIP-**
+Cada depedencia tiene un rango de versiones que vamos a usar. Dart usa versionamiento semantico. 
+--Si sabemos que nuestro paquete funciona con una versión digamos de ^1.2.3, esto significa por regla general que va a funcionar con cualquier versión que no sea la versión anterior a la versión 2.0.0
+
+--Podemos expresar la versión de 2 formas:
+
+-Caret syntax: Ej ^1.2.3 | ^.1.2
+
+-Traditional syntax: Ej >= 1.2.4 < 2.0.0 | >=0.1.2 < 0.2.0
+
+--En ambos casos estamos expresando el mismo versionamiento pero usando diferentes formas de dar versión a nuestras dependencias.
+
+**-IMPORTANTE**
+-Se recomiendo usar Caret Syntax, excepto para la versión del SDK constraint, para esto debemos usar traditional syntax
+
+
+--Cuando descargamos nuestras versiones, el archivo pubspec.lock, va a tener las dependencias exactas, por esto debemos incluir este archivo en nuestro control de versiones(Github).
+
+
+-Las dependencias podemos tenerlas de más sitios que no sea pub.dev, podemos dependen de:
+
+-Hosted Packages, esto puede ser pub.dev, o puede ser cualquier otro servicio cualquier que sea un servido http que tenga la misma API de pub.dev
+
+-git packages: esto significa que podemos trabajar con las versiones que están el Github, podemos trabajar con un paquete que esté directamente en github. Para esto tenemos que realizar lo siguiente. Esto podemos hacerlo de la siguiente forma, incluso podemos depender de una determinada rama.
+
+`dependencies:`
+ `testing_package:`
+  `git:https://github.com/testing/testing_package.git`
+
+--En caso de que queramos hacer referencia a una rama en concreto:
+
+`dependencies:`
+ `testing_package:`
+  `git:https://github.com/testing/testing_package.git` 
+`     ref: master_dev`
+
+
+-Path packages: Podemos depender de local package. Cuando necesitamos aplicaciones grandes que dependen de gran cantidad de paquetes. Esta es la forma de trabajar con esto:
+
+--Debemos tener en cuenta que el path, va a empezar en la raiz de nuestro directorio de nuestros paquetes
+
+`dependencies:`
+ `package_a:`
+  `path:/packages/package_a`
+ `package_n:`
+   `path:/packages/package_b`
+  
+-SDK packages: Podemos depender de paquetes dentro de nuestro SDK. Esto se usa para cada SDK que usamos, actualmente sólo flutter es soportado para realizar esto. Así se veria esto:
+
+`dependencies:`
+ `flutter_driver:`
+  `sdk:flutter`
+  `version: ^0.0.1`
+
+
+-Dónde Pub guarda estos packages cuando los descargamos, esto se descarga en un system cache directory. Esto tiene una ruta específica, pero nosotros podemos modificar esta. Esta ruta es específica para cada plataforma, pero podemos cambiarla, cuando estos están en el sistema, esto va a reaizar un mapeo, para poder acceder a la ruta donde están almacenados cada uno de estos paquetes, aquí podemos ver el path donde se encuentran. Para esto tenemos que ir a nuestro package_config.json, el nombre de cada uno de los packages, y ver la rootUri.
+
+--Qué es lo que le toma a un directorio para convertirse en un paquete? Esto es tener un yaml file
+
+-Para poder incluir nuestras optiones de lint, tenemos que crear el archivo analysis_options.yaml, en aso de no tenerlo, ahí vamos a tener todas las reglas que queramos usar para nuestro linting rules
+
+--Usamos el comando `dart pub get ` para descargar estos packages a nuestra aplicación.
+
+--Para que otros packages puedan depender de nuestro proyecto aunque estos sean locales, tenemos que crear la carpeta lib, dentro de esta vamos a tener todas las funcionalidades de nuestra aplicación. Dentro de lib podmeos crear más carpetas y archivos tanto dentro como fuera de estas.
+
+--Aquí vamos a crear un package, calculator que va a incluir operaciones básicas. El cual después vamos a importarlo dentro de nuestra misma aplicación para tener acceso a estas
+
+--Para exportar nuestro archivos vamos a usar `export "path del archivo";`
+
+--Después para usar estas, tenemos que realizar la importación, en pubspec.yaml. usando:
+
+path: "path";
+
+--En este caso el path es el siguiente:
+`path: "packages/calculator`
+
+--Tras esto vamos a tener acceso a los métodos que he creado en el paquete calculator, en nuestra aplicación para poder hacer uso de estos.
+
+--Tras realizar la importación de estos, tenemos que importar estos, realizando un import "package:path";
+
+--Así podremos trabajar con los métodos que hemos creado para nuestro package.
+
+
+
+## Effective Dart Analysis Options
+-Vamos a ver ciertas opciones de linting, que nos ayuden a poder tener mejor orden y correción en nuestro código.
+
+**--IMPORTANTE--**
+--3 reglas que debemos tener en cuenta:
+-Ser organizado y consistente con nuestro código. Aquí debemos tener en cuenta cómo y cuándo formatear el código. Nombre de Funciones y Variables. Cuándo refactorizar, cómo estructurar los archivos y directorios. Esto está dentro de nuestra fase de desarrollo
+
+-Escribir código minimalista  y simple de entender. (Esto se refiere a escribir código más inteligente, simple para entender y que pueda darnos más rendimiento en nuestra aplicación). 
+
+
+-Siempre testear el código. Para aplicaciones muy pequeñas podmeos evitar realizar esta fase. En cambio en aplicaciones medianas a grandes, el proyecto debería tener siempre test para cada una de los features que estamos creando en nuestra aplicación.
+
+
+--Podemos buscar Dart effective, para poder encontrar una serie de reglas que podemos usar en nuestras aplicaciones para poder crear mejores aplicaciones. Esto es más como la biblia de Dart para escribir código eficiente.
+
+[link | Dart Effective](https://dart.dev/guides/language/effective-dart)
+
+-analysis_options.yaml
+--Vamos a desglosar los diferentes apartados que tenemos dentro de este archivo:
+
+-include: Aquí vamos a incluir la URL, de algún archivo en específico
+
+-analyzer: Entrada para customizar el static analyzer.
+
+-exclude: Entrada para excluir algunos archivos del static analysis.
+
+-strong-mode: Aquí dentro tenemos las opciones: implicit-casts/ implicit dynamic, para chequos más estrictos.
+
+-errors: aquí vamos a ignorar una serie de severidades de analizadores de errores
+
+-enable-experiments: Las entradas para ejemplos de features experimentales.
+
+-linter: aquí vamos a tener las rules:, dentro de estas vamos a tener el nombre de cada una de ellas acompañadas de un true/false.
+
+
+## Sound Null Safety:
+Vamos a explicar cómo se aplica Sound Null Safety en Dart.
+
+-La creación de Null Safety se realizó debido a que anteriormente se producían numerosos fallos cuando las aplicaciones estaban en produción. Arreglar el problema cuando estas aplicaciones están en produción puede llevar mucho tiempo y esto puede ser la destrucción total de la reputación de nuestra aplicación.
+
+Esto hace que ahora los errores se van a mostrar en tiempo de edición, cuando estamos trabajando escribiendo el código. No en el run time como se realizaba anteriormente, ya que esto puede ser demasiado tarde para nuestra aplicación.
+
+-Para evitar esto se introdució Sound Null Safety en nuestras aplicaciones.
+
+-Esto se ha traducido en que no tengamos valores null donde no queramos o experemos tenerlos. 
+
+-Con Sound Null Safety cuando decimos que un tipo no va a ser null, entonces eso no puede ser null. Esto también va a ayudarnos a tener binarios más pequeños y  ejecuciones más rápidas.
+
+-Null safety Changes:
+--Los tipos no pueden ser nulls, al menos que nosotros digamos que estos sí pueden ser null
+--Los errores de valores nulls en tiempo de ejecución, se han convertido en errores en tiempo de edición, lo que nos ayuda a poder ver estos errores y arreglarlos de una forma más rápida.
+-El objetivo de Null Safety no es eliminar el null:
+--Null va a seguir existiendo en Dart
+--NUll muestra la ausencia de valor
+--El problema no es tener null en nuestra aplicación, es tener null donde no queremos tenerlo.
+-El objetivo de Null safety es tener el control de donde, cómo y cuándo null puede fluir a lo largo del programa.
+
+
+
+-Diferencias en el Dart's Type System:
+[link | 1:48](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
+
+--Before: La clase padre en Dart, es la clase Object, esta es la clase de la que todas las demás subclases extienden.
+
+--After: Object sigue siendo la clase padre, pero a diferencia de lo que teníamos anteriormente, null no es una instancia de la clase Null, esta ha pasado a estar más arribar jerárquicamente en incluso separado de estas, ya que todos los tipos en null safe Dart son non nullable por defecto.
+
+Esto significa que cualquier tipo de dato puede ser null por defecto. Lo que ha separado a Null del resto para poder tener un mejor uso del null en Dart. El objetivo no es eliminarlo, es convertirlo es algo con mayor utilidad en Dart.
+
+--También debemos tener en cuenta que _implicit downcast_ has sido eliminado. Esto se ha eliminado a partir de Dart >=2.12.0
+
+
+-Ahora podemos decir que los tipos de datos han quedado divididos, en dos grandes tipos:
+
+-Non-nullable types. Object,double,num,etc...
+
+-Nullable types. Object?, double?, num?
+
+--La única diferencia es que estos pueden ser iguales
+
+--Debemos tener en cuenta que algunos métodos que usamos en non-nullables no van a estar permitidos en nullables. Para esto vamos  a tener que hacer uso de un signo para que nos permita poder acceder a estos métodos sin problemas.
+
+--Los métodos que tenemos dispobibles para nullables, son toString(), == y hashCode, pero para poder acceder a más métodos tenemos que hacer uso del signo que antes hemos mencionado, el cual, vamos a verlo más adelante.
+
+--El tipo Never fue un tipo añadido en la parte inferior del arbol de tipos y puede ser usado para interrumpir el flujo de la aplicación, para esto lanzará una excepción.
+
+_-Podemos resumir que Null Safety se basa en que no tendremos un valor null, a menos que nosotros deseemos que un valor sea null._
+
+
+-Esto ha eliminado Implicit Downcast
+-Ha eliminado Null de ser un subtipo de algún tipo
+
+
+**--IMPORTANTE--**En Dart y en la mayoría de lenguajes. Cuando creamos una función, esta tiene que retornar algo, a no ser que sea void. En caso de no retornar algo, por default va a retornarnos null. Lo que vamos a tener un error, ahora con Null Safety, vamos a ver el error en tiempo de edición.
+
+
+--Variables no iniciadas. Debemos tener en cuenta que:
+
+-Variables top level y static fields pueden ser accedidos desde cualquier parte de nuestra aplicación, deben estar inicializadas.
+-En las propiedades de las clases no podemos tener, debemos tener parámetros y tenerlas inicializadas antes de que estemos en nuestro constructor. Los parámetros opcionales deben tener un valor por defecto.
+
+Debemos tener en cuenta que las variables locales, no tienen por qué ser inicializadas, pero las variables top level, sí deben serlo.
+
+
+--Dart Enhanced control flow analysis
+
+
+
+
+
+
+
+
+
+
+
 
 
 
