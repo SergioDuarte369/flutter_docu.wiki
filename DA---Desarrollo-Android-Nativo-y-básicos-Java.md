@@ -684,3 +684,217 @@ onCreateContextMenu y onContextItemSelected
 -Cerrar sesión, borrar y leer Shared preferences 
 [link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6143268#announcements)
 
+
+-Implementado SplashScreen
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6143270#announcements)
+
+
+-SplashScreens + SharedPreferences
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6143274#announcements)
+
+
+
+### Fragments
+[Fragment Documentation](https://developer.android.com/guide/components/fragments?hl=es)
+
+--Cuando creamos un Fragment tenemos que crear un layout asociado a este.
+
+--Aquí tenemos las opciones para incluir los factory methods y las interface para realizar las llamadas.
+
+
+-Declarando Fragments
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6330190#announcements)
+
+--Cuando estamos creando un Fragment, en lugar de extender de AppCompatActivity, tenemos que extender de FragmentActivity.
+
+
+--Tras esto en nuestro layout, tengo que usar la etiqueta Fragment para poder crear nuestro layout.
+
+
+-Visualizando Fragments básicos.
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6330308#announcements)
+
+
+-Personalizando Fragments layout
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6330406#announcements)
+
+-Comunicación entre Fragments **--IMPORTANTE--**
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6330564#announcements)
+
+
+-Fragments para tablets
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6330780#announcements)
+
+--Vamos a crear Fragments que sean adaptados a tablets para poder trabajar con tablets y mostrar el contenido de forma correcta.
+
+
+-Fragments dinámicos
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6330782#announcements)
+
+
+### Tabs y Toolbar
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6517388#announcements)
+
+-Introducción Toolbar y Tabs
+[Toolbar](https://developer.android.com/reference/android/widget/Toolbar)
+
+
+[TabLayout](https://developer.android.com/reference/com/google/android/material/tabs/TabLayout)
+
+
+-Implementando Toolbar
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6518598#announcements)
+
+
+-Mejorando Toolbar
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6518600#announcements)
+
+--Aquí vamos a invocar el mismo toolbar en diferentes lugares de nuestra aplicación. Por lo que tenemos que mejorarlo para poder mostrarlo de forma fácil en varios lugares.
+
+
+-Creando Fragments para los Tabs
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6518652#announcements)
+
+
+-Implementando Tabs
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6518712#announcements)
+
+--Para esto necesitamos un tablayout y un viewpager. El viewpager, nos va a permitir hacer swipe hacia la izquierda o derecha para poder cambiar entre las páginas.
+
+
+
+### Navigation Drawer
+-Un Drawer es un menú lateral que se despliga del borde izquierdo para poder tener opciones de navegación o poder acceder a diferentes opciones en nuestra aplicación.
+
+
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6602452#announcements)
+
+
+-Creando layout para Navigation Drawer
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6602514#announcements)
+
+
+-Creando Burguer Icon y abriendo menu
+
+
+-Creando el Navigation Drawer
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6602780#announcements)
+
+
+-Preparando los fragments
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6602838#announcements)
+
+
+-Añadiendo funcionalidad Navigation Drawer
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6603074#announcements)
+
+-Mejorando Navigation Drawer
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6603076#announcements)
+
+
+### Mapas en Android
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6895144#announcements)
+
+--Aquí vamos a trabajar con mapas en Android.
+
+--Anteriomente a Google Maps esto era bastante difícil de trabajar con mapas. Ahora es más sencillo poder trabajar con estos en nuestra aplicación.
+
+
+-Creando Google MAps en Activity.
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6895170#questions)
+
+
+-Modificando el marcador
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6895196#questions)
+
+-Camera Position
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6895462#questions)
+
+
+-Eventos Google Map
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6895934#questions)
+
+
+-Pasando el Google Map a Fragment
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6903154#questions)
+
+
+-Implementando Google Map en Fragment
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6903168#questions)
+
+
+-Controlando rotación 
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6909966#questions)
+
+-Obtener dirección y mas información
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6910062#questions)
+
+
+### Soporte Multilenguaje
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/7749664#questions)
+
+-Fichero String.xml
+
+
+-Multilenguaje desde el código (Activity, Fragment, case Java)
+
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/7749956#questions)
+
+-Traduciendo Tabby.
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/7750144#questions)
+
+### Imágenes con Picasso
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6037658#questions)
+
+--Introduccion a Picasso.
+
+-Presentado la App
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6037660#questions)
+
+
+### Publicar app en Google en Play Store
+[Google play console](https://developer.android.com/distribute/console?hl=es)
+
+
+-Documentación y creación de cuenta
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6089904#questions)
+
+
+-Crear KEY y APK firmada
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6089908#questions)
+
+
+
+### Stetho Realm
+
+
+### Constraint layout
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6684932#questions)
+
+
+### HTTP Request
+
+-HttpRequest y Servicios web
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6716302#questions)
+
+-Parseando con jsonObject
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/6716432#questions)
+
+
+### Notificaciones en Android (Oreo)
+
+-Notificacioens y canales en Android OREO
+
+
+### Desarrollo de Juegos en Android
+
+-Cómo instalar libGDX 
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5944864#questions)
+
+
+-Como poner musica y sonidos
+[link](https://www.udemy.com/course/programacion-de-android-desde-cero/learn/lecture/5944938#questions)
+
+
+
+
