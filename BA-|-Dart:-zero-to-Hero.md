@@ -569,6 +569,31 @@ Esta sería la forma de evitar este tipo de error
 `nonNullableString = nullableString!;`
 
 
+-Dart es un ecosistema basado en paquetes. Ya hemos dicho que cada proyecto de Dart es realmente un paquete.
+
+-Cada paquete puede depender en otros paquetes.
+
+-Los paquetes de Dart usan librerias para compartir el código unas con otras.
+
+-Las librerías son almacenadas dentro de la carpeta lib.
+
+-Los archivos fuera de la carpeta lib, no son compartido con otros paquetes.
+
+
+
+## Keywords
+--Debemos tener conocer las diferentes keywords que tenemos en Dart
+[link - 2:14](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=4)
+
+--Debemos tener en cuenta que tenemos que EVITAR usar estos keywords reservados como identificadores.
+
+-Bajo algunas circunstacias podemos usar los que están marcados con los identificadores (1,2,3)
+
+[keywords | documentation](https://dart.dev/guides/language/language-tour)
+
+
+
+
 
 
 
