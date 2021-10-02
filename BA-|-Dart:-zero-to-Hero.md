@@ -521,16 +521,52 @@ _-Podemos resumir que Null Safety se basa en que no tendremos un valor null, a m
 Debemos tener en cuenta que las variables locales, no tienen por qué ser inicializadas, pero las variables top level, sí deben serlo.
 
 
---Dart Enhanced control flow analysis
+--Dart Enhanced control flow analysis.
+[link | 2:00](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=4)
+
+--Debemos tener cuidado cuando usamos el null assertion operator !, ya que esto puede conllevar a errores en nuestras aplicaciones.
 
 
+## Dart Variables
+--Dart es un lenguajes de programación orientada a objetos. Esto es facilmente comprobable ya que la mayoría de Dart está creado sobre una clase. Los objetos son instacian de estas clases. 
+
+-Todo lo que colocamos dentro de una variable en Dart en un objeto, esto es una instancia de una clase.
+
+-Dart es un lenguaje fuertemente tipado, esto significa que todo tiene un tipo.
+
+-Las anotaciones de tipos explícitas son opcionales. Dart es capaz de inferir el tipo de dato por sí sólo
+**--IMPORTANTE--**
+[link](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=4)
+
+_--> Para esto tenemos los ejemplos de var keyword (que asigna el tipo de dato en tiempo de compilación) y dynamic que asigna el tipo de dato en tiempo de ejecución._
+
+**--PRUEBA--**
+Podemos realizar facilmente una prueba para comprobar esto. De la forma siguiente podemos ver cómo funciona esto en un editor:
+
+`var a = 5;`
+`dynamic b = 9;`
+
+--Tras escribir esto, si pasar el cursor por encima de var, podemos ver que nos dice int, en cambio si lo hacemos enciame de dynamic, esto será de tipo dynamic,  hasta que estemos en la ejecución de nuestra aplicación, en este momento es cuando se le asignará el tipo de dato. Podemos realizar otra comprobación para esto. 
+`print(b.runTimeType);`
+
+--Si hacemos esto, nos va a devolver int, como el tipo de dato de b.
 
 
+-Dart es un sistema de tipado seguro, esto no puede nunca ser evaluado en un estado desconocido.
 
+-Las variables no pueden contener null, a menos que nosotros digamos que queremos que tengan null.
+int a; (Non nullable)
+int? b;(Nullable);
 
+En caso de que queremos poder decir que no va a ser null, podemos añadir la !, null assertion operator, para decir que este no va a ser null, y que el no tiene por qué preocuparse por este.
 
-
-
+Esto vamos a tener que realizarlo en ocasiones como cuando realicemos lo siguiente:
+`String? nullableString;`
+`String nonNullableString;`
+--Esto nos va a lanzar un error que para evitarlo tenemos que usar ! en la variable nullableString para evitar este.
+`nonNullableString = nullableString;`
+Esta sería la forma de evitar este tipo de error
+`nonNullableString = nullableString!;`
 
 
 
