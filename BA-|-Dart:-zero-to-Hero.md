@@ -591,6 +591,178 @@ Esta sería la forma de evitar este tipo de error
 
 [keywords | documentation](https://dart.dev/guides/language/language-tour)
 
+--En algunas ocasiones puede que tengamos que usar estos keywords como identificadores, un identificador de una variable, es el nombre que le damos a esa variable.
+
+
+-->Las marcadas con 1 -- son llamadas Contextual keywords. Esto significa que tienen significado sólo en ciertos lugares dentro del código, esto es en función del contexto. EJ: async, show, sync
+
+
+--> Las marcadas con 2 -- Estas son llamadas built-in identifiers. Ej as, covariant, deferred, dynamic.
+
+--> Las marcados con 3 -- son soporte asíncrono. Ej yield, await.
+
+--El resto de keywords que no tienen un número, no pueden ser usadas como identificadores bajo ninguna circunstacia.
+
+
+## Variables de Dart
+Podemos tener 4 tipos de variables de Dart. Esto va a depender de donde las declaramos en nuestro programa
+
+-Top-level: Estas no van a estar conectadas a ninguna clase y objeto. Estas también son llamadas globales, ya que pueden ser accedidas desde cualquier parte de nuestro programa. Estas van a estar fuera de los objetos y clases y podemos acceder a ellas desde cualquier lugar de nuestra programa.
+
+-Static: Las variables que están conectadas con clases y objetos. Estas son las static e instance variables. Para las variables static, usamos el keyword static delante previo al tipo de dato que van a tener estas.
+
+-Instance: Estas van a ser campos o propiedades de dentro de una clase.
+
+-Local: Las variables locales, son las que tienen un local scope. Esto significa que sólo pueden vivir en un contexto local de un método o función y que no puede ser accedidas desde fuera de estas.
+
+
+
+
+--Declaración estándar de variables.
+
+`String car = "BMW";`
+
+Esto se puede complicar hasta llegar a tener lo siguiente en la declaración de variables.
+
+`static late final int temp = checkTemperature();`
+
+
+--Antes de llegar a las declaraciones de variables complejas, vamos a empezar por las declaraciones simples, así como viendo las diferentes partes que las componen.
+
+String car = "BMW";
+
+--car= es el nombre de la variable o el identificador
+--"BMW"; = Es el valor de la variable, y es una instancia del Objeto del tipo que hemos declarado en delante de la variable. En nuestro caso "BMW" es una instancia del Objeto String, que ha sido asignada a la variable car String.
+--String: Es el tipo de la variable, que puede ser nullable o no nullable.
+
+-Las variables en Dart almacenan referencias de un Objeto. Por lo que car, es una referencia a un Objeto String que tiene un valor de "BMW" que está almacenado en la memoria interna de Dart.
+
+-El operador de asignación = es opcional. Dart no permite que una variable no tenga valor. Por lo que en caso de no dar un valor a esta, Dart va a asignar null como el valor de esta variable.
+
+-Las variables que no son nullable, no pueden tener null como valor, estas deben ser inicializadas antes de accederlas a un valor que no sea null antes de ser accedidas o usadas, pero no tiene por qué ser necesariamente en su declaración.
+
+
+_-How to declare a variable?_
+[link - 2:20](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=5)
+
+Cómo debemos declarar una variable en función de si es Top-level, static, instance o local.
+
+**-Top level nullable variables.** Pueden ser no asignadas en su declaracion y van a tener un valor de null o podemos asignar el valor del tipo que hemos declarado. También podemos declararla sin inicializarlas y más tarde realizar la declaración de estas. Pero debemos tener en cuenta de que de no hacerlo, tendremos un valor null en nuestras variables.
+
+**-Top level no nullable variables:**
+Las variables no nullable, tienen que ser inicializadas en su declaración con un valor del tipo que hemos declarado. Estas no pueden ser no inicializadas. Podemos usar el keyword late, en caso de que estemos 100% seguros de que estas van a ser inicializadas más tarde. Debemos estar seguros de que van a ser asignadas antes de que se accedan.
+
+**-Static variables:**
+Estas son variables que pueden ser accedidas sin tener que crear una instancia del objeto o clase dentro de la cual fueron creadas. Ej: en lugar de tener que hacer esto: 
+--Aquí estamos creando una instancia
+`print(A().s);`
+--Debido a su declaración como static, estas pueden ser accedidas de la siguiente forma, sin tener que crear una instancia de dicha clase u objeto:
+`print(A.s);`
+
+--Debemos tener en cuenta que como consecuencia de su comportamiento, debemos tener en cuenta, que estas no pueden ser inicializadas en el constructor de una clase. Por lo que debemos asignarlas en la declaracion de la variable o después usando el operador late en caso de estar trabajando con non nullable variables.
+
+
+**-Static Nullable variables:**
+-Estas pueden no ser inicializadas en la declaración, en este caso van a tener un valor de null hasta que se le asigne un valor a estas variables. También podemos asignar el valor en la declaración usando el tipo que hemos declarado para la variable o con null. También podemos asignarles el valor más tarde. Esto podemos realizarlo antes o después de usar la variable, pero debemos tener en cuenta que si no asignamos el valor antes de usarlas, este será null y tendremos un no exception errors.
+
+**-No nullable static variables:**
+-Estas deben ser asignadas en la declaracion con un valor del tipo que hemos declarado. También podemos no inicializarlas en la declaración lo que nos va a arrojar un error en caso de no usar late, para decir que estamos seguros que esta va a ser inicializada con un valor antes de que tengamos acceder a esta o usarla. Para inicializarla después tenemos que usar late, para decir que esta será inicializada, y debemos inicializarla para evitar errores en nuestro programa.
+
+
+**-Instance variables**
+-Estas sólo existen dentro de la instancia de una clase, por lo que debemos tener en cuenta el constructor de la clase en la inicialización de esta variable.
+
+**-nullable instancia variables**
+-Pueden no ser declaradas en la declaración y serán null. O podemos asignarles un valor o null. También podemos asignasrlas dentro del constructor. Esto puede ser como un argumento del constructor, en la lista de inicializaciones o puede ser inicializada dentro del cuerpo del constructor. También podemos asignarlas después del constructor o antes, pero debemos tener en cuenta que pueden ser null y provocar un error 
+
+--Aquí vamos a mostrar las diferentes formas:
+-->Dentro del constructor como un argumento;
+`double? nullableInstance;`
+`A({required this.nullableInstance});`
+--> En la lista de inicialización:
+`A({required this.i}) : nullableInstance = 30;`
+--> Dentro del cuerpo del constructor:
+`A({required this.i}){`
+ `nullablaInstance = 30;`
+`};`
+
+
+**-No nullable instance variables:**
+-Estas pueden ser asignadas en la declaración con un valor del tipo que hemos usado en la declaración de la variable, estas no pueden tener un valor de null por defecto. No tienen por qué ser asignadas en la declaración de la variable, pueden ser asignadas en la declaración del constructor como un argumento del constructor o en la lista de inicialiazaciones. Pero no pueden ser inicializadas en el cuerpo del constructor. Tambien podemos usar late en la declaración de la variable, pero tenemos que asignarle valor antes de acceder o usar la variable. Incluso podemos realizar la asignación dentro del cuerpo del constructor.
+
+**-Variables locales**
+-Las variables locales, son variables que tienen un scope local, estas pueden ser declaradas dentro de una función, y sólo va a estar disponible dentro de esta función.
+
+**-Nullable local variables:**
+-Estas pueden ser nullable y no asignarle el valor en la declaración, podemos asignarle el valor. Podemos asignarle el valor antes o después de usarla, pero debemos tener en cuenta que el valor puede ser null y esto nos provoca un error null exception error.
+
+**-Non nullable local variables:**
+-Estas variables pueden ser asignadas en la declaración con un valor del mismo tipo que hemos declarado.  No es necesario asignarlas en la declaración, en este caso tendremos que declararlas antes de usarlas, en este caso vamos a tener un error. Para poder hacer esto vamos a tener que usar late keyword, para poder usarlo más tarde, pero siempre antes de que hagamos uso de estas.
+
+
+--Usando late:
+-Hemos usado late para decir que vamos a inicializar más tarde una variable no nullable antes de ser usada para evitar errores en nuestro editor. Pero late puede ser usado con otro contexto. Cuando declaramos una variable y al mismo tiempo le asignamos un valor, aquí SI usamos late, va a tener el significado de inicializar nuestra variable de forma lazy. Ej:
+`late int value = 100;`
+
+--Aquí no necesitamos usar late para declarar y asignar el valor de nuestra variable, pero al hacerlo esta será lazy. Esto puede ser útil cuando estamos declarando variables y realizando una asignación que va tomar cierto tiempo en realizarse. Al usar late, estamos haciendo que esta no sea inicializada cuando la estamos asignando, si no que esto ocurrirá cuando la accedamos a ella por primera vez. EJ
+
+`class WeatherStation{`
+`late int temperature = readTemperature();`
+`int readTemperature() => 25;`
+`}`
+
+`void main{`
+`//La campo temperatura no es inicializado aquí`
+ `var weatherStation = WeatherStation();`
+
+`//En su lugar este es inicializado aquí, cuando es accedido por primera vez`
+`print(weatherStation.temperature);`
+
+`}`
+
+
+
+**-Las anotaciones de tipos de datos son opcionales en Dart** _-IMPORTANTE-_
+-Como dijimos anteriormente estas son opcionales, ya que podemos usar var, en la declaración de las variables para que estas sean asignadas en tiempo de compilación. Usando dynamic, hacemos que sean asignadas en tiempo de ejecución.
+
+-var (tiempo de compilación)
+-dynamic (tiempo de ejecución)
+
+--Vamos ver las diferencias de forma más profunda.
+-Cuando usamos var, vemos que el tipo de dato es asignado en tiempo de compilación, por lo que cuando estamos usando var y estamos trabajando con un editor, con simplemente pasar el cursor encima de estas vamos a ver cuál es el tipo de nuestras variables. Para asegurarnos de esto podemos realizar lo siguiente:
+`print(variable.runTimeType);`
+
+--Cuando estamos usando dynamic, esto va a ser asignado en tiempo de ejecución, si pasamos el cursos por encima van a ser dynamic, lo que nos dice que puede ser cualquier tipo de dato, hasta que realizamos la ejecución de este, no sabemos el tipo de dato que vamos a tener. Aquí también podemos realizar la prueba que hemos hecho antes para comprobar esto.
+
+En dynamic debemos tener en cuenta que cuando usamos dynamic, aunque nosotros sepamos el tipo de dato que vamos a estar trabajando, no vamos a poder usar los métodos exclusivos de cada tipo de dato, ya que el progama no sabe el tipo de dato que estamos usando hasta que no se ejecuta nuestro código.
+
+-Por qué nos interesa entonces usar dynamic en lugar de var??
+
+--Cuando declaramos una variable con var y le asignamos un valor, este no puede volver a ser reasignado a otro tipo de dato, esto provocará un error en nuestro programa. Ej:
+`var v = 5;`
+`v = 5.55;`
+--Esto va a provocar un error en nuestro programa.
+
+--Por el contrario cuando usamos dynamic,
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
