@@ -743,17 +743,91 @@ En dynamic debemos tener en cuenta que cuando usamos dynamic, aunque nosotros se
 `v = 5.55;`
 --Esto va a provocar un error en nuestro programa.
 
---Por el contrario cuando usamos dynamic,
+--Por el contrario cuando usamos dynamic, podemos declarar una variable y asignarle un tipo ded dato y después podemos asingar otro tipo de valor sin problemas en nuestro programa.
+
+`dynamic a = 5;`
+`a = "String";`
+
+--ESto es completamente válido cuando usamos dynamic.
 
 
+--IMPORTANTE--Qué pasa cuando declaramos una variable con var sin inicializar su valor. EJ:
+`var x;`
+
+Cuando realizamos esto, se le va a asignar el tipo dynamic, por lo que vamos a tener los mismos beneficios que si hubiéramos usado dynamic x;
+Entre otras ventajas vamos a poder asignar un valor de un tipo de dato y después poder volver  a realizar una re-asignación del valor de este a otro tipo de dato sin problemas en nuestro programa.
+
+--En caso de no asignar ningún valor a esta variable, el valor de esta va a ser igual que cuando declaramos cualquier otra variable y no le asignamos un valor, este será de asignado con una valor null.
+
+-dynamic is nullable, aunque no tengan ? al final de el tipo de valor.
+
+-dynamic es muy útil tenemos una lista de diferentes tipos de valores, de esta forma cuando se realizar la ejecución del programa, vamos a tener el tipo de dato correcto en cada momento. Ej:
+`List<dynamic> randomList = [1,"String", 5.0];`
 
 
+## dynamic vs var vs final vs const
+--Este es el orden del tipo de declaración de variables menos restrictiva a las más restrictiva an Dart.
+
+Siendo dynamic, la menos restrictiva y const la más restrictiva de todas.
+
+-dynamic: Puede cambiar el tipo de dato de la variable, y puede ser reasignada a otro valor, ya sea este del mismo tipo de dato o distinto.
+
+-var: No puede cambiar el tipo de dato, pero puede reasignar el valor a otro valor siendo este del mismo tipo de dato.
+
+-final: No puede cambiar el tipo de dato, la variable no puede ser reasignada a otro valor.
+
+-const: No puede cambiarl el tipo de dato, la variable no pueder ser reasignada a otro valor.
 
 
+**-Cuál es la diferencia entre final y const?**
+
+-const: puede ser usado para variables, valores y para constructores que van a tener un valor constante o para un objeto.
+
+--Cuando usamos `int a = 5;` aunque nosotros no nos damos cuenta, realmente lo que está ocurriendo es la siguiente asignación. `int a = const int(value:5);`
+Lo que declara como constante es 5, por lo que a, no es constante y este valor si puede ser reasignado. Nosotros podemos realiar `a = 6; a = 9;` sin tener ningún error en nuestra programa. Esto lo que significa que nuestra variable no es constante, pero sí está siendo asignada a un valor constante.
 
 
+-Cuando usamos `const int a = 5;`. Cuando realizamos este tipo de declaración de variables, aquí estamos diciendo que no sólo el valor pero que toda la variable va a ser constante, por lo que no podemos realizar reasignación del valor de esta. 
+
+--> Debemos tener en cuenta que cuando declaramos una variable como constante, no sólo estamos diciendo que está será constante, si no que su valor también va a ser constate también. Ej:
+`const list = [1,2,3];`
+
+--> Sin embargo cuando lo realizamos al revés, esto no es así. Cuando asignamos un valor constante a una variable esto no hace que la variable sea constante. Ej:
+`var list2 = const [1,2,3];`
+--Esto no hace que list2 sea una variable constante. Como si lo era el ejemplo anterior. Estos detalles son importantes.
 
 
+-Las variables final, similarmente como las variables const, no pueden ser reasignadas, pero la diferencia es que estas no hacen que el valor con el que son asignadas como constantes (como ocurre con const). Ej:
+
+`final list3 = [1,2,3];`
+
+Tras esta declaración nosotros podemos añadir más elementos o modificar los elementos de esta lista de la siguiente forma:
+
+`list3.add(4);`
+`list3.add(6);`
+`list3.add(5);`
+
+Al ser final y no const, podemos cambiar/modificar el valor del contenido de la variable a la que han sido asignadas. Pero no podemos asignar la variable a otro tipo de lista, esto no es posible.
+
+Para que los valores no puedan ser modificados, tendríamos que declarar la lista de la siguiente forma:
+`final list4 = const[1,2,3];`
+Asignándolo de esta forma, los valores no podrán ser cambiados/modificados, pero realizar eso sería igual a realizar lo siguiente:
+`const list4 = [1,2,3];`
+--> Por lo que no tendría sentido realizarlo como hemos mostrado anteriormente, ya que es lo mismo que declarar la variable como const. Incluso en este caso el editor nos dirá que prefiere const a usar final para la declaracion de esta variable.
+
+Incluso podemos realizar una prueba para saber el hashcode de estas variables.Esto lo realizamos de la siguiente forma:
+`final list4 = const[1,2,3];`
+`const list5 = [1,2,3];`
+
+`print(list4.hashCode);`
+`print(list5.hashCode);`
+
+--> Tras realizar esto vamos a comprobar que ambos tienen el mismo hashcode ya que apuntan a la misma lista en tiempo de compilación.
+
+**-RESUMEN-**
+-Podemos concluir que final fue creado para marcar las variables como no reasignables, que puede tener valores no constantes que pueden ser modificados más tarde. Por el contrario, const, va a tener un valores constantes que van a ser absolutamente inmutables por defecto. 
+
+Por otra parte debemos tener en cuenta que los valores de final deben ser conocidas en tiempo de ejecución. Mientras que los valores de tipo const deben ser conocidos en tiempo de compilación. De lo constrario esto provocará un error en nuestro programa.
 
 
 
