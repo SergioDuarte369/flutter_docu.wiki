@@ -829,17 +829,376 @@ Incluso podemos realizar una prueba para saber el hashcode de estas variables.Es
 
 Por otra parte debemos tener en cuenta que los valores de final deben ser conocidas en tiempo de ejecución. Mientras que los valores de tipo const deben ser conocidos en tiempo de compilación. De lo constrario esto provocará un error en nuestro programa.
 
+--Debemos tener cuidado, podemos realizar lo siguiente:
+``final list4 = const [1,2,3];``
+`list4.add(5);`
+`list4.add(9);`
+`list4.add(6);`
+
+La primera declaración está haciendo const, el valor que le hemos asignado a la variable, aunque tras esto nos permite poder realizar add a nuestra lista, esto aunque no nos marque error el editor, cuando corramos el código vamos a tener un error, ya que las variables final se asignan el tiempo de ejecución.
+
+-Debemos tener en cuenta que no podemos usar const (asignado en tiempo de compilación) para cálculos u operaciones que se realizan en tiempo de ejecución. Para esto tendremos que usar final (ya que esté es asignado en tiempo de ejecución).
+
+-Si queremos tener una instancia const dentro de una Clase u Objeto, tenemos que declararla static para que  sea accedida en tiempo de compilación sin que tenga que ser instanciada la clase en tiempo de ejecución:
+`static const b = 5;`
+
+--const puede ser usado solo para top level, static o local variables. Variables de instancias no se puede realizar con const.
+
+--Usar final y const para clases tiene un gran ventaja tiene que ver con el rendimiento. Si creamos una variable con una instancia, llamada a, de una clase con var que tenga una list similar a otra, llamada b. Tras esto corremos reaizamos un print para los hashcodes de estas variables vamos a ver que son totalmente distintos. Ej:
+`var c1 = C(list: [1,2,3]);`
+`var c2 = C(list: [1,2,3]);`
+
+--Esto va a tener diferentes hashCodes.
+
+**--IMPORTANTE--**El gran uso y ventaja de final y const en las clases es el siguiente. Cuando creamos una clase queremos que el valor sea const, pero que las propiedades de dicha clase deben ser final para poder ser modificadas. Para esto tenemos que declarar las propiedades de nuestra clase como final y nuestro constructor con const. Tras esto si volvemos a crear las variables con instancia de nuestra clase, y hacemos la comprobación del hashCode, vamos a poder comprobar que el hashCode es el mismo en ambos casos. EJ:
+
+`class C {`
+ `final List<int> list;`
+`const C({`
+ `required this.list,`
+`});`
+`}`
+
+`var c1 = const C (list : [1,2,3]);`
+`var c2 = const C (list : [1,2,3]);`
+
+`print(c1.hashCode);`
+`print(c2.hashCode);`
+
+--Creando la clase con final para las propiedas, const para el constructor y usando const cuando estamos creando nuevas instancias de nuestra clase, podemos observar que vamos a tener el mismo hashCode cuando estamos creando instancias con el mismo valor de nuestras clases, esto va a suponer una mejora en el rendimiento de nuestros programas. Cuando nos muestra el mismo hashCode es porque está haciendo referencia al mismo espacio de memoria en nuestro programa.
+
+
+## Dart Built-in types
+-Debemos tener en cuenta que el valor al que está asignado una variable es un Objeto instanciado de una clase del tipo que hemos declarado nuestra variable. EJ:
+`String s = "Hello";`
+`int a = 5;`
+`List<int> lista = [1,2,3];`
+
+--Aquí tenemos variables, y el valor asignado sería un Objeto instanciado del tipo que hemos declarado cada una de las variables.
+
+-Esto puede resultar inusual, ya que estamos acostumbrados a ver la creación de variables con instancias de una clase, de esta forma:
+`Car car = Car(make:"BMW");`
+`Person car = Person(name:"WCKD");`
+
+-Entonces debemos preguntarnos, por qué Dart nos permite instancias objetos básicos de la primera forma. Esto es porque esto nos ayuda a optimizar el rendimiento y la facilidad para escribir el código.
+
+--Debemos tener en cuenta que "Hello", 5 y list, son correspodientemente, String literal, int literal y list literal. Debemos saber que de cada uno de ellos, en el caso del String literal del cual un Objeto String puede ser creado.
+
+--También debemos tener en cuenta que estos literales son realmente valores constantes. Por lo que si creamos 20 int variables, no vamos a tener 20 int Objets creados en la memoria, lo que vamos a tener es sólo un int const con todas las variables apuntando o teniendo una referencia a esta constante. Esto es la forma en que Dart maneja esto para poder optimizar el rendimiento.
+
+-Tras esta aclaración debemos ver los Dart Built-in types:
+ 
+**Qué son Built-in types?**
+-Esto son los tipos que vamos a encontrar por defencto en el SDK de Dart core folder (dart.core). Para poder acceder a dart.core, debemos realizar ctrl + click en alguno de estos tipos como int, String, etc... esto nos va a llevar al archivo donde estos fueron declarados. También podemos acceder a esto podemos entrar desde tools/dart-sdk/lib, dentro de lib vamos a tener diferentes folder con los archivos de nuestro sdk. Dentro de core vamos a encontrar las core libraries de Dart. Aquí vamos a encontrar la mayoría de los built-in types de Dart.
+
+Los built-in types, se llaman así porque vienen creados en el core libraries y no tenemos que realizar  ninguna importación para poder tener acceso a estos. EJ: Para declarar un int o String no tenemos que realizar la importación de ningún paquete, ya que estos vienen pre-creados en nuestra core library.
+
+Hay otro tipo de tipos de datos, que vamos a tener que importar ciertas librerias como math, etc para poder tener acceso a estos .
+
+Algunos de estos built-in types son los siguientes:
+-Numbers(num, int, double);
+-Strings(String)
+-Booleans(bool);
+-Lists(List)
+-Sets(Set)
+-Maps(Map)
+-Runes(Runes)
+-The null value (Null)
+-Object
+-Future & Stream
+-Iterable
+-Never
+-dynamic
+-void
+
+
+**-->Numbers (num,int,double)**
+[link | 2:47](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=6)
+
+-Debemos tener en cuenta que la jerarquía es num en la cima y por debajo tenemos int y double, lo que convierte a int y double en subtipos de num.
+
+-Esto nos dice que int y double pueden acceder a los métodos que tenemos en la clase num.
+
+-El tipo num, puede albergar tanto valores int como double. Los métodos operadores dentro de estos van a funcionar almismo tiempo tanto en tipos int como en tipos double.
+
+**--IMPORTANTE--** Debemos tener en cuenta que int y double al ser subclases de num, esto nos ofrece ciertas ventajas. Por ejemplo podemos sumar int + double aún siendo diferentes tipos de datos.
+
+--Por que tenemos int y double, si tenemos num?
+Esto se debe a que cada uno de estas subclases tienen sus métodos específicos que no están en la clase padre, por lo que tener subclases aporta ventajas para   nosotros al trabajar con estos. EJ: el método isOdd sólo está disponible en int, por lo que ni num, ni double podrá tener acceso a él, aún cuando int es hijo de num. Por esto es importante conocer las peculiaridades de cada uno de estos.
+
+--Desde num tendremos acceso a los métodos que están disponibles para ambas subclases, pero no a las específicas de cada una de ellas.
+
+--Cuando declamos una variable como num, el valor que se le asigna a esta puede ir cambiando de int a double a lo largo de nuestro programa, algo que no es posible si le asignamos un tipo de dato en concreto.
+
+
+**--> Strings**
+-Strings son listas de caracteres. Poemos acceder a cada uno de estos de forma sencilla usando ciertos métodos.
+
+-Para crear un String podemos hacerlos entre comillas simples o comillas dobles.
+
+-Para interpolar variables en un String, debemos usar $, en caso de tener que mostrar expressions values o métodos, vamos a tener que usar ${variable.método}
+
+--Podemos concatenar varios String tan sólo escribiendo unos al lado del otro, o también usando el + entre ambos Strings. Ej:
+
+`String a = "Hello";`
+`String b = "World";`
+`String simpleConcatenation = "Hello" "WCKD";`
+`String plusConcatenation = a + b;`
+
+--Cómo mostrar los Strings en varias líneas, para esto podemos hacer lo siguiente:
+
+`String intro = "Hello, everyone! \n I'm WCKD";`
+`String intro = """ Hello, everyone`
+`i'm WCKD""";`
+
+-Para poder mostrar todo el backslash sin que esto sea un salto, para esto tengo que prefijar el String con r:
+
+`String rawString = r"Im sergio \n testing";`
+
+--También podemos mostrar carácteres unicodes
+
+--Debemos tener en cuenta que los literal String, son valores const por lo que tener 2 variables con el mismo valor, va a hacer que estos tengan el mismo hashCode  y que apunten al mismo lugar en la memoria de nuestras aplicaciones.
+
+**-->Boolean**
+-Los booleans pueden tener 2 valores, true o false.
+
+--Debemos tener en cuenta que los if, también se evaluan en si es true o false, en las condiciones de estos. Por esto no es necesario realizar EJ:
+`if(b == true){`
+ `print(true);`
+`}`
+
+Realizar esto, es lo mismo:
+`if(b){`
+ `print(true);`
+`}`
+
+
+-Los if statements, sólo trabajan con expresiones que se pueden evaluar en un booleano.
+
+--Por esto en los if statements podemos usar métodos que se evalúen a true/false, como los siguientes:
+
+`if(a != 0)  || if(name.isNotEmpty) || if(passenger != null`)
 
 
 
+**--> Lists**
+-Las listas son uno de los tipos más cruciales, las list son el tipo de colleción más comun en todos los lenguajes de programación. Estos son un grupo ordenado de objetos
+
+--Un objeto iterable es una colección de elementos que pueden ser iterados. Estos usando 0 based index. Por lo que 0 es el índice del primero y list.length - 1, es el último índice de estas listas.
+
+--Las listas son un tipo genérico, esto significa que puede tener Objetos de múltiples tipos de datos. Podemos crear listas de int, bool, etc... 
+
+--Al ser de tipo genérico, en las listas podemos crear incluso de tipos basados en un clase y una infinidad de posibilidades.
+
+--También podemos tener listas de varios tipos de datos, usando dynamic (debemos recordar que los dynamic asignan el tipo de dato en tiempo de ejecución) o usando Object oriented programming concept.
+
+--En caso de que queremos tener varios tipos de datos distintos en nuestra lista, debemos saber que nuestro top no nullable type, es Object por lo que podemos usar Object, como tipo de dato en las lista para poder usar varios tipos de datos en ellas, desde int, double, String,etc...
+
+--En caso de que también queramos tener valores de tipo null, debemos usar Object? para que podamos albergar tipos de datos null dentro de nuestra lista.
+
+**--IMPORTANTE--** Aunque creemos nuestra lista con diferentes tipos de datos usando Object, tras esto cuando queremos acceder a cada uno de los elementos que hay dentro de esto, es recomendable realizar un casting apropiado a su tipo de dato, para poder tener acceso a los métodos específicos de cada tipo de dato.  Ej:
+
+`List<Object?> complexList = [3,2.55, 4, "Hola", true, null];`
+
+--Cuando hemos creado este tipo de list, tras esto deberíamos realizar un casting adecuado, para tener cada tipo de dato en lugar de trabajar con Object, lo que nos puede perjudicar. Lo haríamos de la siguiente forma:
+
+`var integerValue = complexList[0] as int;`
+`var doubleValue = complexList[1] as double;`
+`var stringValue = complexList[2] as String;`
+`var boolValue = complexList[0] as bool;`
+
+--Realizando esto, ahora vamos a poder acceder a los métodos específicos de cada tipo de dato, lo cual es la manera más apropiada de trabajar.
+
+--Para realizar cast, debemos usar la keyword as.
+
+--También debemos tener en cuenta cuando estamos realizando un cast, que podemos tener valores que sean null o no nullable, debemos tener cuidado cuando estamos trabajando con diferentes tipos de datos.
 
 
+--Debemos tener especial atención con los tipos de datos trabajando con null safety, ya que podemos tener la siguiente variedad de valores en nuestras variables:
+
+`-List<int> a = [1,2,3];` -Esta lista es no nullable y  los valores dentro de ella también son no nullable
+-List<int?> b = [1,2,null]; -Las listas pueden ser no nullable y tener valores que sean de tipo null.
+-List<int>? c = [4,5,6]; -Las listas pueden ser nullable, pero con datos de tipo no nullable.
+-List<int?>? d = [7,8,null];
+List<int?>? e = null;
+ -Podemos tener listas que sean nullable, y los valores que contenga también puede ser de tipo nullable.
+
+--Debemos tener especial cuidado en la declaración de nuestras listas, así como con el tipo de dato que van a manejar para que no tengamos errores que no esperamos en nuestros programas.
 
 
+**_-Cómo crear una lista?_**
+-Ya NO podemos crear una lista, de la forma tradicional:
+!!Esto ya no es posible!!
+`List<int> list = List();`
+
+-En su lugar tenemos que usar lo siguiente, list literals:
+`List<int> a = [];`
+`List<int> b = [1,2,3];`
+
+--Esto puede contener cualquier cantidad de elementos dentro o incluso estar vacía.
+
+--También podemos usar otro tipo de constructores como:
+
+`List<int> c = List.filled(3,3);`
+`List<int> c = List.empty();`
+`List<int> c = List.generate(3,(index) => index);`
+
+--Debemos tener en cuenta que algunos de estos constructores, tienen una propiedad growable, que puede ser true o false. Esto es para que la lista pueda ampliarse tras su creación o no.
+
+--Sin embargo cuando estamos usando list literals, estas listas van a ser growable por defecto.
+
+--Las listas y colecciones son un tema demasiado grande por lo que tan sólo vamos a mostrar algunos de los métodos más importantes y relevantes de estas.
+
+--Spread operator(esto es una forma eficiente de insertar gran variedad de elementos en una lista):
+
+`List<int> a = [...a];`
+[link | 3:08](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=6)
+
+**--IMPORTANTE--**Debemos saber qué hacen los puntos:
+
+-- **. & ?. & !.**
+Usamos . en un Objeto para acceder a sus campos de las clase o propiedades, así como a los métodos de estas.
+
+Usamos ?. (llamado null aware operator). Este coloca delante del . una ? --- esto se hace para asegurar que  accederemos a los que hay detras en caso de que no sea null. Por ejemlo, esto llamará al método de una variable, en caso de esta no ser null. Esto se puede ver como si creáramos una condición que dijera en caso de no ser null, llama a este método.
+
+Debemos no mezclar esto con !, este se usa para llamar al método de una variable, independientemente de que sea este null o no. 
+
+-- **.. & ?..**
+
+Usamos .. (cascade operator). Este es usado para llamar multiples campos, objetos o métodos como si fuera una cascada, uno detrás de otro. Ej:
+_En lugar de realizar esto:_
+list<int> list1 = [1,2,3];
+list1.sort();
+list1 = list1.reverted.toList();
+list1.addAll([4,5,6]);
+list1.sort();
+list1 = list1.map((e) => e +1).toList();
+print(list1);
+
+Vamos a realizar, lo anterior, pero usando el cascade operator:
+
+`List<int> list2 = [1,2,3];`
+ `..sort()`
+ `..reversed`
+ `..addAll([4,5,6])`
+ `..map((e) => e + 1);`
+`print(list2);`
+
+**--IMPORTANTE--**Debemos tener en cuenta una diferencia importante. Cuando usamos el cascade operator. Debemos tener en cuenta que cuando usamos métodos que necesitan ser reasignados para no perderlos. Esto pasa cuando usamos método como .map o .reverted. En estos casos necesitamos realizar una reasignación de estos o en caso contrario vamos a perder el valor o lo que nos retornan estos método.
+
+-En cuanto a ?.. (null aware cascade operator). El uso de este es al igual que el null aware operator, pero en caso de no ser null, vamos a realizar las operaciones en cascada .
 
 
+-- **... & ...?**
+
+-... (spread operator) es usado para poder insertar valores de una lista en otras de forma sencilla. En caso de tener 3 listas. Ej:
+var a = [1,2,3];
+var b = null;
+var c = [...a, ...b];
+
+--En el ejemplo hemos usado el spread operator para poder insertar de forma fácil las dos primeras listas en la tercera lista.
+
+- ...? (spread null operator). Este es exactamente igual al anterior pero se usa para comprobar que lo que vamos a hacer spread en otra lista no sea null antes de realizar el spread.
 
 
+**--IMPORTANTE--**Una gran funcionalidad que Dart nos ofrece es collection if y collection for. esto significa que dentro de la lista podemos usar if y for para construir el contenido. Ej:
 
+`var salesActive = true;`
+`var salesMenu = [`
+ `"offers1",`
+ `"offers2",`
+`];`
+
+`var menu= [`
+`"Home",`
+`"Store",`
+`"About",`
+`"Search",`
+`if(salesActive)`
+ `for (var item in salesMenu) item,`
+`];`
+
+`print(menu);`
+
+
+--Como detalle debemos tener en cuenta que list literals, no son constante por sí, para que sean constantes, tenemos que añadir const precediendo al valor que le estamos asignando. Es decir 2 listas con los mismos elementos no van a ser constantes y van a tener 2 hashCodes distintos, a no ser que, nosotros hagamos estas listas constantes usando const delante del valor que le estamos asignando a estas.
+
+--Los tipos de datos de list tienen gran cantidad de métodos que podemos sacar gran partido de estos.
+
+
+**--> Sets**
+Los sets son colecciones desordenadas que contienen elementos únicos. Por el contrario las Lists, son colecciones de objetos ordenados que contiene elementos que no son únicos.
+
+-Para crear un set lo hacemos así, debemos tener en cuenta que set acepta datos de tipo genéricos:
+
+var set1 = Set();
+
+Set<String> set2 = {"Hey", "WCKD"};
+
+--Para poder usar var sin especificar el tipo de dato, tengo que inicializar los elementos del set para que así el editor pueda inferir el tipo de dato por nosotros de forma automática.
+var set = {1,2,3};
+
+var set4 = <int>{};
+
+_--IMPORTANTE--_
+--No podemos realizar la siguiente forma de crear un set.
+
+var set5 = {};
+
+-Esto se debe a que el editor va a entender que esto es un map en lugar de un set. Debido a que los map se crearon previamente a que se crearan los set en Dart y que sus sintaxis es similar. Si nosotros intentamos crear de esa forma un set, lo que el editor asigna es que tenemos un map, ya que estos fueron creados previamente a los set. Para que el editor sepa que estamos usando un set, debemos darle más info que le ayude a diferenciarlos de los map. Ej:
+
+--Esto es un set
+var set5 = {1,2,3};
+--Esto es un map
+var map5 = {}
+
+--Aparte de esto, los sets son idénticos a los list. Incluso comparten los spread operator y también para hacer los valores constantes, tenemos que preañadir const a los valores de los set, en la asignación de sus valores
+
+
+**--> Maps**
+Los maps son Objetos que relacionando claves con valores <key,value>. Ambos keys y values pueden ser del cualquier tipo de dato.
+
+Los keys tienen que ser únicos, pero los valores pueden repertirse. Esto es similar a un json.
+
+--Tenemos diferentes formas de crear un map.
+-Esto es el literal por defecto para un map
+var map = {};
+
+var map2 = {1:2, 2:2, 3:3};
+
+-Aquí tenemos un map vacío al cual tendremos que crear los keys y asignarles un valor
+var map3 = Map();
+map3["wckd"] = "yay";
+map3["value"] = "key";
+
+print(map3["key"]);
+
+
+--También podemos añadir claves y valores a una lista de la siguiente forma:
+
+map1.addEntries([MapEntry(1,2)]);
+
+--Podemos hacer uso también del spread operator en los maps.
+
+var map3 = {...map2};
+
+--IMPORTANTE-- Vamos a tener que hacer bastante uso de los maps en nuestras aplicaciones, ya que son el built-in type que vamos a tener que usar cuando estamos trayendo datos a nuestra aplicación en forma de json o cuando estamos realizando llamadas a una API.
+
+
+**--> Runes**
+[link | 3:19](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=6)
+
+-Las runas son una colección que se forma puntos decimales de código Unicode de un String (Decimal unicode code points of a String). Un code point es un valor único int que se identifica dado un caracter unicode de dentro de un String.
+
+-Debemos tener en cuenta que un String es una secuendia de UTF-16 unidades de código. Una unidad de código, es una unidad de almacenamiento de un punto de código codificado. Un punto de código de un carácter unicode ha sido codificado a una unidad de código de 16 bits (código de punto hexadecimal). Por lo que un código de punto es un número hexadecimal.
+
+-Esto significa que en un String en Dart se divide en cada uno de los caracteres y que cada uno de estos caracteres tienen un código de punto hexadecimal. Por lo que por debajo, un Sting es una lista de estos puntos de código hexadecimales. 
+
+--Esto quiere decir que si creasmos una variable de tipo Runes y con ella creamos un Objeto de tipo Runes. Cuando hagamos un print de esto vamos a ver un punto de código de utf-16 de esa String que le estamos pasando a Runes. 
+
+--Es casi seguro al 100% que no vamos a usar esto nunca pero es importante conoerlo y tenerlo en cuenta.
+
+
+## Dart Funtions
 
 
