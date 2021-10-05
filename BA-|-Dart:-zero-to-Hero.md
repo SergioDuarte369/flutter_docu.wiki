@@ -1200,5 +1200,199 @@ var map3 = {...map2};
 
 
 ## Dart Funtions
+[link - 3:21](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN)
 
+Las funciones en Dart son realmente Objetos que tienen un tipo y una clase de la que son instanciadas. Podemos encontrar las Functions, en el dart.core. Por lo que las funciones similarmente a int, string, list, las funciones son un built-in types.
+
+--Teniendo en cuenta que las funciones en Dart son Objetos y que las variables son instancias de Objetos, esto nos brinda la posibilidad de realizar lo siguiente:
+
+_-Podemos asignar una función a una variable._ Ej:
+`Function funtionObject = first;`
+
+--> Debemos tener en cuenta un detalle, cuando estamos realizando estas asignaciones usando una variable, tenemos que usar el nombre de la función sin (). Si nosotros usáramos paréntesis, estaríamos diciendo que se ejecute la función y que asigne el valor que retorna de esta a la variable. Pero nosotro no queremos eso, lo que quremos es que asigne la función a la variable, por lo que tenemos que hacerlo sin (). En caso de usar (), estamos diciendo que se ejecute la función.
+
+_-Podemos pasar una función como el argumento de otra función_
+
+Para esto tenemos que crear una funcion que acepte como argumento, el tipo de retorno y en el tipo de argumento que usar la función que queremos pasarle como argumento. Aqui tenemos un ejemplo:
+
+`var functionObject = first;`
+`second(functionObject,5);`
+
+`void second(int Function(int) f, int a){`
+ `print(f.call(a));`
+ `print(f(a));`
+`}`
+
+
+`int first(int a){`
+ `return a;`
+`}`
+
+--Para mostrar llamar a la función podemos hacer f.call(argumento) o simplemente realizar f(argumento)
+
+_-Podemos retornar una función de otra función_
+
+EJ:
+`int Function(int) third() {`
+ `return (a) => 5;`
+`}`
+
+
+--Debemos tener en cuenta que todas las funciones en Dart van a retornar un valor. Esto va a ser siempre así, cuando no retornar nada tenemos que usar void, esto significa que lo que retorna la función no siempre va a ser usado.
+
+En caso de que no puediéramos especificar el retorno, Dart cuando no ve un tipo de dato de retorno, al igual que en otras ocasiones, le asignaría null y esto no nos conviene.
+
+--Cuando tenemos una función que retorna una single expression, podemos simplificarlo de la siguiente forma:
+
+`int first (int a){`
+ `return a;`
+`}`
+-->Esto lo simpleficamos de la siguiente forma, usando un arrow expression. Aquí sólo podemos realizar una single expression, no podemos usar un condicional expression como una operador ternario (a?b:c), aunque si podemos usar un 
+`int first (int a) => a;`
+
+_-Funciones anónimas. _
+-La mayoría de las funciones que vamos a usar van a ser funciones con nombre, pero también podemos tener funciones que no van a tener nombre, estas son llamadas funciones anónimas. Estas no requiren un nombre, sólo los parámetros y el cuerpo de la función. Estas son llamdas funciones lambda o closure. 
+
+Por ejemplo cuando usamos .map((e) => null); esto es una closure expression. EJ:
+
+--> Suponemos que tenemos una lista y que queremos convertir a mayúsculas. EJ:
+
+`var list = ["hello","everyone","wckd"].map((s) => s.toUpperCase()).toList();`
+
+--Esto sería un ejemplo de cómo usar una función anónima. La función es desde `((s) => s.toUpperCase())`
+
+--En caso de que nosotros queramos usar una función que no sea anónima, podemos crearla de la siguiente forma, aunque esto será menos legible. Esto lo realizamos de la siguiente forma. Vamos a ejecutar una función dentro, por lo que primero vamos a crear la función y después vamos a llamarla desde nuestro map.
+
+`String applyUpperCaseChanges(String s){`
+ `return s.toUpperCase();`
+`}`
+
+`var list = ["hello","everyone","wckd"].map(applyUpperCaseChanges).toList();`
+
+--Así es como crearíamos una función que vamos a llamar dentro del map para que se aplique a cada uno de los elementos que tenemos dentro de esta lista.
+
+--También tenemos la opción de crear la función anónima que está dentro del map, de una forma más extensa, esto se haría de la siguiente forma:
+
+`var list = ["hello","everyone","wckd"].map((String s){`
+ `return s.toUpperCase();`
+`}).toList();`
+
+--Esto que hemos creado sería lo mismo que usar una arrow function. Debemos tener en cuenta que no es necesario asignar el tipo de dato que vamos a usar en nuestros argumentos, pero por ahora lo hemos usado para mayor claridad en el ejemplo, aunque no es necesario usarlo.
+
+
+-Es recomendable que nos hagamos maestros usando funciones anónimas, ya que en Dart, esto se usa en todos los widgets. 
+
+--Debemos tener en cuenta que cuendo estamos trabajando con Widgets, dentro del widget tree de nuestra aplicación, vamos a trabajar con gran cantidad de closuse o anonymous function. Debemos tener en cuenta que en estas el nombre de los parámetros son opcionales y que nosotros podemos cambiar el nombre de estos a nuestro antojo. Debemos entender esto bien para no tener problemas cuando estemos trabajando con los widgets.
+
+
+**-Parámetros de las funciones**
+-En Dart, tenemos 4 tipos de parámetros:
+
+**_a-Required positional parameters:_**
+Este tipo de parámetros son lo que se usan tradicionalmente en cualquier tipo de lenguaje, son llamados posicionales, ya que la posición en la que estos parámetros son colocados es importante. Deberemos respetar ese orden cuando estemos invocando nuestra función y pasándole los parametros. EJ:
+
+`void requiredPositional(int a, int b) => print("$a $b");`
+
+
+_**b-Optional positional parameters**_
+Esos son similares a los anteriores, ya que tenemos que respetar el orden en el que los hemos creado cuando estamos llamando a esto, la diferencia es que son opcionales y no tenemos por qué usar todos los que hemos creado. Debemos tener en cuenta, cuando creamos estos, que para evitar erroes y tener null, tenemos que asignarles un valor por defecto. Después cuando invocamos la función podemos pasarle un valor o no, pero para evitar tener null, tenemos que asignar un valor por defecto. Para poder tener valores null y no tener errores, tenemos que crear la variables nullable (int?) Ej:
+
+`var optionalPositional([int a = 5, int b = 10]) => print("$a $b");`
+
+
+_**c-Required named parameters**_
+Cuando usamos required named parameters, vamos a tener la ventaja de que cuando estamos invocando la función no tenemos que pasar estos en el orden en que los creamos, además vamos a tener el nombre el parámetro que estamos creando, esto ayuda a saber qué parámetros estamos asignándole valor. Estos son uno de los principales cimientos de los widgets de Flutter, ya que cuando estamos creando un widget en Flutter, los campos que vemos, son en realidad los nombres de los parámetros (named parameters) del constructor de cada clase específica. Para tener esto, tenemos que envolver entre {} los nombre de los parámetros de las funciones.
+
+`var requiredNamed({required int b, required int a}) => print("$a $b");`
+
+`requiredNamed(a: 20, b:30);`
+
+
+_**d-Optional named parameters**_
+Estos son exactamente igual que los anteriores, debemos saber que cuando usamos named parameters, estos son opcionales por defecto. Por lo que podemos tener tanto required como opcionales en la misma función. Pero debemos tener en cuenta las reglas para evitar null y errores del editor en nuestras funciones(Crear nullable values o asignarles un valor por defecto).
+
+`var optionalNamed({int a = 6, required int b}) => print("$a $b");`
+
+`var namedHybrid({required int a, int b = 9}) => print("$a $b");`
+
+**--IMPORTANTE--**Debemos tener en cuenta una regla, en Dart podemos tener el número que queramos de required positional parameters y tener también parámetros opcionales, pero para poder llevar esto a cabo, tenemos que crear los required positional parameters al principio de nuestros parámetros y el resto detrás de estos. Los que podemos crear después de los requiredPositional, pueden ser tanto optional parameters [], o podemos crear named parameters tanto opctional comor required.
+
+`var mixOfParams(int a, int b, {})`
+
+
+-La mejor opción es trabajar con named parameters, ya sean required o optional, estos nos ayudan a poder trabajar de forma más sencilla.
+
+**-Lexical scope--IMPORTANTE--**
+[link | 3:36](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN)
+
+
+**-Dart operators**
+[link | 3:42](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN)
+
+[Dart operators](https://dart.dev/guides/language/language-tour)
+
+-La mayoria de los operadores que vamos a usar, son funciones, esto lo podemos ver si vamos a la libreria core y entramos en num.dart
+
+--Por ejemplo debemos tener en cuenta que la mayoría de los operadores son funciones, cuando estamos realizando una suma (+). EJ:
+
+`int a = 5;`
+`double b = 6;`
+`var c = a + b;`
+
+--Un detalle importante a tener en cuenta, es que cuando realizamos una operación de este tipo, la + al ser una función, cuando realizamos esta suma, el operador + se llama sobre la primera variable. Esto quiere decir que en nuestro caso este + se está llamando sobre un int. En este caso esto no es de gran importancia, ya que los dos extienden de num, por lo que será igual, ya que llama a los mismos métodos. Pero debemos tener esto en cuenta.
+
+--Debemos tener en cuenta que los operadores aritméticos de Dart tiene soporte  prefix y postfix para estos operadores. 
+
+
+-Equality & relational operators
+--Debemos tener en cuenta que en ciertos momentos, vamos a tener que sobreescribir el operador de igualdad ==, para esto podemos usar el vscode data class generator plugin para que nos sobreescriba este operador y el hashcode para poder comparar dos clases que tienen el mismo valor para que pueda decirnos si estos son iguales o no.
+
+
+-Para esto también podemos implementar el paquete Equatable para extender nuestra clase de este paquete, esto va a ayudarnos a poder comparar 2 clases de forma sencilla.
+
+-Type test operators
+[link | 3:51](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN)
+
+_is, as !is_
+
+
+-Assigment operators
+[link | 3:54](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN)
+
+
+-Bit operators
+[link | 3:57](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN)
+
+
+-Conditinal Expressions
+
+## Control Flow statement
+[link | 4:00:00](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN)
+
+--Dentro de estos tenemos gran variedad:
+
+**if/else** --Esto podemos escribirlo usando un operador ternario (a?b:3). Para ahorrar líneas y mayor concrección en nuestro código
+
+for loop(Aquí vamos a tener el tradicional for, for in(es menos robusto), forEach).
+
+
+while loop (while(este examina la condición previamente antes de iterar) y do while(itera primero y después examina la condicion para saber si prosigue iterando))
+
+
+break/continue (aquí podemos usar estos para interrumpir la ejecución de un programa(para parar la ejecución de este podemos usar break;)(usamos break para para una parte de un if, también podemos usar continue para poder continuar con la ejecución de algo)).
+
+--Debemos tener en cuenta que en ocasiones es más limpio y concreto usar where o foreach  (de igual forma que usábamos los map) para encontrar o mostrar ciertos elementos dentro de una lista,etc...
+
+switch case (Esto es similar a un if, pero aquí estamos trabajando de una forma más controlada, ya que aqui podemos controlar cada una de las situaciones que van a ocurrir en nuestro código). 
+
+enum (Esto es una clase especial que muestra un número concreto de valores que son constantes, esto se suele usar para mostrar un número limitado y inmodificable de opciones). Debemos tener en cuenta que los enum no pueden ser instanciados, tan sólo podemos acceder a cada uno de sus valores. Ej `Condition.sunny`. Esto seria uno de los valores del enum Condition.
+
+
+assert: Este es usado para para un programa en caso de no cumplirse una condición, esto va a mostrarnos un mensaje de AssertionError. Los asserts sólo se muestran cuando estamos trabajando en desarrollo, cuando estamos en producción estos van a ser ignorados
+
+
+Exceptions(try,throw,catch,finally): Debemos tener en cuenta que va a haber lugares en donde nuestra aplicación va a pararse y mostrar un error. Para evitar esto vamos a utilizar e implementar las excepciones para evitar que capturar estas excepciones. Tenemos que capturar esta exception para evitar que nuestra aplicación tenga un crash.
+
+
+## Dart Classes
 
