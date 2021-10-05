@@ -1395,4 +1395,79 @@ Exceptions(try,throw,catch,finally): Debemos tener en cuenta que va a haber luga
 
 
 ## Dart Classes
+[link | 4:22:00](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN)
+
+Dart es un lenguaje que es un Object oriented programing language. Todo en Dart es principalmente un Objeto. Un objeto que ha sido instanciado de una clase. Por lo que debemos entender bien, qué es una clase.
+
+--Debemos tener en cuenta que incluso cuando creamos una clase vacía, como esta:
+
+`class A{`
+`}`
+
+--Debemos saber que aunque una clase esté vacía, tiene componentes que han sido creados a pesar de esta no tener nada en su interior. Vamos a poder instanciar esta clase a pesar de no haber creado un constructor por defecto. Por lo que podemos instanciar, dicha clase vacía en otro lugar. Ej:
+
+`void main(){`
+ `var a = A();`
+`}`
+
+--Debemos tener en cuenta, que el ese constructor no es constant, por lo que si creamos otra instancia de este, van a ser diferentes, para que sean iguales tenemos que usar const, para que estos sean iguales y apunten al mismo lugar en memoria.
+
+-También debemos tener en cuenta que todas las clases excepto Null, son hijas de Object, por lo que aunque no hagamos extends de Object, todas las clases tendrán acceso a la clase Object, así como sobreescribir las propiedades y métodos dentro de Object. esto se debe a la herencia que tenemos dentro de OOP. Al estar todas las clases heredando de Object, excepto Null, debemos tener en cuenta, que podemos acceder a sus métodos aunque en este caso no hayamos hecho extends de Object, pero podemos trabajar con sus métodos.
+
+Podemos sobreescribir los métodos de la clase padre. Debemos tener en cuenta el keyword `**super**`. Este keyword, está haciendo referencia a la clase de la que extiende el método hijo. En algunas ocasiones vamos a ver que tenemos super.toString(), o algo similar, en estos casos debemos decidir si vamos a usar este super.método o no. En caso de no querer usarlo, tenemos que eliminarlo.
+
+--Debemos tener en cuenta que para heredar en Dart, tenemos que usar el keyword extends.
+
+
+-Dentro de nuestras clases tenemos 2 principales componentes:
+
+**A --> Instance variables** (instance variables == fields, las instancia de variables dentro de nuestras clases se conocen también como fields)
+
+--Tenemos gran variedad de formas para declarar las variables dentro de nuestra clases, pero se recomienda usar el tipo de dato que vamos a usar (mejor que usar var, lo recomendable es usar el tipo de dato). Debemos tener en cuenta una serie de reglas que aplican a las variables que se han creado dentro de nuestra clases:
+
+**--IMPORTANTE--**
+1-Cualquier campo que creamos dentro de una clase va a tener un getter generado automáticamente por este. Este es la razón por la cual sin tener que definir ningún getter, vamos a poder realizar lo siguiente. Class.field. Debemos tener en cuenta que esto es una particularidad de Dart, que no vamos a tener en otros lenguajes, e incluso aquí también vamos a tener que crear getter en algunas ocasiones para propiedades privadas y otras situaciones peculiares. Debemos tener en cuenta que las variables privadas (estas son declaradas con _delanteDelNombre, estas no va a poder ser accedidas desde fuera de la clase en donde fueron creadas).
+
+2- Sólo no final fields y late final fields van a tener un método setter por defecto. Los fields normales no van a poder ser setteados desde fuera de la clase. Sólo podemos settear su valor en su declaración o en el constructor de la clase. 
+
+--Vamos a realizar un repaso de las diferentes formas que vamos a poder declarar nuestras variables y las diferencias que esto va a tener en nuestros programas.
+
+`int? a;`
+`int b = 1;`
+
+`late int d;`
+`late final int e;`
+`late final int f = 5;`
+
+`static int g = 6;`
+`static late int h;`
+`static late int i = 9;`
+`static late final int j;`
+
+`static const int k = 18;`
+
+--> Tras esto debemos recordar lo siguiente:
+-Las variables dentro pueden ser:
+
+nullable: contener un valor nulo o no
+
+no nullable: No pueden contener un valor null, por lo que tienen que ser inicializadas en la declaración o en el constructor. Para poder inicializarla después vamos a tener que usar late en estas variables.
+
+late: Significa que vamos a asignarle el valor más tarde, antes de realizar acceder a estas. Esto puede arrojarnos null o un error. Esto va a depender de si le damos un valor o no antes de acceder a ellas. Así como arrojará un error o no en función de si es nullable o no nullable. Importante, debemos tener en cuenta que cuando usamos late, pero inicializamos dicha variable en ese momento, esto significa que esta ha sido inicializada de una forma lazy, por lo que la asignación del valor a la variable no va a tomar efecto hasta que usemos dicha variable por primera vez, esto se usa para mejorar el rendimiento en ciertas ocasiones en donde realizamos cálculo pesado u operaciones que pueden tomar cierto tiempo en realizarse y de las cuales no necesitamos el resultado en el mismo momento.
+
+final: Significa que sólo vamos a poder asignar el valor una vez a estas variables, tras asignarles un valor, no vamos a poder realizar una modificación de este.
+
+static: Significa que no tenemos que crear una instancia de la clase en donde está esta variable para poder acceder a ella. Para acceder a ella, sólo vamos a tener que usar el nombre de la clase y el field o propiedad que queremos acceder o usar.
+
+-const significa que el valor es constante e inmodificable. Debemos recordar que const se asigna en tiempo de compilación y final en tiempo de ejecución. Debemos tener esto en cuenta para saber cuando debemos usar cada una de estas. Así como const, va a tener un valor predeterminado que no puede cambiarse asignado en la declaración de la variable, mientras que en final , este valor sólo puede ser asignado una vez y después no puede cambiarse
+
+
+
+**B --> Métodos**
+
+
+
+
+
+
 
