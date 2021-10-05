@@ -1455,7 +1455,7 @@ no nullable: No pueden contener un valor null, por lo que tienen que ser inicial
 
 late: Significa que vamos a asignarle el valor más tarde, antes de realizar acceder a estas. Esto puede arrojarnos null o un error. Esto va a depender de si le damos un valor o no antes de acceder a ellas. Así como arrojará un error o no en función de si es nullable o no nullable. Importante, debemos tener en cuenta que cuando usamos late, pero inicializamos dicha variable en ese momento, esto significa que esta ha sido inicializada de una forma lazy, por lo que la asignación del valor a la variable no va a tomar efecto hasta que usemos dicha variable por primera vez, esto se usa para mejorar el rendimiento en ciertas ocasiones en donde realizamos cálculo pesado u operaciones que pueden tomar cierto tiempo en realizarse y de las cuales no necesitamos el resultado en el mismo momento.
 
-final: Significa que sólo vamos a poder asignar el valor una vez a estas variables, tras asignarles un valor, no vamos a poder realizar una modificación de este.
+final: Significa que sólo vamos a poder asignar el valor una vez a estas variables, tras asignarles un valor, no vamos a poder realizar una modificación de este. Estas variables van a tener la asignación de su valor, en la declaración de su variable o en el constructor
 
 static: Significa que no tenemos que crear una instancia de la clase en donde está esta variable para poder acceder a ella. Para acceder a ella, sólo vamos a tener que usar el nombre de la clase y el field o propiedad que queremos acceder o usar.
 
@@ -1463,8 +1463,145 @@ static: Significa que no tenemos que crear una instancia de la clase en donde es
 
 **--CONSEJO--** Para poder entender mejor las variables es recomendable leer los modificadres de dichas variables de izquierda a derecha, de esta forma vamos a tener mejor comprensión de cómo se va a comportar esta variable.
 
+--> En la mayoría de las situaciones vamos a usar _final _variables o _late final_ variables en nuestros programas. Idealmente desde una OOP perspectiva no es recomendado modificar las propiedades de una clase desde fuera de dicha clase. Por lo que vamos a tener idealmente van a ser propiedades final que van a ser asignadas desde dentro de la clase
+
 
 **B --> Métodos**
+-Los métodos son funciones que son definidas dentro de una clase. Uno de los métodos más importantes que debemos conocer son los constructores.
+
+Como hemos mencionado anteriormente cualquier clase que creamos en Dart, va a tener un constructor, aunque no lo hayamos creado, este viene por defecto. Un constructor es un método que es llamado cuando una clase es instanciada en un objeto. Podemos crear un constructor de diferentes formas. 
+
+Para crear un constructor, tenemos que crear usando el mismo nombre que hemos usado para nuestra clase. Esto lo podemos hacer simplemente con el nombre de la clase y añadiendo (). Ej:
+
+`class A{`
+`A();`
+`}`
+
+Pero también podemos crear el cuerpo del constructor añadiendo un cuerpo. Debemos tener en cuenta dos grandes diferencias a cuando estamos creando funciones. En los constructores no tenemos que usar ; al final de la creación de estas. También debemos tener en cuenta que los constructores no tienen un return type (Esto es el tipo de retorno que usamos en las funciones). Esto se debe a que los constructores simplemente están instanciando un objeto del mismo tipo que la clase.
+
+--Debemos tener en cuenta que cuando instanciamos una clase, las propiedades que hemos creado en esta, son instanciadas primero, esto nos va a permitir poder asignar valor a propiedades que no han sido asignadas en nuestro constructor usando propiedades que sí tienen un valor asignado. Debemos tener en cuenta que las propiedades static no pueden ser setteadas dentro del constructor de una clase, ya que existen previamente a la instancia de la clase, debemos tener esto en cuenta para evitar errores. Esto se debe a que las propiedades static son class wide accesible o accesible desde toda la clase.
+
+
+-Como el contructos es una función podemos crear parámetros en estos.
+
+-El uso del keyword _this_, es usado cuando tenemos ambigüedades en nuestras clases, cuando usamos this, nos estamos refiriendo a this.class, esto significa que cuando lo usamos nos estamos refiriendo a la clase en la que estamos. Sólo debemos usar esto cuando tengamos ambigüedades en nuestro código. En caso de no tener ambigüedades, no tenemos que usar el keyword this en nuestros programas.
+
+Debemos tener en cuenta que los constructores de nuestras clases son un tipo especial de funciones por lo que estas funciones especiales nos aportan ciertas ventajas para trabajar con las clases en nuestro programa. Por lo que en el caso de tener propiedades que no han sido inicializadas en nuestra clase, vamos a poder realizar la inicialización de estas en un lugar especial del constructor llamada la lista de inicializaciones o initializer body. Para acceder a esta tenemos que usar (:), esta lista de inicializaciones va a ser accedida antes que el cuerpo de nuestro constructor, por lo que podemos inicializar nuestras propiedades ahí de forma segura. En la lista de inicializaciones podemos realizar la inicialización de todas las propiedades que deseemos e incluso podemos realizar la inicialización de todas ellas, así no tendremos que usar el cuerpo del constructor. Por lo que podemos realizar la asignación de valores tanto en el cuerpo del constructor como en la lista de inicializaciones, pero debemos tener cuidado con las propiedades que deben ser inicializadas antes del cuerpo del constructor, estas deberán ser inicializadas en la lista de inicializaciones. Ej:
+
+--> Vamos a crear un constructor con el cuerpo del constructor, debemos recordar que cuando usamos this, estamos haciendo referencia a la clase en la que estamos, por lo que si hacemos this.a, estamos haciendo referencia al a de nuestra clase y no al parámetro que estamos pasando en el constructor:
+
+`class A {`
+
+`int a,b,c;`
+
+`A(int a, int b, int c){`
+`this.a = a;`
+`this.b = b;`
+`this.c = c;`
+
+`}`
+`}`
+
+--> Ahora vamos a usar la lista de inicializaciones, aquí podemos realizar ciertas inicializaciones, por ejemplo en el caso de que tengamos que inicializar algunas propiedades antes de hacer uso de estas. Pero también podemos realizar la inicialización de todas las propiedades de nuestra clase en esta lista y podemos prescindir del cuerpo del constructor. Pero debemos tener en cuenta que no podremos dar una nuevo valor a las propiedades que ya han sido asignadas/inicializadas previamente, desde la lista de inicialización, para eso tendremos que hacerlo desde dentro del cuerpo del constructor:
+
+`class A {`
+
+`int a,b,c;`
+
+`A(int a, int b, int c) : 
+ this.a = a, this.b = b, this.c = c;
+`}`
+
+
+--Ahora que ya sabemos esto, vamos a mostrar otra forma para crear un constructor, vamos a inicializar todos los parámetros usando this. Debemos tener en cuenta que aunque hagamos esto, vamos a poder inicializar algunas propiedades dentro de la lista de parámetros de nuestra función. Incluso podemos hacer esto dentro de para las propiedades que no sean finales dentro del cuerpo de nuestro constructor:
+
+`A(this.a, this.b, this.c);`
+
+--Para que este constructor en lugar de tener argumentos posicionales, tenga argumentos con nombre, named parameters. Tenemos que rodearlos con {}. Cuando hacemos esto, estamos convirtiendo a todos los parámetros en opcionales, por lo que vamos a tener que usar el keyword required para los parámetros que sean requeridos y no usar esto para los que no sean requeridos o que sean final. Debemos tener en cuenta que los parámetros privados no pueden estar dentro de los parámetros de opcionales, por lo que cuando tengamos que manejar este tipo de situaciones, vamos a tener que pasar primero los parámetros privados como positional parameters y después dentro de {}, vamos a pasar los named parameters ya sean estos opcionales o required.
+
+--Estamos mostrando los diferentes tipos de constructores que vamos a tener, no obstante la mayoría del tiempo vamos a tener varias propiedades de tipo final que va a ser inicializadas en el constructor de la clase. Algunos de estos puede que sean late o no, pero la mayoría del tiempo vamos a estar usando esto, y no vamos a necesitar usar lo demás que hemos estado viendo.
+
+-Podemos tener un número ilimitado de constructores para nuestras clases. Para esto podemos crear tantos constructores como necesitemos. Para esto vamos a usar el nombre de nuestra clase y . con un nombre para este constructor. Ej:
+
+--> Esto sería un constructor básico
+`A();`
+--> Named constructor para nuestra clase:
+`A.zero();`
+
+`A.zero() : x = 0, y = 0;`
+
+--Este tipo de constructor va a tener las mismas propiedades que los constructores anteriores. Por lo que vamos a poder usar la lista de inicializaciones y el cuerpo de la función en los casos en los que esto sea necesario.
+
+--La mayoría de las veces vamos a usar named constructor cuando estemos creando constructores para parsear json a una clase que tengamos en nuestro programa. Esto es cuando creamos nuestro constructores(En caso de ser A.fromJson) fromJson y toJson, para poder parsear de json a una clase o de una clase a json.
+
+
+-Otra funcionalidad especial de los constructores de Dart es que podemos usarlos para redireccionar a otro constructor. 
+[link | 4:49:19](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN)
+
+
+--Ahora debemos recordar las diferencias que hay entre const y final. Debemos tener esto en cuenta ahora que vamos a crear un compile time constant Object convirtiéndolo en un objeto constante.
+
+--Para esto tenemos que crear un constructor con const, para poder crear un constructor usando la palabra const, todos los campos que tenga este constructor tienen que ser final, de otra forma, no vamos a poder crear un constructor usando el keyword const. **--IMPORTANTE--**. A pesar de haber creado el constructor de la clase como const, cuando vayamos a crear las instancias de las clases, vamos a tener que usar const también, esto lo podemos reazalir precediendo al nombre de la variable o cuando estamos asignando el valor a nuestra variable, pero debemos hacerlo. En caso de no hacer esto, la instancia de nuestro constructor no va a ser constante y no vamos a estar mejorando el rendimiento nuestra aplicación. Debamos estamos mostrando como tenemos que crear las instancias de nuestra clase para que sean constantes. Ej:
+
+`class Point{`
+
+ `const Point({required this.x});`
+
+`final int x;`
+
+`}`
+
+`void main(){`
+
+`const p1 = Point();`
+`var p2 = const Point();`
+`Point p3 = const Point();`
+`}`
+
+--Debemos tener en cuenta el siguiente caso, cuando estemos trabajando con una lista de valores de una clase. En estos casos en lugar de tener que usar const delante de cada una de las instancias de la clase, nos basta con usar const delante del nombre de la lista que estamos creando. Ej:
+
+`const listOfPoints = [`
+ `Point(),`
+ `Point(),`
+`];`
+
+
+
+**-Factory constructor**
+--Hasta ahora todos los constructores han retornado una instancia de la clase en donde los hemos declarado. Pero en caso de que queramos tener más control sobre estos, como en caso de querer crear un punto que sea generado de forma automática aleatoriamente y queremos evaluarlo para ver si es true o false. Tras haber creado esto, vamos a darnos cuenta que no podemos retornar (return) un valor en un constructor normal. Por lo que vamos a tener que convertir el constructor en un factory constructor, usando el keyword factory. Para convertir un constructor normal en un factory, tan sólo tenemos que preceder este con un factory. Debemos tener en cuenta que tampoco podemos usar this, en los factory. Ej:
+
+`Point.random({required bool isPositive}){`
+
+`int x = 0;`
+`}`
+
+--> Para poder convertir este named constructor en un factory, tan sólo tenemos que hacer lo siguiente:
+
+`factory Point.random({required bool isPositive}){`
+ `return isPositive;`
+`}`
+
+
+--Como no podemo usar this, dentro de los factory, no podemos inicializar valores dentro de estos. Gracias a los factory, podemos retornar valores en estos tipos de constructores.
+
+--Debemos realizar una puntualización. Lo que retornemos en los factory tiene que ser un return de una instancia de la misma clase que fue creada o de la clases que extienda. Pero no podemos retornar un String.
+
+
+**-Singleton pattern**
+--El patrón Singleton dice que sólo tiene que haber una instancia de cierta clase en todo nuestro programa. Los factory pueden usarse aquí también. La forma de crear un Singleton es la siguiente:
+
+`class Singleton{`
+
+ --> A `Singleton._privateConstructor();`
+ --> B `static final _instance = Singleton._privateConstructor();`
+--> C `factory Singleton() => _instance;`
+
+`}`
+
+Primero vamos a crear un named constructor privado para nuestra(A). Tras esto vamos a crear una instancia de una variable que va a ser static final y privada, a esta le vamos a asignar el valor de nuestro constructor privado (B). Como último paso vamos a crear un factory Singleton(), que va a retornar la instancia privada que hemos creado en el paso B (C).
+
+--Este patrón nos va a permitir que sólo tengamos una instancia de esta clase a lo largo de todo nuestro programa, por lo que en cualquier lugar que creemos una instancia de Singleton, en realidad vamos a estar refiriéndonos a la misma instancia de esta clase, ya que tan solo tenemos una instancia única.
+
 
 
 
