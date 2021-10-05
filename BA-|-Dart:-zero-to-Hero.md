@@ -1449,7 +1449,7 @@ Podemos sobreescribir los métodos de la clase padre. Debemos tener en cuenta el
 --> Tras esto debemos recordar lo siguiente:
 -Las variables dentro pueden ser:
 
-nullable: contener un valor nulo o no
+nullable: contener un valor nulo o no. Las variables que no son finales, ya sean nullable o no nullable, estas pueden ser asignadas más de una vez a lo largo de nuestro programa
 
 no nullable: No pueden contener un valor null, por lo que tienen que ser inicializadas en la declaración o en el constructor. Para poder inicializarla después vamos a tener que usar late en estas variables.
 
@@ -1459,8 +1459,9 @@ final: Significa que sólo vamos a poder asignar el valor una vez a estas variab
 
 static: Significa que no tenemos que crear una instancia de la clase en donde está esta variable para poder acceder a ella. Para acceder a ella, sólo vamos a tener que usar el nombre de la clase y el field o propiedad que queremos acceder o usar.
 
--const significa que el valor es constante e inmodificable. Debemos recordar que const se asigna en tiempo de compilación y final en tiempo de ejecución. Debemos tener esto en cuenta para saber cuando debemos usar cada una de estas. Así como const, va a tener un valor predeterminado que no puede cambiarse asignado en la declaración de la variable, mientras que en final , este valor sólo puede ser asignado una vez y después no puede cambiarse
+-const significa que el valor es constante e inmodificable. Debemos recordar que const se asigna en tiempo de compilación y final en tiempo de ejecución. Debemos tener esto en cuenta para saber cuando debemos usar cada una de estas. Así como const, va a tener un valor predeterminado que no puede cambiarse asignado en la declaración de la variable, mientras que en final , este valor sólo puede ser asignado una vez y después no puede cambiarse.
 
+**--CONSEJO--** Para poder entender mejor las variables es recomendable leer los modificadres de dichas variables de izquierda a derecha, de esta forma vamos a tener mejor comprensión de cómo se va a comportar esta variable.
 
 
 **B --> Métodos**
