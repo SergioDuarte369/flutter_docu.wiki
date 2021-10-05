@@ -1600,11 +1600,126 @@ Debemos tener en cuenta que los constructores de nuestras clases son un tipo esp
 
 Primero vamos a crear un named constructor privado para nuestra(A). Tras esto vamos a crear una instancia de una variable que va a ser static final y privada, a esta le vamos a asignar el valor de nuestro constructor privado (B). Como último paso vamos a crear un factory Singleton(), que va a retornar la instancia privada que hemos creado en el paso B (C).
 
---Este patrón nos va a permitir que sólo tengamos una instancia de esta clase a lo largo de todo nuestro programa, por lo que en cualquier lugar que creemos una instancia de Singleton, en realidad vamos a estar refiriéndonos a la misma instancia de esta clase, ya que tan solo tenemos una instancia única.
+--Este patrón nos va a permitir que sólo tengamos una instancia de esta clase a lo largo de todo nuestro programa, por lo que en cualquier lugar que creemos una instancia de Singleton, en realidad vamos a estar refiriéndonos a la misma instancia de esta clase, ya que tan solo tenemos una instancia única. Esto lo podemos comprobar con una simple prueba. Creamos don instancias de la clase que hemos creado como Singleton. Tras esto vamos a comprobar con el operador identical si estas son exactamente iguales. Así lo hacemos:
+
+`Singleton s1 = Singleton();`
+`Singleton s2 = Singleton();`
+`identical(s1,s2);`
+`print("identical(s1,s2) --> ${identical(s1,s2)}");`
+
+--Ahora podemos hacernos la pregunta de por qué creamos un Singleton cuando podemos crear clases y usar const. Incluso cuando creamos un constructor con const, después cuando creamos las instancias tenemos que usar const en estos, por lo que el patrón Singleton nos está ayudando a poder crear esto de forma más sencilla. Aparte de esto tenemos otra diferencia pero la vamos a ver más adelante
 
 
+**-Instance methods**
+--ESto son los métodos(llamamos métodos a las funciones que se crean dentro de una clase) que tenemos dentro de nuestras clases que van  a servir para un propósito concreto.
 
 
+**-Operators**
+Esto son instance methods con un nombre especial. Estos nos ayudan a realizar operacioens como sumas, restas y así con gran cantidad de operaciones. Estos se crean de la siguiente forma:
+
+`Point operator +(Point p) => Point(x: x + p.x, y: y + p.y);`
+
+`Point operator -(Point p) => Point(x: x - p.x, y: y - p.y);`
+
+--> Después de haber creado esto podemos realiazr p1 + p2; --> Así como realizar p1 - p2;
+
+--De esta forma podemos realizar ciertas operaciones específicas en nuestros programas.
+
+
+**-Getters & Setters**
+-Estos también son métodos que podemos encontrar dentro de una clase en Dart.
+
+Cuando estamos accediendo a una propiedad de una clase, realmente estamos llamando un getters de esa propiedad. Una ventaja de Dart es que cada propiedad dentro de una clase va a tener un getter implícito, esto es similar al constructor que se crea de forma automática cuando creamos una clase, aunque nosotros no lo hayamos creado, es invisible pero existe. Podemos crear getter adicionales para poder realizar operaciones adicionales. Aquí tenemos los getters corrientes que vienen creados de forma automática con las propiedades de nuestra clase, así como vamos a crear otros para realizar ciertas operaciones. Ej:
+
+`final int x;`
+--> Getter normal
+`int get x => x;`
+
+-->Getters creados para que nos traigan o devuelan algo en concreto, esto va a ser usado para realiazr distintas operaciones:
+
+`int get sum => x + y;`
+`int get diff => x - y;`
+
+--Después para poder acceder a estos getters, vamos a usar el `nombreClase.getter`
+
+-Los setters son usados para settear el valor de una propiedad, estos los creamos de la siguiente forma:
+
+`set manufacturedYear(int value) => age = 2021 - value;`
+
+Tras esto podemos hacer uso del setter de la siguiente forma, sólo realizando lo siguiente vamos a estar setteando el valor:
+
+`car.Manufacturer = 2006;`
+
+
+**-Static methods**
+-Estos son similares a las propiedades static, estos métodos existen sin la necesidad de que tengamos que crear una instancia de la clase en la que viven. Como resultado, esto pueden interactuar con las propiedades static en nuestra clase, sin tener que crear instancias de estas. 
+
+
+## Dart Classes part 2 (Advance topics)
+Vamos a ver concetos de varias clases, ya que cuando trabajamos vamos a crear numerosas clases y vamos a trabajar cómo realiazr implementaciones y cómo nos apoyamos entre todas las clases que tenemos en nuestro programa.
+
+
+### Inheritance
+Dart es un verdadero Object oriented programming language. Todo lo que hay en Dart es un Objeto. Esto nos lleva a deducir lo siguiente:
+
+A--> Todo lo que crear será un objeto instanciado de una clase.
+
+B--> Todas las clases que creemos van a heredar por defecto de la clase Objeto. Ya que Objeto es la clase top en la jeraquía de Dart.
+
+Todas las clases por defecto heredan de Object aunque nosotros no veamos el keyword extends en estas, todas heredan de Object, excepto la clase Null.
+
+**-Qué signigica herencia?**
+--La herencia es la capacidad por la que podemos compartir el comportamiento de una clase en diversas clases haciendo que estas hereden de la primera. Cuando esto ocurre, vamos a tener una clase hija que es la que hereda de nuestra primera clase y una clase padre que es la que está siendo heredada por la clase hija.
+
+Cuando hacemos herencia de una clase, los métodos(incluso los constructores de la clase padre) y propiedades de la clase padre van a poder ser accedidos desde la clase hija. Cuando extendemos de una clase padre, la clase hija va a tener que implementar los constructores de la clase padre. Para esto tenemos que hacer uso del keyword super(), Ej Así estaríamos creando el constructor de la clase padre en nuestra clase hija, estamos usando super(name: name); ya que la clase padre tenía un constructor así:
+
+`Animal({required this.name});`
+
+`class Bird extends Animal {`
+
+`Bird(String name) : super(name: name);`
+`}`
+
+
+**--Super**
+[link | 5:05:00](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN)
+
+
+Este keyword viene de super-class o baseclass o de la clase que esta asentada encima de la clase que estamos creando.
+
+Debemos tener en cuenta que anteriormente hemos mencionado que:
+
+_this_: se usa para referirnos a la clase actual.
+_super_: se usa para la clase que está justo encima de la clase en la que estamos.
+
+
+--Debemos tener en cuenta que siempre tenemos una clase encima de nosotros, esta puede ser la clase de la que estamos extendiendo o la que clase que está por defecto por encima de las que nosotros creamos, es decir, la clase Object.
+
+--Por lo que cuando usamos super, en una clase hija es para acceder a la clase padre, cuando estamos haciendo super(), aquí estamos ejecutando la clase padre. Cuando vemos el siguiente código.
+`Bird(String name) : super(name : name);`
+
+--El código anterior es el constructor de la clase hija con el argumento name, usamos los : para la lista de inicializaciones, en este caso vamos a inicializar el constructor de la clase padre, pero le estamos pasando el name que hemos creado en la clase Bird para el argumento de la clase padre, que estamos llamando en este caso con super();
+
+En caso de que tuviéramos un named constructor en la clase padre, podríamos haber accedido a este desde la clase hija usando _super.namedConstructor_. No debemos tener miedo y tenemos que hacer uso de super para acceder a la clase padre.
+
+
+--Ahora que tenemos estos conecptor, podemos crear otra clase que va a extender de la clase Bird (Bird es hija de la clase Animal)
+
+
+--En esta caso la clase hija de la clase hija de Animal, va a ser mostrando los métodos de la clase padre de su padre. 
+
+
+**-Polimorphism**
+-El polimosfismo es cuando tomamos un método de la clase padre pero realizamos nuestra propia implementación en la clase actual. Para poder realizar esto vamos a tener que usar el keyword @override, tras esto vamos a escribir el método tal y como lo teníamos anteriormente pero con los cambios que quremos realizar en este método.
+
+
+**--IMPORTANTE--**
+-Debemos tener en cuenta que a diferencia de otros lenguajes de programación, la herencia en Dart sólo puede extender de una sóla clase. Esto quiere decir que si tenemos una clase B que hereda de A. La clase B no puede extender de C también. Esta clase sólo puede heredar de una clase. Aunque una clase puede ser usada como padre para heredar en múltiples clases en nuestro programa.
+
+--En este momento debemos estar preguntándonos, que todas las clases extiende de Object por defecto, entonces que ocurre cuando estamos heredando de una clase con la herencia que recibimos de Object. En estos casos cuando heredamos de una clase, la herencia que teníamos por defecto de Object, es sustituída por la clase que hemos indicado que queremos extender de ella. Pero la clase padre de nuestra clase hija, si no está extendiendo de una clase, esta va a extender/heredar de Object, por lo que la clase hija de su clase hija, la cual su herencia fue sustituida por la herencia de otra clase, de forma indirecta está recibiendo la herencia de la clase Object aunque no sea de forma directa.
+
+
+**--IMPORTANTE--** Covariant. Usamos este keyword en determinados casos. Podemos destacar que cuando creamos varias clases que extiende de una clase padre, pero tras esto queremos sobreescribir un método de la clase padre usando en los argumentos de un método un tipo de dato distinto, para evitar los errores que nos va a arrojar el editor, vamos a usar el keyword covariant previamente al argumento que estamos modificando en la clase hija y que queremos que lo implemente de forma diferentes al método de la clase padre. Además de esto vamos a tener que usar el keyword @override al igual que cuando realizamos cualquier sobreescritura de métodos normal.
 
 
 
