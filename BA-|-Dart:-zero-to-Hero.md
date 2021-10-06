@@ -1983,13 +1983,114 @@ Por ejemplo un Stack es una lista que funciona como un lifo, esto quiere decir l
 
 --Lo mejor de los tipos de datos genéricos es que podemos usarlos tanto en las clases como en los métodos. Los genéricos hacen que todo sea más abstracto, más universal, más ampliamente compatible.
 
+Podemos plantear que en lugar de usar genéricos, podríamos usar datos de tipo dynamic. Esto no es correcto, ya que cuando estamos creando datos de tipo dynamic, estos no se comprueba el tipo y si todo lo relacionado con estos es correcto hasta que se corre la aplicación. Por el contrario cuando trabajamos con datos genéricos todo es type safe por lo que vamos a poder ver las correciones y fallos en el momento y esto va a ayudarnos, por lo que cada error o warning va a poder ser detectado antes incluso de la compilación del código.
+
+--Cuándo y cómo usar tipos de datos genéricos. 
+-1-Cuando necesitamos implementar estructuras de datos de nuestra propia creación.
+-2-El porque de usarlos es que nos van a evitar tener que reimplementar la misma clase para cad tipo de dato, esto nos ayuda a mejorar tanto nuestro código, como nuestra productividad, así como a crear un código de mayor nivel.
+-3-Ciertas partes de nuestro código es repetitivo, cuando tenemos ciertas funciones de forma repetitiva pero con diferentes tipos de datos, en estas ocasiones es recomendable crear tipos de datos genéricos para poder mejorar nuestro código y evitar tener que crear métodos individuales para cada una de estas.
+-4-Este nos va a ayudar a tener que crear código repetido
+-5-La mayoría del tiempo nos vamos a encontrar pedazos de código que implementan genéricos sin darnos cuenta.
 
 
+## Dart Libraries & Private Fields
+-Las librerías en Dart son una parte importante de Dart.
+
+Todos los archivos que tienen una extensión .dart, es una librería, cada vez que creamos un proyecto nuevo, en realidad estamos creando una librería. Todo las implementaciones tienen que ser creadas en el lib. Todo lo que está fuera sigue siendo una library, pero lo único que podemos acceder desde fuera de esta clase es lo que tenemos en el lib. Por lo que si creamos archivos fuera de lib, no vamos a poder realizar la importacion de esto al resto. Por ejemplo si creamos una carpeta bin y dentro de esta creamos un archivo, este no va a poder ser importado a nuestra carpeta lib.
 
 
+--No necesitamos usar el keyword library, ya que este es creado por defecto. Cuando este no es definido vamos a tener un library que va a ser definido por defecto. Cuando no usamos el keyword library con un nombre, automaticamente se va a crear un tag único basado en su path. Nosotros podemos usar el keyword library para poder crear un nombre que nosotros deseemos a nuestra library. En ciertas ocasiones en requerido usar el keyword library.
+
+En cuanto a los private fields, debemos tener en cuenta que estos sólo se pueden usar dentro del mismo archivo en donde fueron creados. Hay una peculiaridad y es que podemos usarlos incluso en otras clases que creamos dentro de dicho archivo, aunque estas clase sea distinta de la clase en la que fue creada. Quizás nos preguntamos por qué se puede hacer esto.
+
+--Dart tiene una particularidad, Dart no ofrece class private fields. Esto pasa en otros lenguajes en los que las propiedades privadas tan sólo son accesibles dentro de la clase en la que han sido creadas. En Dart tenemos Library private fields, lo que significa que las propiedades privadas van a existir dentro de la librería en donde fueron creadas. Como hemos dicho anteriormente en Dart todos los archivos son librerías, lo que nos lleva a que las propiedades privadas en Dart van a estar accesibles en todo el archivo en donde fueron creadas y no sólo en la clase en la que fueron creadas.
+
+--Esto nos lleva a que cada archivo o librería va a estar separado por 1 feature en 1 archivo, esto se realizar para evitar errores y mezclar propiedades que nos lleven a errores en nuestra aplicación.
+
+--Sólo los métodos y propiedades van a poder ser usadas cuando importamos nuestras librerías. Incluso las top level propiedades y métodos sólo van ser compartidos cuando importamos una librería cuando estos son públicos, cuando son privados esto no van a ser importados ni accedidos desde otro archivo.
+
+--Una librería puede estar compuesta por una o múltiples archivos. Estas dejarán de ser librerías independientes y van a ser parte de la misma librería aunque estén en diferentes archivos. Para poder realizar esto vamos a tener que usar **part y part of keywords**
+[link | 6:06:00](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN)
+
+--Cuando queremos que una librería sea parte de otra tenemos que realizar lo siguiente. En la primera librería usaremos el keyword **library **con el nombre que queramos darle a esta librería, tras esto vamos a usar **part **"nombre_segunda_librería", o el path de la segunda librería para sea incluída como parte de esta. En la otra librería que queremos que sea parte de esta, vamos a usar **part of **"nombre_primera_librería". En la segunda que quremos que forma parte de la primera librería vamos a usar **part of** y el nombre de la primera librería, o el path de la primera.
+
+Podemos tener más de un archivo que extienda a nuestra librería.
+
+Debemos tener en cuenta un par de detalles.
+
+-1-Sólo podemos usar part of en los archivos que son extensiones del archivo principal, en caso de que queramos realizar la importación de otra librería, esto vamos a tener que realizarlo en la clase principal, ya que en las clases que son "extensiones" de la librería principal, no vamos a poder realizar otras importaciones, aunque tras realizar la importación en la clase padre, vamos a tener acceso desde las clases que extienden a la principal.
+
+-2-Todas las extensiones de los archivos pueden acceder tanto a las propiedades y métodos privados y públicos ya que son parte de la misma librería aunque estén en diferentes archivos.
+
+-3- Cuando queremos tener acceso a algo que está dentro del método de extension, todos los demás archivos que son parte de esa librería serán también incluídos en la importación.
+
+--Cuando tengamos librerías en las que los métodos que tenemos en una librería que lo componen podemos usar lo siguiente para sólo mostrar una parte de esta librería en lugar de tener toda la librería. Esto nos va a ayudar a poder ahorra espacio en nuestros programas.
+
+--Cuando queremos exportar las diferentes librerías que tenemos dentro de una librería grande, vamos a usar **export **keyword, seguido del path que tiene la librería, así vamos a exportar tan sólo lo que queremos exportar de dicha librería.
+
+--Tras esto podemos querer tener todas la librería principal o tan sólo tener una de las librerías más pequeñas que lo componen. En caso de que sólo queramos tener una de estas librerías que componen nuestra librería grande. Para esto vamos a usar el keyword show y usar el nombre de la parte que quremos mostrar de esta librería.
+
+--Las librerías tienen que ser creadas dentro del lib, debemos tener en cuenta que cuando estamos en lib y queremos traer una librería que está fuera de lib, o cuando estemos fuera de lib y queramos traer una librería que está dentro de lib, tenemos que usar package y el nombre del paquete. No debemos usar el path hacia este paquete sin usar package. NO debemos hacer eso
+
+--Nunca debemos alcanza dentro o fuera de la carpeta folder usando importaciones relativas, cuando lo necesitemos tenemos que usar la directiva package.
+
+--Cuando estemos dentro del lib folder si podemos usar path relativos para hacer esto, pero NO debemos hacerlo cuando estemos fuera de lib ni cuando estemos dentro para traer una librería que vive fuera de lib.
+
+--Debemos tener en cuenta que cualquier librería que contenga implementaciones específicas de un paquete debería estar situado dentro del lib folder.
+
+--Todos los archivos son una librería a menos que:
+a-Queramos tener múltiples archivos dentro de nuestra librería, usando el part & part of approach.
+b-Que queramos tener múltiples librerias dentro de una más grande para lo que vamos a usar el export approach.
+
+--No debemos traer librerias dentro o fuera del lib folder usando path relativos, para esto tenemos que usar siempre el **package **directive.
 
 
+## Dart Testing
+Vamos a ver todos los tipos  de test que podemos tener.
 
+-Unit testing
+-Componenet testing
+-End to End testing
+
+-Debemos tener en cuenta la importancia que tiene realizar test a nuestro código.
+
+--Debemos tener en cuenta la importancia de los test, cuando estamos creando código ya sea para un proyecto personal, o para un concurso, la forma de comprobar de rapidamente que todo funciona va a ser creando test. Supongamos que estamos en un concurso, el jurado para comprobar si el código es correcta va a tener unos test previamente escritos, que van a correr y comprobar si nuestro programa los supera o no y en función de esto determinar si hemos superado los objetvos.
+
+--Debemos tener en cuenta que probar nuestra aplicación usandola y probando que no tenemos errores, incluso podemos ir a nuestro main, usar ciertos valores en nuestros métodos y así probar nuestra aplicación. Puede que esta opción sea más rápida en ciertas ocasiones, pero no es la apropiada ni la más correcta. En cambio podemos escribir ciertos test que se van a correr de forma automática y vamos a ver cómo se ha comportado nuestro código. Esta es la forma correcta de hacerlo, aunque no es la más rápida. Cuando llevamos a cabo test automatizados y tenemos un 100% de los test pasados, en estos caso vamos a saber que la implementación que hemos realizado funciona como esperábamos.
+
+
+--Debemos tener en cuenta que cuando estamos creando un programa grande vamos a tener archivos que van a depender unos de otros, realizar implementaciones unos de otros y estas dependencias van a provocar errores, por lo que cuando vamos a crear una aplicación mediana o grande vamos a tener que crear test para poder estar seguros que nuestra aplicación funciona, cuando esta haya pasado nuestro test en la aplicación.
+
+
+--Para poder tener un 100% cobertura de nuestro código, esto significa que tenemos un test para cada línea de nuestro código, vamos a tener que clonar nuestro lib folder y tenerlo en nuestra carpeta test, pero en cada archivo vamos a concatenar _test para saber que este archivo es un test para nuestro código.
+
+**-Unit test**
+Estos son los tipos de test más sencillos y directos que podemos tener, esto se centran en pequeños pedazos de código testeable como las funciones, clases, métodos y variables.
+
+--Cuando estamos escribiendo tests, debemos tener en cuanta las variantes en las que la aplicación puede funcionar, las que no pueden funcionar, así como las que pueden causar el crash de nuestra aplicación.
+
+--En estos tipos de test vamos a tener test para crear cada uno de estos, dentro de cada test, vamos a tener una descripción para este test, debemos crear una que nos ayude a identificar el tipo de test que estamos trabajando para que en caso de tener errores podamos identificar de qué test se trata facilmente. También vamos a tener la función expect, en donde vamos a tener las funciones o variantees que esperamos que funciones como que no funciones. Aquí vamos a tener que crear la función o lo que queremos testear, así como el resultado que esperamos tener cuando es test se ejecute.
+
+--También tenemos groups aquí vamos a tener una forma de poder organizar de forma más fácil los diferentes tipos de test que vamos a tener en nuestra aplicación.
+
+--Todos los test pueden ser ejecutados tanto desde la terminal como desde nuestro desde vscode.
+
+
+**-Component "Widget" Test**
+Estos van a ser los encargados de verificar que un componente , el cual usualmente consiste de múltiples clases se va a comportar como se espera.
+
+Un test de componentes va a requerir frecuentemente, el uso de mock objets (estos son objetos que imitan la acciones del usuario, los eventos, así como las instancia hijas de los componentes,etc)
+
+--Mocking significa que nosotros no vamos a tener que presionar un botón para ver cómo se comporta, si no que vamos a crear test que van a imitar este comportamiento y que van a realizar esto por nosotros.
+
+**-Integration "E2E"(End to End) Test**
+Verifican el comportamiento de una aplicación o gran parte de ella.
+
+Un test de integración generalmente se ejecuta en un dispositivo real o simulado y consiste normalmente de 2 piezas, la apliación en sí, y la apliacación de test que pone a prueba la aplicación.
+
+
+## Dart Synchronous & Asynchronous workflows
+Vamos a mostrar las diferencias enter 
 
 
 
