@@ -1879,7 +1879,117 @@ Debemos entender que cuando creamos una clase digamos:
 
 --Tras haber creado esta extensión en int, vamos a poder usar el método luckyInteger en cualquier lugar en donde estemos usando la librería int. En cualquier lugar podremos hacer uso de las extensiones que hemos creado. Ej:
 
-variable.luckyInteger; esto va a retornarnos
+variable.luckyInteger; esto va a retornarnos el método que hemos creado en la clase int. 
+
+Los Extensions methods son una gran forma de poder añadir funcionalidades a clases y librerías ya existentes para que puedan realizar ciertas acciones concretas que nos gustaría que estas tuvieran para cubrir nuestras necesidades.
+
+
+## Generic types
+[link | 5:40](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN)
+
+-Los tipos de datos genéricos son usados en gran cantidad de clases y métodos. 
+
+-En los primeros lugares donde hemos encontrado estos han sido en las listas, maps etc...
+
+--Los tipos de datos genéricos nos ayudan a poder reusar nuestros métodos y clases en diferentes lugares, si no existieran, tendríamos que realizar gran cantidad de pasos extra para poder conseguir lo msimo que conseguimos de forma fácil, así como reutilizar métodos y clases.
+
+--Los tipos de datos genéricos pueden albergar cualquier tipo de dato en ellos.
+
+--Debemos tener en cuenta que los datos de tipo genérico, siguen una convención en sus nombres. Los tipos de datos son nombrados usando una letra mayúscula. En el caso de las listas, vamos a tener un a E, que se refiere a element. Esto vamos a encontrarle en cualquier lista de elementos, list, set, hasSet y así. En caso de usar Map, vamos a tener <K,V>. Esto es para clave y valor. Tras esto vamos a ver también iniciales como T y S. Estas se refieren a type y source. En caso de ver R, esto se refiere a Return, al tipo de retorno de una función o clase. Podemos usar el nombre que nosostros queramos, pero debemos usar iniciales o nombres que puedan ser facilmente reconocidos por otros programadores.
+
+--En caso de que queramos crear una estructura que tenga 3 valores dentro. Esto lo llamamos tuple de form a coloquial. En este caso creamos una clase con un constructor que va a tener 3 argumentos. Para que estas propiedades no puedan ser accedidas desde fuera, así como para mejorar la readbility del código vamos a crear estos argumentos como privados, estos van a ser pasados al constructor. Tras esto vamos a crear getter que nos devuelvan el valor que tenemos en cada una de las propiedades. También vamos a crerar un constructor que va a recibir una lista condatos y en caso de tener valor va a usar dicho valor, en caso de ser null, va a tomar el valor null en cada uno de estos. Aquí vamos a usar list.asMap y containsKey juntos, tras esta comprobación en caso de existir la key en la positición que queremos, le asignamos el valor al lugar 0 de la lista, en caso de no tener un key, vamos a asignarle un valor null. También podríamos haber creado que el valor en lugar de ser null, fuera 0 y no tendríamos que haber usado null, pero como queremos convertir esto a tipos de datos genéricos, esto no nos sirve para esta situación. También vamos a sobreescribir el operador para que podamos subar y restar los valores de nuestra Tuple EJ:
+
+`class Tuple{`
+`final int? a;`
+`final int? b;`
+`final int? c;`
+
+`const Tuple(this._a,this._b,this._c);`
+
+`Tuple.fromList(List<int> list) `
+ `: _a = list.asMap().constainsKey(0) ? list[0] : null,`
+ `: _b = list.asMap().constainsKey(1) ? list[1] : null,`
+ `: _c = list.asMap().constainsKey(2) ? list[2] : null,`
+
+`int? get first => _a;`
+`int? get first => _b;`
+`int? get first => _c;`
+
+Tupla operator +(Tupla t) => Tupla(_a! + t._a!, _b! + t._b!, _c! + t._c!,);
+
+Tupla operator -(Tupla t) => Tupla(_a! - t._a!, _b! - t._b!, _c! - t._c!,);
+
+`}`
+
+`void main(){`
+
+`Tuple tuple = const Tuple(1,2,3);`
+`Tuple tuple2 = Tuple.fromList([4,5,6]);`
+`Tuple tuple2 = Tuple.fromList([7]);`
+`Tuple tuple4 = tuple1 + tuple2;`
+`}`
+
+--Si nos fijamos, estamos limitados a usar int? en nuestras Tuplas, para poder usar datos de tipo genérico, vamos a realizar una refactorización, vamos a cambiar cada tipo de dato por un tipo de dato genérico. 
+
+`class Tuple<E>{`
+`final E? a;`
+`final E? b;`
+`final E? c;`
+
+`E? get first => _a;`
+`E? get first => _b;`
+`E? get first => _c;`
+
+`const Tuple(this._a,this._b,this._c);`
+
+`Tuple.fromList(List<E> list) `
+ `: _a = list.asMap().constainsKey(0) ? list[0] : null,`
+ `: _b = list.asMap().constainsKey(1) ? list[1] : null,`
+ `: _c = list.asMap().constainsKey(2) ? list[2] : null,`
+
+
+
+Tupla<num> operator +(Tuple<num> t) => Tupla(_a! + t._a!, _b! + t._b!, _c! + t._c!,);
+
+Tupla<num> operator -(Tuple<num> t) => Tupla(_a! - t._a!, _b! - t._b!, _c! - t._c!,);
+
+`}`
+
+--Para poder comprobar que nuestra Tupla es de tipo num, vamos a usar lo siguiente:
+
+`Tuple<num> operator+(Tuple<num> t){`
+ `final thisAsTupleNum  = this as Tuple<num>;`
+ `return Tuple(thisAsTupleNum._a! + t._a!, thisAsTupleNum._b! + t._b!, thisAsTupleNum._c! + t._c!);`
+`}`
+`return const Tuple(0,0,0);`
+
+--En este caso vamos a crear un condicional que va a funcionar en caso de que Tuple sea de tipo nu, en caso de no ser de tipo num, vamos a tener una Tupla por defecto con los valores 0,0,0. Aquí podríamos lanzar una excepción y manejar esto de una forma más avanzada  pero vamos a manternerlo de una forma simple por ahora.
+
+--Tras haber realziado estas modiciaciones, ya vamos a tener unas Tuple que va a ser creada de forma genérica.
+
+-Un detalle importante es que siempre que podamos, debemos que asignar el tipo de dato en nuestras variables, aunque estas puedan ser inferidad por Dart, es mejor que nosotros demos el tipo de dato que queremos tener, también esto nos va a ayudar a encontrar nuestros errores de forma fácil.
+
+--También podemos restringir para que nuestros tipos de datos genéricos sólo  acepten ciertos tipos de datos, pero que  no acepten otros tipos de datos. Para esto tenemos que realizar lo siguiente cuando estamos declarando el tipo de dato. Esto lo hacemos de la siguiente forma:
+
+`class Tuple<E extends num>{}`
+
+--De esta forma vamos a tener restringido el tipo de dato que podemos usar en nuestra Tuple, a datos de tipo num.
+
+Para practicar con los tipos de datos genéricos, podemos entrar en internet e intentar hacer migraciones de diferentes estructuras de datos a Dart. Algunos de esto pueden ser Stack, Queue and tree.
+
+[link | 5:49:00](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN)
+Por ejemplo un Stack es una lista que funciona como un lifo, esto quiere decir last in first out, el último elemento que entra en la lista, va a ser el primer elemento que va a salir de esta.
+
+
+--Lo mejor de los tipos de datos genéricos es que podemos usarlos tanto en las clases como en los métodos. Los genéricos hacen que todo sea más abstracto, más universal, más ampliamente compatible.
+
+
+
+
+
+
+
+
 
 
 
