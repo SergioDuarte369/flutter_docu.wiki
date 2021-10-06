@@ -1719,8 +1719,167 @@ En caso de que tuviéramos un named constructor en la clase padre, podríamos ha
 --En este momento debemos estar preguntándonos, que todas las clases extiende de Object por defecto, entonces que ocurre cuando estamos heredando de una clase con la herencia que recibimos de Object. En estos casos cuando heredamos de una clase, la herencia que teníamos por defecto de Object, es sustituída por la clase que hemos indicado que queremos extender de ella. Pero la clase padre de nuestra clase hija, si no está extendiendo de una clase, esta va a extender/heredar de Object, por lo que la clase hija de su clase hija, la cual su herencia fue sustituida por la herencia de otra clase, de forma indirecta está recibiendo la herencia de la clase Object aunque no sea de forma directa.
 
 
-**--IMPORTANTE--** Covariant. Usamos este keyword en determinados casos. Podemos destacar que cuando creamos varias clases que extiende de una clase padre, pero tras esto queremos sobreescribir un método de la clase padre usando en los argumentos de un método un tipo de dato distinto, para evitar los errores que nos va a arrojar el editor, vamos a usar el keyword covariant previamente al argumento que estamos modificando en la clase hija y que queremos que lo implemente de forma diferentes al método de la clase padre. Además de esto vamos a tener que usar el keyword @override al igual que cuando realizamos cualquier sobreescritura de métodos normal.
+**--IMPORTANTE--** Covariant. Usamos este keyword en determinados casos. Podemos destacar que cuando creamos varias clases que extiende de una clase padre, pero tras esto queremos sobreescribir un método de la clase padre usando en los argumentos de un método un tipo de dato distinto, para evitar los errores que nos va a arrojar el editor, vamos a usar el keyword covariant previamente al argumento que estamos modificando en la clase hija y que queremos que lo implemente de forma diferentes al método de la clase padre. Además de esto vamos a tener que usar el keyword @override al igual que cuando realizamos cualquier sobreescritura de métodos normal. En resumen usamos covariant cuando queremos apretar y obligar a que un tipo de dato de una super clase pueda estar en una subclase.
 
+
+-Resumen de Herencia:
+--Herencia es un concepto que se consigue usando el keyword extends.
+--La clase Pato hereda de Bird, por lo que Pato es una subclase o deriva de Bird(Esta es la clase base o superclase).
+--Extends es usado para compartir el comportamiento entre una superclase y una subclase.
+--Las propiedades y métodos dentro de la superclase están disponibles dentro de la subclase.
+--La superclase es accesible usando el keyword super.
+--Todas las clases de Dart, sólo pueden hereda de una clase(Por defecto estas heredan de Object)
+--El concepto de polimorfismo se puede conseguir de 2 formas:
+1-Sobreescribiendo los métodos(@override)
+2-Sobrecargando los métodos con parámetros opcionales.
+--Podemos obligar/apretar un tipo de dato de una superclase en un subclase usando el keyword covariant.
+
+
+### Abstraction
+-Esto es un concepto que se puede aprender, aprendiendo 3 particularidades de esta:
+
+1-Abstract classes.
+2-Abstract methods
+3-Interfaces
+
+--En otros lenguajes existen las interfaces, estas son usadas como un tipo de contrato el cual nos dice los métodos que tenemos que implementar cuando usamos esa interface. En Dart no existen las interface como tal, por lo que tenemos que hacer uso de las abstract class para poder conseguir esto.
+
+Dentro de las clases abstractas tenemos un conjunto de método que sólo tienen la cabecera, pero que carecen de cuerpo del método, esto son llamados métodos abstractos y son creados de esta forma, para que cuando nosotros realicemos la implementación de esta interface o abstract class, nosotros podamos crear la implementación de estos métodos según las necesidades que tengamos en cada una de las implementaciones que hagamos de nuestra interface o clase abstracta.
+
+--Tras haber creado una interface, para realizar su implementación en otra clase tenemos que crear una clase y usar el keyword implements para poder usarla.
+
+--Debemos recordar para mostrar las diferencias entre extends e implements.
+
+--> Extends keyword es usado para compartir el comportamiento de la clase base o padre con la clase derivada/subclases o la clase que va a recibir la herencia de la clase padre.
+
+--> Implements keyword fuerza el comportamiento de las interfaces a la clase derivada de estas. Por lo que las clases que implementan una interface o clase abstracta tienen que realizar la implememntación de cada uno de las propiedades o métodos de esta. Mientras que en la herencia comparten pero no obligan a tener que realizar la implementación de estas.
+
+
+-Debemos tener en cuenta que no podemos crear una instancia de una interface o clase abstracta, por lo que no podemos instanciarlas.
+
+-Las interfaces o clases abstractas son como un contrato que al implementarlas nos obligan a tener que realizar la implementación de todas las propiedades y métodos que esta tiene.
+
+-Otra diferencia entre extends e implements. Con exteds tan sólo podemos extends/heredar de una clase padre, mientras que implements podemos hacerlo de todas las clases que nosotros queramos, pero debemos realizar la implementación de todas las propiedades y métodos que están contenga.
+
+
+**--IMPORTANTE--**
+Tenemos que distinguir entre las interfaces explicitas (las que nosotros creamos usando abstract class) y las interfaces implicitar (las que no creamos, estas son todas las clases).  Debemos tener en cuenta que en Dart todas las clases son implicitamente una interface. Esto quiere decir que sin que nosotros creemos estas, por defecto estas son interface, esto nos permite que podamos realizar implements de cualquir clase en Dart. Cualquier clase puede hacer implements de otra clase aunque esta no haya sido creada como una abstract class, esto es un comportamiento por defecto de Dart. En cuanto a las interfaces explícitas, son las que nosotros creamos usando abstract class.
+
+--También podemos realizar extends de una clase y a la vez implementar varias clases.
+
+
+--Anteriormente dijimos que los métodos abstractos sólo podían ser creados dentro de una clase abstracta. Los métodos abstracto son aquellos que sólo tienen la cabecera del método pero que no tienen un cuerpo, para que nosotros podamos realizar la implementación que deseemos de estos. Pero esto no es 100% cierto. Para poder crear métodos abstractos en una clase normal, vamos a tener que realizar lo siguiente.
+
+**--IMPORTANTE--**
+external keyword, para poder realizar la implementación de un método abstracto en una clase que no es abstract class, vamos a tener que usar external precediendo el tipo de dato de retorno y el nombre de la clase. Esto dirá a Dart que este método va a ser usado fuera de esta clase y gracias a este keyword podremos acceder a él sin tener que crear una clase abstracta.
+
+
+**-Vamos a realizar un resumen sobre la abstraction**
+--Las clases abstractas, métodos abstractos e interfaces. En Dart las clases abstractas se comportan como interfaces, ya que en Dart no tenemos interfaces como tal.
+
+--El concepto de Abstraction se consigue gracias a usar el keyword implements. Para poder implementrar otras clases en una clase en particular, vamos a tener que usar este keyword.
+
+--Cuando tenemos class A implements B, en este caso B es una interface que necesita se implememntada por A para poder tener vida, dentro de A, vamos a tener que realizar la implementación de los método que tiene B.
+
+--En Dart, todas las clases son una interface implicita, por lo que cualquier clase puede ser implementada por otra, aunque estas no hayan sido creadas usando abstract class. Tenemos una interface explicita cuando creamos abstract class, en estos casos nosotros estamos creando una interfaz explicita.
+
+--Cuando implementamos una interface, tenemos que sobreescribir todas las propiedades y métodos dentro de esta interfaz.
+
+--Debemos saber que podemos extender/herencia sólo de una clase, pero podemos realizar la implementación/implements de todas las interfaces/abstract classes que nosotros queramos.
+
+
+**--Por qué Dart sólo soporta single inheritance o herencia simple?**
+
+-Esto se debe a que en los primeros días de OOP, los lenguajes con herencia múltiple y polimorfismo tenían un problema conocido como (DDD - deadly diamond of Death). 
+
+--Este problema se crea cuando tenemos una clase padre, por ejemplo Performer, esta clase va a ser la clase padre para Guitarist and Drummer. Cada una de estas va a realizar su propia implementación(override) de perform. Tras esto vamos a tener una clase Musician(Estamos planteando este problema, que ocurría en los lenguajes con multiple herencia y polimorfismo) que va a heredar tanto de Guitarist como de Drummer. Ahora la clase Musician va a tener un bloqueo, ya que no sabe si tiene que realizar la implementación de perform de la clase Guitarist o de la clase Drummer. Este es el DDD de los lenguajes con múltiple herencia y polimorfismo.
+
+
+-Este es el motivo por el que Dart sólo tiene herencia simple, por lo que una clase sólo puede heredar de otra clase, de esta forma al no poder heredar de dos clases al mismo tiempo vamos a evitar este tipo de dead lock en nuestros programas.
+
+-Para esto Dart ha creado los mixins.
+
+
+**-Qué son los mixins?**
+-Los mixins son una clase que no tiene constructor. Una clase en la cual, su comportamiento puede ser compartido con otras clases.
+
+
+-Cómo podemos declarar mixins?
+Tenemos 3 formas para poder declarar un mixin, aunque recomendamos usar la tercera, ya que es el approach adecuado para trabajar con estas.
+
+1-Creando una clase simple que no tenga un constructor. Pero como sabemos que aunque no tengamos un constructor, cuando creamos una clase, esta viene con un constructor invisible por defecto, por lo que sí podemos realizar una instancia de esta clase. Pero no debemos crear una isntancia, ya que esto es un antipatrón de los mixin. Por lo que esta forma de crear un mixin no es la más correcto ni las recomendada.
+
+2-Podemos crear una clase abstracta, cuyos métodos sean abstractos y sólo tengan cabecera y no tenga el cuerpo. Esto hace que no podemos crear una instancia de la clase ni que podamos usar estos métodos sin realizar nuestra propia implementación de estos.
+
+3-Declarar un mixin. Para esto vamos a usar el keyword mixin. Esto es básicamente como una clase abstractaya que no podemos instanciar esta clase y sólo puede contener métodos abstractos. La diferencia con las clases abstractas es que los mixin no se implementan como las interfaces o clases abstractas, si no que vamos a tener que usar el keyword with para poder usar un mixin en nuestra clase. Los mixins también pueden ser implementado/implements, pero vamos a centrarnos en realizar la implementación de mixins con with en nuestras clases.
+
+_Basicamente el propósito de mixins es contener métodos específicos que pueden ser reusados o reimplementados por otra clase_
+
+--Debemos tener en cuanta que podemos realizar usar todos los mixins que queramos en una clase, al igual que cuando realizamos implements. La gran diferencia es que cuando usamos mixins, no tenemos que sobreescribir todos los métodos. En cambio cuando estamos usando interfaces o abstract class, sí vamos a tener que realizar la implementación de todos sus métodos haciendo un override en la clase en donde queremos usarlos.
+
+--Para poder implementar más de un mixin o una interface, tan sólo tenemos que usar (,) entre cada uno de los nombres de los mixin o interface.
+
+
+--En este momento podemos estar planteando que con los mixin podemos tener el mismo problema que con la herencia múltiple. Pero no, en el caso de los mixins, los problemas cuando por ejemplo tengamos varios mixin que tienen los mismos métodos siendo usados sobre una clase, los problemas para decidir qué metodo de qué mixin va a usar nuestro programa va a ser en función de la jerarquía, por lo que tenemos que tener cuidado con la jerarquía en nuestros programas para no tener problemas o ver resultados que no esperábamos en nuestras aplicaciones.
+
+Debemos entender que cuando creamos una clase digamos:
+
+`class Musician extends Performer with Guitarist, Drummer{}`
+
+--Cuando hacemos eso estamos diciendo que la clase Performer está por encima de Musician, ya que Musician hereda de Performer. También debemos entender que los mixin se están haciendo sobre la clase Performer y no sobre la clase Musician. Por lo que cuando creamos una claso como lo hemos mostrado anteriormente. Cuando llamemos al método perform que esta en ambos mixin desde la clase Musician, tenemos que tener en cuenta que el mixin más cercano a Musician es el último que tengamos en el mixin, por lo que el método en nuestro caso que se ejecutaría sería el método que tengamos en la clase Drummer().
+
+--En caso de que tengamos varios mixin en una clase que no recibe una herencia explícita, debemos tener en cuenta que de for implícita, esta clase va a heredar de Object por defecto.
+
+
+--Debemos tener en cuenta que podemos especificar qué clase va a poder realizar un mixin en específico. Para esto tenemos que usar el keyword **on**. Por lo que cuando creamos lo siguiente:
+
+--> Aquí estamos diciendo que el mixin Guitarist va a ser usado con la clase Performer. Por lo que las clases que quieran poder usar este mixin, van a tener que heredar/extends de la clase Performer, si no, no puede usar dicho mixin
+`mixin Guitarist on Performer{}`
+
+--Debemos tener en cuenta que aunque realicemos el on, para designar que una clase sólo puede usar un mixin. Si volvemos al ejemplo anterior en donde tenemos diversos métodos iguales en los diferentes mixin y clase. En el caso de que lo invoquemos, el método que nos va a retornar va a ser el primero que está por enciame de la clase en la que estamos realizando extends y los mixins. En nuestro caso sería la última en el orden que tenemos en nuestra clase. Ej:
+
+`mixin Guitarist on Performer{}`
+
+`class Musician extends Performer with Guitarist, Drummer{}`
+
+--> En este caso aunque tengamos el on, este no afecta al orden o jerarquía que vamos a tener entre la clase que hemos creado el extends y los mixin. Va a recurrir a la que está justo encima, en este caso es Drummer, por lo que va a ejecutar el método de esta.
+
+
+-Resumen Checklist:
+--Mixins son creados para compartir el comportamiento entre una o más clases
+--En Dart, puede realizar extends/herencia de una sóla clase, pero podemos implements o mixin una o más clases sin tener un número limitado de estas.
+--El orden el cual escribimos los mixins detrás del keyword mixin importa.
+--Un mixin no puede ser instanciado, tampoco puede tener un constructor.
+--Un mixin que mezcla en una clase puede usar sus métodos y puede inclso sobreescribirlos.
+
+
+-Debemos tener en cuenta la importante diferencia entre:
+
+**extends vs implements vs with**
+-extends es usado para la herencia
+-implements es usado para la abstraction
+-with es usado para los mixins
+
+
+### Extensions methods
+-Cuando estamos en una clase ya creada y queremos crear una clase para poder añadir más funcionalidad a esta, podemos realizar lo siguiente. Supongamos que queremos añadir un método a la clase int, que ya vienen creada en la libreria core de dart.
+
+-En casos en los que por ejemplo queramos añadir un método a una clase, por ejemplo a la clase int, pero tras esto no vamos a poder extender esta clase, ya que en su creación para prevenir a los desarrolladores realizar esto, se ha creado un constructor privado para evitar que podamos extender esta clase. Esto nos va a permitir que podamos extender dicha clase dentro del archivo donde fue creada pero no fuera de este archivo. Fuera de este archivo no va a ser posible realizar extends de esta clase. Así es como creamos un constructor privado para evitar que esta clase se extienda fuera de donde fue creada. Con este constructor privado ya no vamos a dejar que esta sea extendida fuera de nuestro archivo donde se creó.
+
+`class A{`
+ `A._();`
+`}`
+
+--Para poder crear extensions methods, vamos a realizar lo siguiente, estos métodos son usados para añadir funcionalidades a clases y librerías ya existentes. Para esto tenemos que usar el keyword extension y también on. Por ejemplo para crear un extension method en la librería core int. Vamos a realizar lo siguiente:
+
+`extension IntegerExtension on int{`
+ `int get luckyInteger => 12;`
+ int add15() => this + 15;
+`}`
+
+--Tras haber creado esta extensión en int, vamos a poder usar el método luckyInteger en cualquier lugar en donde estemos usando la librería int. En cualquier lugar podremos hacer uso de las extensiones que hemos creado. Ej:
+
+variable.luckyInteger; esto va a retornarnos
 
 
 
