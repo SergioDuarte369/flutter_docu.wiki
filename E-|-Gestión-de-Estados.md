@@ -1225,3 +1225,30 @@ Podemos ir a la clase StateMixin y así podemos tener más info de todo lo que c
 
 
 
+## Bloc 
+**¿Por qué usar BLoC?**
+-Debemos tener en cuenta que la mayoría de las aplicaciones cuando crashean, es debido a que el código no es limpio, bien estructurado y fácil de mantener, esto lleva a que tengamos crashes, en nuestra aplicación cuando estamos usándolo.
+
+-Cuando estamos creando una aplicación tenemos que organizar y estructurar todo lo que estamos creando para que sea mantenible, limpio y escalable. 
+
+-Es importante que tengamos una clara división entre el UI(lo que el usuario ve de la aplicacion) y la lógica que hay detrás(el backend). BLoC (las iniciales vienen de Business Logic Component).
+
+BLoC es un patrón de diseño creado por Google para facilitar la división de la lógica de negocio de la capa de presentación. Así como también fue creado para ayudar a los desarrolladores a reusar el código de una forma fácil.
+
+También tenemos, la librería para la gestión del estado - bloc, fue creada por Felix Angelov.
+
+Como desarroladores necesitamos saber cómo es el estado de nuestra aplicación y qué está ocurriendo en cada momento de nuestra aplicación. Así como debemos controlar el estado para poder mostrar una acción en cada momento de nuestra aplicación. Por ejemplo cuando  el usuario toca un botón en una lista TODO, tenemos que mostrar que mostrar un loader mientras que la aplicación está cargando. En este momento el estado de nuestra aplicación es loading state. Tras esto cuando la aplicación ha recibido la información, vamos a tener un loaded state, esto es cuando la apliación ha cargado la información y en este momento es cuando nosotros vamos a tener que mostrar el conjunto de datos que ha cargado nuestra aplicación. En caso de no tener conexión a internet, vamos a tener un error state, por lo que tenemos que actuar en función a este estado y mostrar una pantalla con un error.
+
+Debemos tener en cuenta cada caso posible y crear una actuación adecuada a cada uno de estos, esto es un buen diseño de nuestra aplicación.
+
+bloc, nos ayuda a implementar el patrón BLoC, pero también nos ayuda a simplificar la estructura de nuestros proyectos y cómo manejarmos el estado de nuestras aplicaciones.
+
+
+¿Cuáles son las ventajas de bloc?
+-Entender de facilmente qué es lo que está pasando en nuestra aplicación.
+-Vamos a tener el código más estructurado, más fácil de mantener y de testear.
+-Saber y entender cada estado de nuestra apliación
+
+
+
+
