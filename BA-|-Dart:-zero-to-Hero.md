@@ -2198,7 +2198,71 @@ En cuanto a then, esta podemos usarla en ciertos lugars para asignar ciertos val
 [link | 7:51:00](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN)
 
 **--IMPORTANTE--**
-Si comparamos los Futures con Streams, debemos tener en cuenta que un Future, nos va a devolver un unico valor, mientras que los Streams, puede devolvernos ningun valor, un valor, varios valores. Los Streams son igual a los Iterables, la diferencia, es que los Iterables nos retornan valores síncronos, pero los Streams, nos van a devolver valores asíncronos. Cuando estamos generando los valores tanto en los Future como en los Streams, tenemos que escuchar los valor o cambios que estos nos están devolviendo. En el caso de Future para poder escuchar dichos cambios tenemos que usar **.then**. En el caso de los Streams tenemos que usar .listen para escuchar los cambios que se están produciendo en el Streams, en caso de no usar .then o .listen no vamos a poder escuchar los cambios que se están produciendo en estos. 
+Si comparamos los Futures con Streams, debemos tener en cuenta que un Future, nos va a devolver un unico valor, mientras que los Streams, puede devolvernos ningun valor, un valor, varios valores. Los Streams son igual a los Iterables, la diferencia, es que los Iterables nos retornan valores síncronos, pero los Streams, nos van a devolver valores asíncronos. Cuando estamos generando los valores tanto en los Future como en los Streams, tenemos que escuchar los valor o cambios que estos nos están devolviendo. En el caso de Future para poder escuchar dichos cambios tenemos que usar **.then**. En el caso de los Streams tenemos que usar .listen para escuchar los cambios que se están produciendo en el Streams, en caso de no usar .then o **.listen **no vamos a poder escuchar los cambios que se están produciendo en estos. 
+
+-Debemos tener en cuenta que cuando hablamos de **Streams**, esto es similar a tener una tubería por donde pasa agua o un canal por donde pasa agua. En este caso vamos a tener una autoridad que va a controlar la entrada, esto va a ser un **Stream Controller**, el encargado de enviar los valores a los valor del **Streams**, en la tuberías/Stream vamos a tener los valor es fluyendo desde el **Stream Controller **hasta el final del Stream, ahí vamos a tener a un **Stream Subscription**. Debemos tener en cuenta que por defecto sólo un **Single Stream Subscription** puede escuchar los cambios que están ocurriendo en nuestro Stream. El Stream necesita ser un **broadcast Stream **para que múltiples subscription puedan escuchar a esta.
+
+
+--Teniendo esto en cuenta, vamos a poder crear nuestros propios Streams.
+
+--Ahora vamos a mostrar las diferentes partes que tenemos en los Streams:
+
+1- tenemos que crear un StreamController, cuando creamos dicho streamcontroller, por defecto hemos creado un stream, al que podemos acceder.
+2- Para añadir valores al stream vamos a usar streamcontroller.add
+3-Para escuchar los cambios que se producen dentro del stream, tenemos que hacer listen de estos cambios.
+
+--Aquí tenemos un ejemplo de cómo se realiza esto con código,en este ejemplo vamos a mostar cómo se aumneta el valor de un timer que cada segundo cambia su valor, en el closure de la función estamos aumentando el valor del value. Tras esto estamos escuchando los cambios  que tenemos en nuestro Timer:
+
+`final StreamController streamController = StreamController();`
+
+`int value = 0;`
+`Timer.periodic(const Duration(seconds:1), (timer){`
+ `streamController.add(value++);`
+`});`
+
+`streamController.stream.listen(print);`
+
+--Podemos asignar el stream.listen a una variable. Debemos tener en cuenta que tenermos que cerrar nuestros streams cuando ya no los estamos usando. Ya que si no hacemos esto va a seguir ejecutando la función y vamos a tener un memory leak.
+
+Por lo que después de lo anterior o cuando lleguemos a un valor en concreto o un evento que nosotros decidamos, vamos a cancelar esto. Lo hacemos de la siguiente forma:
+
+--> En caso de tener un timer, tenemos que cancelarlo también. También tenemos que cerrar el StreamController y tengo que cancelar el StreamSubscription.
+
+`timer.cancel();`
+`streamcController.close();`
+`StreamSubscription.cancel();`
+
+--Cuando queremos tener múltiples StreamSubscription escuchando a un Stream, tenemos que crear este añadiendo broadcast, esto va a hacer que podamos escuchar los cambios de este Streams, desde varios StreamSubscription. Para crear un Stream broadcast, lo hacemos de la siguiente forma:
+
+`StreamController<int>.broadcast();`
+
+--Tras esto podremos crear varios streamsubscription que van a poder escuchar los cambios que se escuchan en este.
+
+--Ahora podemos tener la siguiente pregunta, como en los Futures. Podemos saber cuándo un valor este pasando por el Stream?
+
+Cuando estamos en un Future, usamos el keyword **await**. Para poder realizar un for, en un función vamos recibiendo los valores, vamos a usar **await for**, para que este vaya realizando un bucle según va recibiendo los datos de nuestro Stream.. También en lugar de usar un await for. Vamos a poder usar un await StreamController.stream, y aquí realiar un forEach para que este itere sobre todos los valores.
+
+--Debemos tener en cuenta que al igual que anteriormente hemos generado funciones sync* (sync generator). De igual forma vamos a poder crear funciones async* (async generator). Esto es igua que cuando hemos creado un sync*. Igualmente tenemos que usar yield para mostrar los valores que tenemos en esta función. 
+
+--Debemos tener en cuenta que cuando creamos un Stream, vamos a tener siempre acceso a las diferentes partes que hemos mencionado anteriormente en este. Aquí vamos a mostrar un ejemplo de un async*.
+
+`Stream<int> asyncGenerator() async*{`
+ `for( var i = 0; i < 5; i++){`
+ `yield i;`
+`}`
+`}`
+
+--> Tras crear esta función, vamos a poder usar en nombre de la función con listen para poder escuchar los cambios. Lo hacemos de esta forma:
+`asyncGenerator().listen(print);`
+
+--También debemos tener en cuenta que igual que en los sync*, podemos usar yield*, para poder ejecutar una función dentro de un sync*, en los async*, vamos a poder usar de igual manera yield*, para poder ejecutar una función dentro de un async*.
+
+
+--En caso de que queramos tener más funcionalidad cuando trabajamos con nuestros Streams, tenemos que ir y ver la librería RxDart, la cual nos aporta gran cantidad de métodos para poder trabajar con Streams, en nuestras aplicaciones.
+
+
+
+
 
 
 
