@@ -1248,7 +1248,14 @@ bloc, nos ayuda a implementar el patrón BLoC, pero también nos ayuda a simplif
 -Entender de facilmente qué es lo que está pasando en nuestra aplicación.
 -Vamos a tener el código más estructurado, más fácil de mantener y de testear.
 -Saber y entender cada estado de nuestra apliación
+-Trabajar en un sencilla, estable, popular y efectiva base de código
 
 
+### Core Concepts of BLoc
+[link | 16:00](https://www.youtube.com/watch?v=THCkkQ-V1-8&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=1)
 
+Aquí vamos a mostrar todos los conceptos principales de BLoC.
+
+Debemos estar familiarizados con el concepto de Stream
+esta es la base de BLoC. 
 
