@@ -2090,7 +2090,118 @@ Un test de integración generalmente se ejecuta en un dispositivo real o simulad
 
 
 ## Dart Synchronous & Asynchronous workflows
-Vamos a mostrar las diferencias enter 
+Cuando realiamos una tarea de forma síncrono, tenemos que trabajar con el input que tenemos en un momento para poder ir al siguiente, tenemos que ir una tras otras si poder saltarnos ninguna.
+
+Cuando tenemos un proceso que de dilata en el tiempo pero para el cual no tenemos que estar esperando para realizar otras tareas mientas que esta llega o se realiza, esto es una tarea asíncrona
+
+-Un Dart Isolate es el componente en el cual todo el código Dart corre.
+
+Debemos tener en cuenta que **Dart **es un lenguaje **single threaded**, esto significa que nuestra lenguaje tan sólo tiene un hilo por donde todos los procesos que tenemos que realizar en neustra aplicación van a fluir, esto comparado con una fábrica es como si la fábrica tan solo tuviera una cinta para mover los inputs que llegan a esta. Este single thread de ejecución es llamado el mutato thread(esto se refieree al motor que mueve la cinta que transporta los inputs). Las cajas que llegan a nuestra cinta, isolate, esto van a ser eventos/events (traer datos, realizar acciones,etc). Por esto el conjunto de los eventos que tenemos en nuestra cinta se va a llamar event queue, o cola de eventos. Cuando Dart está buscando por eventos, esto lo hace de forma síncrona, una tras otra, va línea por línea desde la línea 1 hasta la ultima linea. Los eventos son tratados de forma síncrona cuando recorremos cada línea de nuestro programa, pero son procesados tanto síncrona como asíncramente. El componente encargado de procesar todo esta fila o cola de eventos es el event loop, es el encargado de procesar cada uno de los inputs que tenemos. Dentro del event loop, el cerebro que se encarga de procesar todos estos eventos es el Event Handler.
+
+El event handler va a analizar cada uno de los eventos que llegan, uno tras otro, y estes va a diferenciarlos sin son síncronos o asíncronas. La única diferencia entre estos es que en los asíncronos son tratadas y se  ponen en estado de espera hasta que tenemos un valor que asignarle, mientras tanto nuestro event handler va a seguir recibiendo eventos que va  a procesar, cuando tengamos el resultado o contenido del evento asíncrono, en ese momenta va a asignarle el valor. Cuando un evento llega al event handler, este se encarga de almacenar cada uno de los eventos que recibe, mientras que la envoltura o caja que se usa para transportarlos, va a ser tirada a la basura.  Esta basura se va a recoger cada cierto tiempo de forma automática.
+
+--Como desarrolladores tenemmos que usar tareas asíncronas cuando no sabemos el tiempo que va a tomar en completarse una tarea para no detener el programa hasta que esto se resuelva. En las tareas que se van a ejecutar al mismo tiempo o que no va a tomar tiempo realizarlas, estas las vamos a llevar a cabo de manera síncrona. Todo lo que puede llevar un tiempo indeterminado en completarse, esto va a llevarsea cabo de manera asíncrona.
+
+-La estantería que hemos usado para guardar los inputs que hemos tenido, para almacenar todos los eventos que hemos recibido. Esta estantería es la memoría interna del Isolate (Isolate VM Heap memory).
+
+-Por lo que cuando nosotros estamos creando una variable en nuestra aplicación. Digamos `var a = add(5,3);`, lo que va a ocurrir es que se va a crear un nuevo int Object con el valor de 8 ocupando un espacio en esta memoria que va a almacenar la variable que hemos creado. Tras esto va a asignar la variable a, a un pointer para que esta variable apunte a esta, para que acceda a esta en la memoria.
+
+Debemos tener en cuenta que no todos los eventos, terminan almacendos en la memoria. Por ejemplo cuando un usuario toca en la pantalla. Esto no va a ser almacenado en la memoria, lo que hará el event loop y e event handler(el cerebro de este event loop), van a manejar este evento y van a tirarlo a la basura cuando ya hemos terminado de usarlo o este evento ha terminado.
+
+-Debemos tener en cuenta que la papelera a donde van los envoltorios de los eventos, asi como los eventos que no van a ser almacenados en nuestra memoria tras esto ser usados. Vamos a tener un thread que va a ser el encargado de manejar y limpiar esta basura cada cierto tiempo, este thread se llama helper thread. Este thread está especializado en garbage collection o recoger la basura que ha quedado tras lo diferentes eventos.
+
+-Hemos dicho anteriormente que Dart es single thread, en estos momentos debemos estar preguntándonos por qué entonces tenemos otro thread, llamado helper thread. Es single threaded relativo a los eventos o al thread que se encarga de procesar nuestros eventos. Pero para la recolección de la basura vamos a tener otro thread que va a ser el encargado de limpiar la basura que hemos generado con nuestros eventos cada cierto tiempo.
+
+-Esto nos plantea la siguiente pregunta, cuando corremos una aplicación, Dart genera sólo un isolate?
+--> Si Dart, sólo genera/spawns un isolate, este se llamado main. Esto puede llevarnos a pensar que esto es algo muy limitante el solo tener un isolate en nuestras programas.
+
+-Qué va a pasar si nuestro event loop tiene que calcular una expresión realmente complicada?
+-->Cuando hacemos esto vamos a tener nuestra aplicación parada por un tiempo hasta que esto se resuelva.
+
+-Hay una solución para esta limitante, esta solución se llama paralelismo/parallelism. Esto va a ser usado para poder solucionar la limitante de tan sólo tener un thread en nuestro programa. El paralelismo es que podamos correr el código de forma paralela. Para esto vamos a tener que generar/spawn otro isolate (sum). Esto vamos a poder usarlo cuado queremos no tener nuestra aplicación bloqueada cuando tenemos que realizar operaciones que son muy pesadas y que van a bloquear la ejecución de otros eventos durante un largo periodo de tiempo.
+
+-Aunque esto desafortunadamente, crear varios isolate tiene un coste caro, esto es bastante intenso en cuando a consumo de recursos. Esto se debe a que para poder comunicar un thread con el otro, vamos tener que usar un communication ports. Aunque por ahora es la única solución que tenemos para lidiar con este problema.
+
+-Supongamos que creamos 150 isolates, pueden llegar a  ocupar un espacio de 850MB de RAM, 1000 isolates pueden llegar a ocupar 4.5 GB RAM. 
+
+--En el futuro vamos a tener una mejora en los isolate, esta es llamada isolate groups, esto va a estar disponible para la versión Dart 2.15 aproximadamente. La mejora que esto va a introducir se calcula que puede ser la siguiente:
+
+--> Normal isolates: 1000 isolates = 4.5 GB of RAM
+--> Group isolates : 10000 isolates = 350 MB of RAM
+
+
+[Microtask queue y ejemplo con event queue| 7:03:00](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN)
+
+-Debemos tener en cuenta que aparte de la el event queue que se genera en nuestra aplicación, tenemos otro queue, llamado microtask queue, que va a ser el encargado de manejar tareas pequeñas que tienen una alta prioridad comparada con eventos futuros, por lo que estos van a ser calculados antes que los demás futures.
+
+--Debemos tener en cuenta que normalmente no vamos a tener microtask en nuestras aplicaciones
+
+
+## Synchonous and Asynchronous part 2
+[link | 7:06:00](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN)
+
+-Una tarea síncrona,es la que necesita ser solucionada antes de poder proceder con la resolción de la siguiente tarea.
+
+**-Cual es la diferencia entre una list y un iterable**
+-Un iterable es una colección más abstracta que sólo se construye lazily, esto quiere decir que sólo se va a generar sus elementos,cuando accedemos a algunos de los elementos de esta.
+
+Para recorrer un iterable necesitamos la ayuda de un iterador (curr, nextItem()). Los iterables no necesitan tener una longitud específica.
+
+-Cuando accedemos a un elemento, esto va a regenerar todos los elementos hasta que encuentra el elemento deseado.
+
+-Una lista en un iterable especial que no es lazily, por lo que se construye tan pronto comom es llamado. Tienen un tamaño definido y los items son almacenados en un index específico. Este tienen un tamaño definido. Vamos a tener que usar un for para poder recorrerlo.
+
+[link | 7:12:00](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN)
+
+--Vamos a mostrar la diferencia entre un método normal, creando una lista de valores, y tras esto vamos a tener un iterable para mostrar cual es a diferencia entre ambos con un ejemplo práctico.
+
+--Ver imagen listvsiterabes, para ver el código que hemos usado en cada uno de los ejemplos.
+
+--Tras realizar esta prueba nos hemos dado cuenta que le función normal va a cargar todos los datos que le pidamos que genere, si le decimos que genere 10 datos y que tras esto, acceda al último valor, va a generarlos todos. Esto va a ser igual en ambos casos. En cambio cuando queremos que acceda al primer valor, aunque genera 10 valores, el iterable va a mostrar tan sólo el primer valor, sin generar el resto de valores porque no los necesita, sin embargo si realizamos esto usando la función normal, va a generar todos los valores y tras esto nos va a mostrar el primer valor.
+
+--> De este ejemplo se deduce lo siguiente:
+1-Los iterables son cargados lazy (no son generados hasta que no vamos a acceder a ellos o vamos a hacer uso de estos).
+2-Los iterables generan justo la cantidad correcta de elementos/items que necesitan.
+3-También debemos tener en cuenta siempre que trabajamos con iterables, tenemos que trabajar con funciones sync*.
+
+
+--Debemos tener en cuenta que los iterables se encuenta en gran cantidad de metodos. En el caso de que usemos list.where, esto va a ser un iterable.
+También podemos generar un iterable, usando Itarable.generate();
+
+--Debemos recordar que todo esto, es generado síncronamente, se genera un valor tras otros y que mientras tanto no podemos realizar otra tarea.
+
+-Debemos tener en cuenta y no confundir los siguientes términos:
+**--Asynchrony/asíncronía**: Esto significa que vas a generar items en el background mientras que puedes seguir procesando otras tareas.
+**--Laziness**: Esto significa que voy a generar los items síncronamente pero que sólo en el momento que voy a necesitarlos.
+
+--Debemos tener en cuenta que dentro de una función sync* también podemos llamar a una función dentro de esta. Esto lo vamos a realizar usando el keyword yield*. Usamos yield para mostrar el valor que se está generando en cierta operación o en el iterable, pero para poder ejecutar otra función desde dentro del sync*, vamos a tener que usar yield*, así podremos ejecutar una función dentro de nuestro Iterable o sync*.
+
+
+### Synchronoues and Asynchronous part 3
+[link | 7:21:00](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN)
+
+-Aquí vamos a ver cómo funcionan los futuros y los streams.
+
+--Debemos tener en cuenta que una operación async, es una tarea que no necesita ser resuelta antes de proceder a la siguiente. Por lo que mientras que esta se resuelve podemos ejecutar otras tareas.
+
+### Futures
+[link | 7:24:00](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN)
+
+-Cuando pensamos en un future, tenemos que verlo como un evento asíncrono. 
+
+-En los future podemos usar await, para esperar  a que se complete la ejecución de un future antes de realizar una acción o de asignar un valor. Debemos tener en cuenta que para poder usar await, vamos a tener que usar async en nuestras funciones o métodos,  de otra forma no vamos a poder usar await. Cuando usamos await estamos trastocando el propósito inicial de async, de poder realizar tareas de forma asincrona.  Pero en ciertas ocasiones es necesario.
+
+En cuanto a then, esta podemos usarla en ciertos lugars para asignar ciertos valor o realizar acciones cuando han sido completadas.
+
+
+### Streams
+[link | 7:51:00](https://www.youtube.com/watch?v=F3JuuYuOUK4&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN)
+
+**--IMPORTANTE--**
+Si comparamos los Futures con Streams, debemos tener en cuenta que un Future, nos va a devolver un unico valor, mientras que los Streams, puede devolvernos ningun valor, un valor, varios valores. Los Streams son igual a los Iterables, la diferencia, es que los Iterables nos retornan valores síncronos, pero los Streams, nos van a devolver valores asíncronos. Cuando estamos generando los valores tanto en los Future como en los Streams, tenemos que escuchar los valor o cambios que estos nos están devolviendo. En el caso de Future para poder escuchar dichos cambios tenemos que usar **.then**. En el caso de los Streams tenemos que usar .listen para escuchar los cambios que se están produciendo en el Streams, en caso de no usar .then o .listen no vamos a poder escuchar los cambios que se están produciendo en estos. 
+
+
+
 
 
 
