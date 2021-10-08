@@ -1259,3 +1259,227 @@ Aquí vamos a mostrar todos los conceptos principales de BLoC.
 Debemos estar familiarizados con el concepto de Stream
 esta es la base de BLoC. 
 
+Un Stream es un como un río o como una tubería por la que transita información. En donde tenemos un generador de datos al cominezo de dicho río y tenemos un receptor de estos datos al final de dicho río. El generador se llama StreamController, el receptor StreamListener.
+
+--La funcíon encargada de generar datos, debe ser una async*, esto significa que va a ser un generardor de datos, de tipo Stream, que va a generar datos cada cierto tiempo. Para mostrar estos datos tenemos que usar el keyword yield, para poder mostrar los datos que estamos generando. También debemos usar await para esparar a que se genere cada cado, ya que al generarse de forma asíncrona, tenemos que usar esto. Aquí tenemos un ejemplo de la función que se encarga de generar datos y de cómo escuchamos estos en el main:
+
+`Stream<int> boatStream() async* {`
+ `for(int i = 1; i<=10; i++){`
+  `print("Sent boat no " + i.toString());`
+  `await Future.delayed(Duration(seconds:2));`
+  `yield i ;`
+`}`
+`}`
+
+`void main(){`
+ `Stream<int> stream = boatStream();`
+
+ `stream.listen((receivedData){`
+  `print("Received boat no " + receivedData.toString());`
+`}`
+`}`
+
+
+-->Tenemos que escuchar los datos, ya que aunque los enviemos, si no estamos escuchando los cambios, no vamos a poder ver los cambios, así como mostrarlos o trabajar con estos.
+
+
+-En este punto debemos preguntarnos, por qué cuando trabajamos con BLoC, estamos hablando sobre streams. La respuesta es que cuando trabajamos con BLoC vamos a tener un flujo de eventos, corriendo en una dirección, a la vez que vamos a tener un flujo de estados corriendo en la otra dirección. El flujo de los eventos lo vamos a realizar usando Streams.
+
+Debemos tener en cuenta que tanto bloc como cubit, van a estar encargados de gestionar el flujo de eventos que le vienen desde la UI, estos van a realizar sus operaciones. Aquí pueden comunicarse con el backend/data. Tras tener la respuesta al flujo de eventos que se está produciendo, vamos a responder a nuestra UI.
+
+-Debemos tener en cuent que Cubit, es una versión minima de BLoC. Por lo que bloc extiende cubit.
+
+[link | 20:00](https://www.youtube.com/watch?v=THCkkQ-V1-8&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=2)
+-Cubit es un tipo especial de Stream component, basado en unas funciones de la UI, que se encargan de reconstruir la UI debido a la emisión de ciertos estados. Partimos de la UI, aquí ciertas funciones son ejecutadas, esta información va a cubit, que va a ser el encargado de realizar ciertos procesos (comunicarse con el backend/data), tras esto cubit va a devolver ciertos estados que van a ser los encargados de reconstruir la UI.
+
+
+--Debemos tener en cuenta cuando comparados cubit con bloc. Que las funciones que van desde la UI hasta nuestro cubit, estas no son parte de un Stream. Estas funciones son simplemente un list precocinada de lo que un cubit puede hacer. Por el contrario los eventos que se emiten desde la UI hasta nuestro bloc, estos sí son un stream de events. Dentro de un cubit, el state que parte de nuestro cubit hasta la UI, esto sí va a ser un Stream.
+
+--Cuáles son las ventajas que podemos tener cuando usamos bloc en lugar de cubit?.
+-En bloc el bloc va a recibir un stream de eventos que han sido emitidos desde la UI hasta nuestro bloc, al ser un Stream de eventos esto es más avanzado y nos va a permitir llevar a cabo acciones más avanzadas. Por el contrario cuando estamos trabajando con cubit, en lugar de un Stream de eventos, vamos a tener uun conjunto de funciones que están precreadas, pero no es un Stream, esto nos limita a la hora de crear funcionalidad. Por lo que usaremos bloc, para situaciones más avanzadas en donde necesitamos más control sobre lo que estamos creando en nuestras aplicaciones.
+
+
+-Debemos tener en cuenta que cuando trabajamos con bloc, bloc va a ser un componente avanzado de Stream. Nuestro bloc va a ser como un centro de operaciones o un cerebro que va a recibir ciertos inputs(event stream) y que va a enviar unos outputs(state stream) como resultados de sus operaciones. En nuestro bloc, vamos a tener una función que va a ser mapEventToState, esta va a ser la encargada de manejar los event que entrar en el bloc y en función de estos, va a realizar ciertas operaciones y en respuesta a esta va a enviar un state para que nuestra UI se reconstruya.
+
+
+--Cuándo debemos usar un bloc o un cubit?
+-Deberíamos tener un cubit o bloc para cada feature de nuestra aplicación, un bloc o cubit para cada funcionalidad que estamos creando en nuestra aplicación. Por ejemplo si tenemos una lista de nuestros clientes, en donde podemos crear, eliminar,etc. En función de los eventos que se produzcan en la UI, vamos a realizar ciertas acciones y esto va a modificar de vuelta la UI que vamos a tener. Esto sería un bloc o cubit que se va a encargan de manejar estas funcionalidades. O en el caso de tener una funcionalidad encargada de descargar películas, vamos a tener ciertos eventos, como cuando tengamos wi-fi, los datos móviles o de no tener internet y en función de estos eventos, vamos a tener que emitir el estado de vuelta. Este estado va a ser que la película se está descargando, mostrar la cuota de datos que se está consumiendo o mostrar un diálogo como que no tenemos internet. Esto va a ser states que vamos a enviar de vuelta a la UI, y que van a tener cambios en la UI de nuestra aplicación. ESto funcionalidad de descargar películas, sería otro bloc o cubit en nuestra aplicación.
+
+
+-Cúal es la gran diferencia entre los dos?. Cuándo debemos usar cubit en lugar de usar bloc?
+--> Esto va a depender de lo que queremos hacer con nuestra aplicación. En realidad no necesitamos usar cubit, y podemos usar siempre bloc . La principal diferencia es que con cubit, tenemos ciertas funcioes que son emitidas desde la UI hacia nuestro cubit, mientras que con bloc, vamos a tener un stream de evento emitidos desde la UI hacia nuestro bloc. Por hacer una comparativa con un ejemplo práctico, supongamos que queremos cavar un hoyo de 20 centímetros. Podríamos usar una excavadora(bloc), pero sería suficiente con una pala (cubit). Este ejemplo es similar en nuestras aplicaciones, no necesitamos usar cubit, con bloc podemos realizar todo lo que queramos en nuestras aplicaciones, pero en ciertas ocasiones no va a tener sentido usar bloc, cuando podemos usar cubit y tener una implementación más sencilla. 
+
+Podemos enter a bloc como un cerebro completo y cubit como una parte de este, por lo que en situaciones donde no necestiamos usar el cerebro completo, podemos usar cubit. Esto nos va a ayudar a tener una implementación más sencilla en nuestras aplicaciones. 
+
+!!! Todo lo realizado en esta parte, vamos a tener el código de ejemplo en el repo 2 - Bloc Concept - Streams,Blocs, Cubits
+
+### Flutter Bloc Concepts
+Debemos tener claros ciertos conceptos de Flutter para poder entender mejor la implementación de bloc en nuestras aplicaciones. Tras esto vamos a explorar conceptos de Flutter bloc que van a ser necesarios como:
+-BlocProvider, BlocBuilder, BlocListener, BlocConsumer, MultiBlocListner,MultiBlocProvider, MultiRepositoryProvider.
+
+--Debemos tener claro que todo en Flutter es un Widget. Nosotros vamos a centrarnos en el concepto de Flutter BLoC, que también va a ser un widget. 
+
+--Un Widget es una clase que tiene sus propios atributos o propiedades y  sus propios métodos. Estas clases pueden ser instanciadas como objetos definiendo los parámetros necesarios en su constructor. 
+
+--Partiendo de que todo es un Widget en Flutter que como hemos visto esto es una clase. Para poder tener nuestros widgets de forma organizada, estos widgets van a estar en un Widget tree, que es el encargado de organizar los diferentes widgets que tenemos en nuestra aplicación. En nuestro widgets tree, vamos a tener el nodo root, que va a ser de donde parta nuestra aplicacion, tras esto vamos a tener hijos de este parent widget, tras esto cada widget va a tener hijos y siempre un widget padre o ancestro. Esto se aplica a lo largo de nuestra aplicación hasta que no tenemos más widgets en nuestro widget tree.
+
+
+
+**--Flutter Bloc Concepts**
+Los conceptos que vamos a desarrollar se aplican tanto para cubit como para bloc, aquí no vamos a tener distinción, ni conceptos distintos que sí aplican en uno pero no en el otro.
+
+**BlocProvider**: Anteriormeente hemos creado una instaica de la clase en donde se creaba el bloc en el lugar en donde lo necesitamos, pero esto es una forma muy mala de llevar esto a cabo. Para evitar esto vamos a realizar uso de BlocProvider. Esto es un widget de Flutter que crea y proveé un bloc para todos sus hijos. Esto es también conocido como una inyeccion de dependencias. Un blocprovider va a proveer un única instancia de un bloc para todo el subtree debajo de este. Por lo que todo el subtree va a depender de la instancia que estamos proveiendo con BlocProvider.
+
+Es importante que tengamos en cuenta que cuando usamos BlocProvider, la instaia que se crea de este bloc va a estar disponible sólo por debajo del nivel del Widget tree en donde fue creado, no por encima de este.
+
+-Si prestamos atención a la creación de un BlocProvider, este va a tener un BuildContext context como argumento y va a retornar una instancia de Bloc().
+El contexto sirve para decir en qué lugar específico del widget tree ha sido creado el widget. Cuando estamos dentro de los subtree en donde fue creado dicho BlocProvider, para poder acceder a la instancia de nuestro BlocProvider, tenemos que realizar lo siguiente. BlocProvider.of<BlocA>(context); o context.bloc<BlocA>();
+
+-Esa es la forma para acceder al BlocProvider en los subtree de donde ha sido creado el blocprovider.
+
+-Por defecto, BlocProvider viene con una optimización, esta es que se crea por defecto lazily, esto es que la función creadorá, será ejecutada cuando nosotros vayamos a hacer uso de esta. Es decir, hasta que no vayamos a usar el BlocProvider, la instancia de este que hemos creado en BlocProvider, no va a ser creada. Cuando nosotros vamos a acceder a este blocprovider, usando BlocProvider.of<BlocA>(context). En ese momento es cuando el BlocProvider va a ser creado, esto es debido a su creación lazily.
+
+-En caso de que no queramos que esto se cree de forma lazy, podemos cambiar esto, pasando false como propiedad en nuestro BlocProvider.
+
+--Debemos tener en cuenta que BlocProvider también se encarga de cerrar el bloc cuando ya no lo necesitamos. 
+
+Qué pasa cuando tenemos varias pantallas en nuestras aplicación?
+-Cuando nevagamos a otras pantallas de nuestra aplicación, en esta nueva/s pantallas no vamos a tener disponibles nuestro bloc. Esto se debe a que en este caso tenemos un nuevo context que se ha creado en la nueva ruta, un context que nuestro bloc no conoce todavía. Para poder pasar la instancia de nuestro bloc a esta nueva pantalla, vamos a tener que usar BlocProvider.value(). Dentro de esto BocProvider.value vamos a tener la propiedad value, en donde tenemos que pasar el BlocProvider adecuado y vamos a tener otra propiedad para pasar un child. Como child vamos a pasar la pantalla en la que queremos que también esté disponible nuestro bloc.
+
+--Ahora vamos a realizar una implementación de bloc para crear la aplicación counter con blocprovider.
+
+--Para esta aplicación como es simple, vamos a usar cubit en lugar de bloc.
+
+-En la clase CounterState, va a ser las base para los diferentes estados que van a ser emitidos por el cubit. Aquí vamos a crear lo que vamos a emitir cada vez que estemos emitiendo un estado, debemos tener en cuenta en este momento lo que quremos hacer required y qué partes no, cuando estemos emitiendo un state.
+
+-Tras esto en nuestro counter_cubit, vamos a extends/heredar de Cubit<CounterState>. Aquí en super, tenemos que pasar los argumentos que hemos creado como requiridos, en nuestro caso tenemos que dar el valor inicial que queremos tener un nuestro counter.
+
+--Tras esto vamos a crear las funciones que vamos a tener en nuestro counter, estas van a ser increment y decrement. Podemos acceder al state actual de nuestro cubit o de nuestro bloc, usando el keyword **state**. Tras esto vamos a usar state.counterValue, para tener el valor de nuestro contador en un momento dado o para modificar el valor de este.
+
+--Tras haber creado counter_cubit, para tener las funciones de nuestro bloc, y haber creado counter_state, para crear la clase que vamos a usar cuando estamos enviando un state a nuestra UI. Ahora vamos a tener que implementar dicho bloc en nuestra UI.
+
+-En este caso tenemos que ir a nuestro main, en donde vamos a crear nuestra aplicación. Debemos tener en cuenta que en la mayoría de las aplicaciones, el top del Widget Tree es MaterialApp.  Por lo que si queremos que nuestro bloc esté disponible en toda nuestra aplicación vamos a tener que envolver/wrap nuestro MaterialApp con un BlocProvider, esto no va a ser así siempre. Ya que vamos a necesitamos hacer otras implementanciones para tener más flexibilidad para trabajar con bloc.
+
+--Tras envolver, vamos a tener nuestro bloc disponible en nuestro programa, por lo que vamos a poder usarlo. Tras esto tenemos que realizar por cadad evento de la UI, tenemos que enviar de vuelta un state. Para ello en los botones que queremos usar para aumnetar y disminuir el valor de nuestro contador, vamos a enviar lo siguiente:
+
+`BlocProvider.of<CounterCubit>(context).decrement();`
+`BlocProvider.of<CounterCubit>(context).increment();`
+
+-También podemos usar
+`context.bloc<CounterCubit>().increment();`
+`context.bloc<CounterCubit>().decrement();`
+
+--De esta forma cuando se toque en en botón, realizando un onPressed vamos a emitir ejecutar la función para aumentar o disminuir el valor del contador. Esta va a ser enviada a nuestra UI como un state que va a servir para modificar el contador que tenemos en nuestra UI.
+
+-Ahora vamos tener que tener en cuenta como tenemos en cuenta el nuevo valor y en función de este vamos a reconstruir la UI. Ahora vamos a mostrar el BlocBuilder, este widget va a ser el encargado de reconstruir la UI basandose en el state que ha cambiado en el bloc.
+
+**-BlocBuilder**
+-Este va a ser el encargado de reconstruir nuestra UI, teniendo en cuenta el nuevo state que tenemos en nuestra UI. Debemos tener en cuenta que reconstruir una gran parte de nuestra UI, puede requerir gran cantidad de tiempo, por lo que debemos implementar buenas prácticas y tan sólo envolver la parte necesaria de nuestra UI, para que no perdamos tiempo ni recuros reconstruyendo partes que no son necesarias de nuestra UI.
+
+--En caso de que tengamos diferentes widget dentro de un archivo, y tan sólo tenemos que reconstruir el texto basado en el nuevo state que estamos emitiendo al bloc, en este caso vamos envolver/wrap unicamente el widget Text que necesitamos reconstruir. Reconstruir algo más aparte de este Text, sería una pérdida de tiempo y rendimiento en nuestra aplicación.
+
+-Cuando estamos creando un BlocBuilder, este va a recibir como argumentos, un bloc o cubit y un state, tras esto en su propiedad builder, este nos tiene que retornar un Widget, debemos tener en cuenta que builder debe ser una función pura, esto quiere decir que sea una función que depende unicamente de los parámetros de la función, no depende de algo externo. Por lo que el Widget que retorna nuestra función tiene que depender del contexto y del state que tenemos en nuestro builder, pero no debe depender de nada más
+
+--Debemos tener en cuenta que la función builder puede ser llamadas múltiples veces
+
+--En caso de que el cubit o bloc no es proveído, este va a realizar una búsqueda para encntrar cual podría ser. También podemos crear en el blocBuilder, el buildwhen, aquí vamos a poder definir ciertas conficiones para que se reconstruya o no nuestro widget
+
+--Dentro del blocBuilder podemos crear diferentes condicionales basados en el valor que tiene nuestro state. En caso de tener cierto vamos vamos a realizar diferentos operaciones y vamos a mostrar diferentes Text.
+
+**-BlocListener**
+Este es similar a BlocBuilder en muchas cosas, pero también es diferente en muchas otras. En blocbuilder podemos llamar varias veces a blocBuilder.
+
+BlocListener, es un Widget que se encarga de escuchar los cambios en el state. Esto es similiar a BlocBuilder, pero en cambio, BlocListener, tienen un listener que va a ser el encargado de escuchar los cambios y actuar en función de estos. Este tan sólo es llamado una vez por estado, sin contar el estado inicial. En cambio en BlocBuilder, la propiedad builder puede ser llamada múltiples veces por cada state.
+
+--En este punto estamos mostrando el snackbar usando BlockListener pero estamos reconstruyendo la UI usando BlocBuilder, en este punto debemos estar preguntándonos, si tenemos una forma más sencilla de poder realizar esto. Para poder realizar estas tareas, vamos a tener un Widget BlocConsumer. 
+
+**-BlocConsumer**
+Este widget puede realizar la funcionalidad de BlocBuilder y de BlocListener en un sólo widget. Esto se consigue debido a que BlocConsumer, tiene una parte con la propiedad listener, que va a ser la encargada de escuchar el estado y realizar ciertas acciones basándose en el state del bloc. En el builder vamos a retornar un Widget basado en el state del bloc con el que estamos trabajando.
+
+--Gracias a usar BlocConsumer, ya no vamos a tener que usar BlocListener por encima de nuestro BlocBuilder, tan sólo usando BlocConsumer vamos a poder tener ambos funcionalidades en un solo Widget.
+
+
+-Cuando tengamos apliciones más grandes en lugar de tener un sólo provider, vamos a trabajar con MultiBlocProvider, MultiBlocListener y MultiRepositoryProvider.
+
+
+### Arquitectura Bloc
+La arquitectura de bloc, es simplemente una arquitectura que tiene a bloc como el centro de todo. Debemos tener en cuenta que necesitamos tener arquitectura en nuestras aplicaciones para poder tener ciertos orden en estas, así como poder tener aplicaciones escalables,sostenibles y organizadas.
+
+Bloc es un patrón de diseño, una librería para las gestión de estado en nuestras aplicaciones, pero también un patrón de arquitectura.
+
+Dentro de nuestras aplicaciones vamos a tener diferentes capas. Podemos dividir nuestras aplicaciones en 3 capas. 
+
+-Capa de presentación. Esta va a ser la encargada de contener la UI de nuestra aplicación.
+
+-Capa de lógica de negocio. Aquí es donde vamos a manejar los eventos que recibimos de la UI y vamos a realizar ciertas operaciones, tras estas operaciones vamos a enviar un state a la UI, en función del cual vamos a reconstruir nuestra UI.
+
+-Data Layer: Capar de datos. Esta va a ser la encargada de almacenar los datos de nuestra aplicación, así como el backend, nuestra capa de lógica de negocio, se va a comunicar con esta para trear ciertos datos o realizar ciertas operaciones en el backend. 
+
+Dentro de estas capas podemos encontrar diferentes divisiones. 
+
+-La Data Layer contiene el repositorio, los proveedores de datos y los modelos.
+
+--Un **modelo** es un plano de los datos con los que nuestra aplicación va a trabajar. Para nosotros poder almacenar datos en nuestra aplicación en Flutter vamos a necesitar crear clases con el modelo de los datos que vamos a manejar. Esto va a incluir todos los atributos que nuestra aplicación está recibiendo.
+
+Cuando creamos los modelos, esta clase, usada para el modelo va a contener todos los atributos que necesitamos para mostrar los datos en nuestra aplicación. Cómo vamos a saber qué atributos necesitamos. Debemos tener en cuenta que estos atributos van  a estar un poco conectado (pero no completamente) con los datos que estamos recibiendo de la fuente de datos (AccuWeather API, themovideDB,etc...). 
+
+Normalmente los datos que vamos a recibir de dicha fuente de datos van a estar en formato JSON String. 
+
+Debemos recordar que un **API**, es interfaz de una aplicación de programación que nos permite comunicarnos con otras aplicaciones y productos sin tener que saber cómo esto fue implementado.
+
+-Un modelos es realmente un clase que va a tener las propiedades que necesitamos para traer los datos necesarios en nuestra aplicación desde la fuente de los datos. Nuestros modelos deben ser independientes aunque estén un poco conectados con la fuente de datos. Debemos crear nuestros modelos de forma genérica y universal para que puedan funcionar con diferentes fuentes de datos. 
+
+Debemos tener en cuenta que en nuestras aplicaciones vamos a tener múltiples fuentes de datos. Digamos que tenemos 2 APIs que se encargan de traer los datos necesarios a nuestra aplicación. Digamos que tenemos las APIs AccuWeather API y que tenemos OpenWeatherAPI. En este caso debemos tener un model que pueda trabajar con ambos sin tener problemas.  
+
+
+-Los **data providers/proveedores de datos**. La responsabilidad de este es mostrar datos en bruto para su sucesor (los repositorios).
+
+Un data provider, es una API para nuestra propia aplicación. Estos van a ser clases que se va a contener diferentes métodos y estos métodos van a tener una comunicación directa con las fuentes de datos. Aquí es donde vamos a realizar todas las peticiones que vamos a realizar para traer nuestros datos en nuestra aplicación. El tipo de retorno que vamos a tener en estos métodos van a ser del tipo crudo(raw) que vamos a recibir de nuestra fuente de datos. 
+
+
+-Repositories: Aquí vamos a tener nuestro models instanciados como objetos. Los repositorios son como un envoltorio de una o más data providers. Esta es la parte de la data layer que bloc se va a comunicar con ella.
+
+Un repositorio es también una clase que va a contener dependencias de los respectivos data provider. Por lo que nuestro repositorio/s van a tener dependencias de los data providers con la ayuda de estos va a poder llamar métodos de los data providers desde el repository y traer los datos que necesitamos.
+
+El repositorio es donde el model va a ser instanciado para recibir los datos crudos que vienen de nuestro data providers, los cuales van a ser procesados para transformarlo a los tipos de datos de nuestro model.
+
+El repositorio es el lugar perfecto para poder realizar ajustes a los datos al detalle antes de enviarselos como repuesta a nuestro bloc. Aqui podemos filtrarlos, sort y otros ajustes antes de enviarlo a las capa de negocio.
+
+--Debemos tener en cuenta que la capa que media entre el backend/data y nuestro frontend/UI va a ser el bloc, esta capa va a ser la encargada de mediar entre ambas. Nuestro UI puede lucir bien, pero sin embargo cuando trabajamos con API que no son propias e incluso con las propias, vamos a tener errores y fallos y la capa que va a tener que lidiar con todas estas posibles situaciones va a ser nuestra capa de lógica de negocia, en este caso nuestro bloc.
+
+--También debemos tener en cuanta que nuestros blocs se pueden comunicar unos con otros.
+
+--Debemos tener siempre en cuenta que necesitamos close las streamSubscription que creemos para evitar memory leaks
+
+**--TIP--**
+Debemos tener carpetas separadas para cada una de las capas. Data, business logic y presentation. Dentro de cada una de estas vamos a tener los subfolders para cada una de las capas. 
+
+
+### Bloc testing
+[link | 1:12:00](https://www.youtube.com/watch?v=THCkkQ-V1-8&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=2)
+
+Vamos a mostrar cómo se puede realizar testing a una aplicación bloc.
+
+Debemos realizar testing en nuestra aplicación aunque no tengamos ningún fallo aparente. Esto puede salvarnos de tener fallos o caídas en el futuro.
+
+-Debemos siempre tener en nuestra mente que el código es código y que este se va a romper.
+
+--Cuando estamos creando las carpetas y archivos para realizar los test, debemos tener en cuenta que todos las carpetas y archivos que tenemos en nuestra aplicación deben ser testeados, por lo que tenemos que crearlo en forma de espajo, poer añadiendo _test al final del nombre de cada uno de estos.
+
+
+--Dentro de nuestros test, vamos a tener una función main, dentro de esta vamos a crear un group, para poder organizar mejor los test que vamos a realizar para un feature en concreto. Dentro de este group, vamos a crear un setUp y un tearDown. El setup va a ser la función que vamos a llamar para crear lo que necesitamos para crear o inicializar los datos antes de realizar nuestros test. tearDown es una función que vamos a tener tras haber creado nuestros test, en nuestro caso puede ser cerrar los cubito bloc que tengamos abiertos
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
