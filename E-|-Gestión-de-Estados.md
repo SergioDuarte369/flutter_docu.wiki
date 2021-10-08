@@ -1469,12 +1469,22 @@ Debemos realizar testing en nuestra aplicación aunque no tengamos ningún fallo
 
 --Dentro de nuestros test, vamos a tener una función main, dentro de esta vamos a crear un group, para poder organizar mejor los test que vamos a realizar para un feature en concreto. Dentro de este group, vamos a crear un setUp y un tearDown. El setup va a ser la función que vamos a llamar para crear lo que necesitamos para crear o inicializar los datos antes de realizar nuestros test. tearDown es una función que vamos a tener tras haber creado nuestros test, en nuestro caso puede ser cerrar los cubito bloc que tengamos abiertos
 
+Tras esto vamos a crear una test funcion Estas funciones son usadas para testear nuestras funciones. Tras esto vamos a tener un espacio para dar una descripción a nuestro funcion test, así como vamos a tener espacio para poder crear una función closure, dentro de la cual en el cuerpo vamos a tener espacio para crear expect. Aquí tenemos que crear el valor actual y el valor que esperamos que tenga. Dentro de expect vamos a tener los argumentos actual y matcher. 
 
 
+--Cuando estamos realizando nuestros test, debemos tener en cuanta que dos instancias de una clase son diferentes, ya que estas están almacenadas en distintas partes de la memoria de nuestra aplicación. Para que estos sean iguales vamos a tener que usar la librería equatable, para que ahora las clases que tengan las mismas propiedas, va a decir que sí son iguales. Para esto la librería aunque también podemos realizarlo manualmente. Para esto se ha realizado un override del 
+== operator y del hashcode. Haciendo esto nuestros programa cuando comparemos dos instacias de la misma clase cuando estás tengan el mismo valor va a devolvernos que es true, que sí son iguales.
+
+--En el caso de usar la libreria equatable en nuestro programa, tenemos que realizar el override del método props. En este método tenemos que pasar la lista de props que queremos que se comparen en nuestra clase.
+
+--Tras realizar esto cuando nosotros realicemos la comparación entre varias instancias de una misma clase con las mismas propiedades, esto va a devolvernos que estas sí son iguales.
+
+--Tras esto volviendo a nuestros test, dentr de blocTest, vamos a tener las siguiente propiedades. Build, act, expect. Asi vamos a poder realizar el build, que queremos, el act que queremos que haga nuestro programa y lo que debemos esperar de esto
+
+-- Debemos tener en cuenta que nuestro programa puede funcionar bien cuando estamos realizando un test a nuestra aplicación en un dispositivo, pero debemos crear test para poder testear nuestra aplicación ya que puede haber problemas de los cuales realizando un test en un dispositivo no vamos a poder descubrirlos.
 
 
-
-
+### Bloc access & Routing
 
 
 
