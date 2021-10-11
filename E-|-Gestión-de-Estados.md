@@ -1667,3 +1667,31 @@ Para facilitar esta tarea, en lugar de override en todos los lugares que tenemos
 
 **--ERROR--**
 Un error común que se suele cometer cuando estamos trabajando con Equatable es que se olvida anotar todos las variables con la que vamos a trabajar, por lo que si olvidamos esto, no vamos a poder realizar la comparación de Objetos posteriormente de forma correcta. Debemos siempre anotar todas las propiedades que vamos a comparar
+
+
+### Maintain State with HydratedBloc
+--Aqui vamos a ver como mantener el state de la aplicación cuando estamos realizando una recarga en nuestra programa, para volver a correr nuestra aplicación con hot restart o de cualquier forma. Para evitar la pérdida del state vamos a implementar en nuestra aplicación HydratedBloc
+
+--CONCEPTO--
+State: Debemos recordar que el state, es un grupo de datos que se almacenan en nuestra aplicación en un momento de tiempo determinado.
+
+--> El proceso para usar HydratedBloc, es el siguiente:
+--Tenemos que realizar la importación del paquete o librería hydrated_bloc en nuestro programa, tras esto tenemos que crear en nuestro main, la instancia en donde vamos a almacenar los datos de nuestro bloc. Para esto vamos a tener que convertir nuestro main, en una función async. 
+
+--> Debemos especificar en dónde queremos almacenar los datos. En caso de no especificar en dónde queremos almacenarlos, estos van a ser almacenados en el almacenamiento temporal del sistema operativo. Esto NO debemos hacerlo, ya que estos archivos pueden ser eliminados del dispositivo en cualquier momento. En lugar de esto tenemos que especificar el lugar en donde queremos almacenarlos. Esto podemos almacenarlos en getApplicationDocumentsDirectory. Tambien vamos a tener que asegurarnos que los widget han sido inicializados antes de realizar la petición para almacenar el bloc, en caso de no hacerlo vamos a tener errores. Para asegurarnos de esto, tenemos que realizar lo siguiente.
+
+`WidgetsFlutterBinding.ensureInitialized();`
+
+
+--IMPORTANTE--
+Tenemos la explicación y cómo generar automáticamente ciertos métodos necesarios cuando estamos trabajando con bloc. 
+[link | 3:01:00](https://www.youtube.com/watch?v=THCkkQ-V1-8&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
+
+--Para poder realizar una implementación completa de Hydrated, vamos a tener que añadir with HydratedMixin, tras esto vamos a tener que realizar el override de los métodos necesarios. Terminaremos teniendo lo siguiente:
+
+class CounterCubit extends Cubit<CounterState> with HydratedMixin. Así es cómo se verá el encabezado/header de nuestra clase.
+
+Los métodos que tenemos que hacer override son fromJson y ToJson en la clase en donde queremos usar HydratedBloc. Esto va a ser necesario para poder guardar y consultar los datos que tenemos almacenados de nuestro state en nuestra aplicación.
+
+Debemos tener en cuenta que cuando estamos usando toJson, este método va a ser llamado por cada state. FromJson va a ser llamado cada vez que la aplicación necesita almacenar datos para poder mantener el state en conjunción con nuestro HydratedBloc.
+
