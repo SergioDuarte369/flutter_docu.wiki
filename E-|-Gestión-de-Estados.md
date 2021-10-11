@@ -1503,9 +1503,68 @@ B-Named Routing: Navegación con el nombre de las rutas. TEnemos que definir las
 C-Generated Routing: Navegar con un nombre de rutas, pero para esto vamos a tener todas las rutas generadas en un archivo separado. Esta es la adecuada para aplicaciones grandes.
 
 
+--Vamos a realizar una pequeña demostración de cada una de estas para mostrar cómo se realiza la navegación usando las diferentes formas principales que tenemos en Flutter para poder realizar la navegación en nuestras aplicaciones Flutter.
+
+-Anonymous Routing & Access
+[link](https://www.youtube.com/watch?v=THCkkQ-V1-8&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
+
+--Aquí estamos mostrando cómo realiazar la navegación de forma correcta en nuestras aplicaciones usando anonymous navigation.
+
+Para esto tenemos que crear en un onPressed o donde queramos realizar nuestra navegacion a otra página, lo siguiente:
+
+`onPressed(){`
+ `Navigator.of(context).push(`
+  `MaterialPageRoute(`
+   `builder: (_) => BlocProvider.value(`
+    `value: BlocProvider.of<CounterCubit>(context),`
+    `child: SecondScreen(`
+     `title:"Second Screen",`
+     `color: Colors.redAcccent,`
+ `),`
+`),`
+`),`
+`),`
+`}`
 
 
+--Named Route Access
+[link | 1:37:00](https://www.youtube.com/watch?v=THCkkQ-V1-8&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
+
+--Cuando estamos trabajando con Named Routes, vamos a tener en nuestro main, en la propiedad routes, ahí vamos a tener creado un json en esta propiedad en el que vamos a tener pares de valores, con el nombre de la ruta y el archivo que vamos a mostrar cuando estemos navegando a esta ruta que hemos indicado.
 
 
+**--IMPORTANTE--**Cuando estamos trabajando en una aplicación grande tenemos que decidir cómo vamos a realizar nuestra navegación de antemano, para evitar tener ciertos problemas más tarde y tener que realizar un refactor de nuestra forma de realizar la navegación en la aplicación.
 
+--Cuando estamos trabajando con BLoC no queremos enviar una instancia distinta de bloc cada vez que realizamos nuestra navegación. Para evitar esto, vamos a crear instancias de nuestro bloc/cubit en variables de forma separada en la parte superior de donde vamos a tener nuestra navegación. Para evitar esto, tenemos que hacer uso de BlocProvider en lugar de retornar el Widget de la screen que queremos mostrar. En valur vamos a tener la instacia que hemos creado para nuestro bloc/cubit. Como child vamos a pasar el widget que queremos mostrar en la aplicación.
+
+**--IMPORTANTE--** Debemos tener en cuenta que tan sólo podemos tener en nuestras aplicaciones Flutter cuando estamos trabajando con BLoC, tan sólo debemos tener una instancia que funcione de bloc/cubit, no podemos tener varias de estas instancias. Debemos aplicar esto para evitar tener errores en nuestra aplicación. Para poder realizar esto correctamente sin crear varias instancias, vamos a tener que usar BlocProvider.value. Tenemos una imagen de cómo vamos a realizar esto adjunta guardada. 
+
+--Debemos tener en cuenta , que siempre debemos hacer dispose de nuestros bloc/cubit.
+
+
+--Generated Route Access
+Esta forma de implementar las rutas es muy similar a Named route pero con ciertas ventajas sobre esta.
+
+Algunas de las diferencias es que vamos a incluir la integración de la navegación completa dentro de un archivo y de una función.
+
+Esto va a ordenar el archivo main.dart, haciendo nuestro código más visible y fácil de mantener y entender.
+
+**--IMPORTANTE--**--La nevagación está relacionada con nuestra UI, por lo que cuando estemos estructurando nuestros proyecto debe estar dentro de la parte de presentación o UI.
+
+
+**--Global Access**
+[link | 1:47:00](https://www.youtube.com/watch?v=THCkkQ-V1-8&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
+
+-Debemos tener en cuenta que envolviendo el MaterialApp dentro de un BlocProvider o MultiBlocProvider nos va a proveer todos los blocs/cubits de forma global para toda nuestra aplicación. Esto vamos a ver más adelante cómo implementarlo de forma correcta.
+
+
+### Bloc to bloc communication 
+-Aquí vamos a tener el repositorio con el #7 Bloc Communication
+
+Para poder escuchar un bloc/cubit a otro bloc/cubit vamos a tener que usar Stream Subscription o Bloc Listener, estas dos opciones son válidas, pero debemos tener en cuenta los pros y cons de cada una de estas opciones.
+
+--Debemos tener en cuenta que cuando estamos crear un StreamSubcription debemos cerrarlo, bien dentro de su propia creación en caso de estas disponible la propiedad o bien tenemos que sobreescribir el método close.
+
+--Stream Subscription Implemetation
+[link | 1:54:00](https://www.youtube.com/watch?v=THCkkQ-V1-8&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
 
