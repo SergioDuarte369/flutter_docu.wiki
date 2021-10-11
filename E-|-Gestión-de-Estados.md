@@ -1485,6 +1485,22 @@ Tras esto vamos a crear una test funcion Estas funciones son usadas para testear
 
 
 ### Bloc access & Routing
+Cuando queremos mostrar nuestro BLoC en diferentes lugares, no sólo en una pantalla, vamos a tener que realizar ciertas modificaciones para poder tenerlo disponible en donde queremos usarlo.
+
+Flutter tiene un Flutter Navigation Feature que es el encargado de realizar la navegación dentro de nuestras aplicaciones. La navegación se puede realizar de diferentes formas, lo que siempre debemos tener en cuenta, es que requerimos una ruta inicial cuando estamos inicializando nuestra aplicación.
+
+--Debemos tener en cuenta que en los ejemplos anteriores, hemos estado trabajando con cubit y bloc que sólo tenían acceso de forma local, esto significa que la instancia sólo está disponible de forma local dentro de esa pantalla. Por lo que fuera de la pantalla donde habíamos creado el cubit o bloc, no íbamos a tener disponible ninguno de estos. Para poder solucionar esto, vamos a tener que realizar que tener nuestro cubit o bloc, disponibles de forma general en nuestra aplicación.
+
+Debemos tener en cuenta que local access, significa que estamos proveyendo una instancia de bloc o cubit a una sóla pantalla(Para todo el widget tree que hay en esa pantalla)
+
+--Cuando no tenemos nuestro BLoc o Cubit de forma general en nuestra aplicación, si navegamos a esta, vamos a tener errores en nuestra aplicación. Para poder realizar esta navegación vamos a necesitar route access(Esto es realizar la navegación con rutas). 
+
+Para poder navegar con rutas, vamos a necesitar un par de datos, (Route name, la página/screen asociadas).
+
+Dentro de Flutter tenemos 3 opciones principales para realizar la navegación en nuestras aplicaciones:
+A-Anonymous routing: Routing sin tener un nombre de las rutas. Para aplicaciones pequeñas.
+B-Named Routing: Navegación con el nombre de las rutas. TEnemos que definir las pantallas asociadas a nuestras rutas. Para aplicaciones pequeñas o mediandas.
+C-Generated Routing: Navegar con un nombre de rutas, pero para esto vamos a tener todas las rutas generadas en un archivo separado. Esta es la adecuada para aplicaciones grandes.
 
 
 
