@@ -1565,6 +1565,105 @@ Para poder escuchar un bloc/cubit a otro bloc/cubit vamos a tener que usar Strea
 
 --Debemos tener en cuenta que cuando estamos crear un StreamSubcription debemos cerrarlo, bien dentro de su propia creación en caso de estas disponible la propiedad o bien tenemos que sobreescribir el método close.
 
---Stream Subscription Implemetation
+**--Stream Subscription Implemetation**
 [link | 1:54:00](https://www.youtube.com/watch?v=THCkkQ-V1-8&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
 
+--IMPORTANTE--
+Debemos tener todas las constantes de nuestro programa, o enum. Es decir debemos tener todos los const y los enum, en una carpeta const, esto es un tip de arquitectura para nuestras aplicaciones.
+
+
+--IMPORTANTE--
+Cuando queremos crear una standalone function, esto es una función que no depende de ninguna más. Esto lo vamos a realizar creando la la instancia de esta en la  clase main, dentro del widget myApp o similar, vamos a crear esta instancia como una variable en la parte superior de esta, tras esto, vamos a inicializar en el   runApp de nuestra aplicación cuando estamos corriendo myApp o similar. ahí vamos a inicilizar como propiedad la instancia de la clase que hemos creado.
+
+De esta forma cuando estamos creando un MultiProvider en nuestra main, vamos a retornar un MultiBlocProvider y como child vamos a pasar el materialApp. De esta forma creando las clases de forma standlone, vamos a poder tener nuestro bloc/cubit que va a tener acceso a  las dependencias que necesitamos ya que se las estamos proveyendo como funciones standalones creadas en nuestra función main.
+
+
+
+**-BlocListener Implemetation**
+[link |  2:08:00](https://www.youtube.com/watch?v=THCkkQ-V1-8&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
+
+
+--Tras ver las dos implementaciones, queda en nosotros decidir cual de las dos vamos a usar en nuestras aplicaciones.
+
+
+### BuildContext in depth
+Vamos a ver cómo es el BuildContext en Flutter usado cuando estamos implementando BLoC library en nuestras aplicaciones.
+
+Tambien vamos a ver cómo solucionar el error común cuando estamos realizando la implementación de BlocProvider.of y nos dice que no enceuntra un contexto que contenga un bloc/cubit en específico.
+
+[link | 2:11:00](https://www.youtube.com/watch?v=THCkkQ-V1-8&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
+
+
+--IMPORTANTE--
+Debemos tener en cuenta que en Flutter todos los widgets tienen una función build, en la que pasamos el context para este widget. Este context es el encargado de posicionarlo en el Widget tree. Debemos tener en cuenta que no todos los widgets tienen el context accesible por defecto. Por ejemplo los widgets Text en su constructor por defecto van a contenter un context, pero este está oculto, ya que no es accesible por defecto para el programador. Ya que cuando estamos creando el Widget Text no hay un contexto pasado en el Text widget lo que lo convierte en anónimo.
+
+Cuando estamos creando un blocProvider, vamos a tener un context en el cual va a ser creado el bloc y al cual va a tener acceso.
+
+Todas las aplicaciones deben empezar en un punto determinado. En el caso de las aplicaciones en Dart, este punto es el main, dentro del main.dart. La función runApp es la que va a empezar la construcción o el build de nuestra aplicación. Esto va a ser la construcción de nuestro widget tree.
+
+En las aplicaciones en Dart vamos a tener un root Widget. En nuestro caso este root widget va a ser MyApp, aquí también vamos a tener la construcción de nuestro context.
+
+Debemos tener en cuenta y aclarar 3 supuestos que podmeos tomar por verdaderos pero que son completamente erróneos.
+[link | 2:13:00](https://www.youtube.com/watch?v=THCkkQ-V18&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
+ 
+
+**--IMPORTANTE--**
+un builder es un widget que nos ayuda a poder construir un context cuando estamos dentro de un Widget que tiene un context anónimo. Cuando esto pasa vamos a necesitar de un context en ciertas ocasiones. En estas ocasiones vamos a tener que crear un context para poder realizar ciertas acciones, en estos casos  vamos a usar un Builder.
+
+--IMPORTANTE--
+Podemos observar facilmente que dentro de nuestro MaterialApp, vamos a tener diferentes propiedades en para crear diferentes cosas en nuestra aplicación. Dentro de MaterialApp es donde encontrarmos nuestro widget Navigator, esta es la razón por la que nosotros dentro de MaterialApp, estamos creando nuestra ruta inicial, así como podemos pasar nuestras rutas que hemos generado, etc...
+
+
+--Debemos tener en cuenta que el bloc/cubit proveído no es accesible desde dentro del context donde fue creado, para poder acceder a el, vamos a tener que hacer BlocProvider.of desde otro widget que sea hijo de este BlocProvider
+[link | 2:27:00](https://www.youtube.com/watch?v=THCkkQ-V1-8&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
+
+
+--Cuando creamos el context usando _, es porque no estamos interesados en este context.
+
+
+### BLoC 6.1.0
+Aquí vamos a ver las mejorar que hemos tenido con el cambio de versión de bloc.
+
+--Ahora tenemos un BlocBuilder que puede escuchar el el estado de diferentes bloc, esto es similar a los widgets que ya tenemos como MultiBlocPRovider y MultiRepositoryProvider, esto es una especie de MultiBlocProvider.
+
+--context.watch
+Este nuevo concepto nos ayuda a tener una instancia de bloc que vamos a mirar o suscribirnos a ellas, y cuando esta tenga un nuevo estado emitido por un bloc, va a reconstruir el widget el cual estaba controlando.
+[link | 2:35:00](https://www.youtube.com/watch?v=THCkkQ-V1-8&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
+
+Debemos tener en cuenta que cuando usamos contect.watch y la instancia que está controlando se tiene que reconstruir el widget, esto va a provocar que todo el widget que está proporcionando el context dentro del cual se está creando context.watch va a ser reconstruído.
+
+
+--context.select
+[link | 2:39:00](https://www.youtube.com/watch?v=THCkkQ-V1-8&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
+
+
+--context.read
+[link | 2:43:00](https://www.youtube.com/watch?v=THCkkQ-V1-8&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
+
+
+**Comparing 2 Objets in Dart**
+[link | 2:47:00](https://www.youtube.com/watch?v=THCkkQ-V1-8&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
+
+--Para poder comparar 2 objetos en Dart, vamos a necesitar realizar override de nuestro == operator y del hashCode.
+
+Para facilitar esta tarea, en lugar de override en todos los lugares que tenemos que usarla, vamos a usar , implementar la librería Equatable, esta va a ser la encargada de ayudarnos a realizar override de forma sencilla en nuestros programas.
+
+--Para poder realizar la implementación de esta libreria tan sólo tenemos que extender de Equatable, tras haberlo instalado en nuestro proyecto. Tras esto tenemos que sobreescribir el método get props. Finalmente tenemos que incluir una lista de los props que queremos realizar la comparativa. Tras esto ya podemos realizar la comparativa de los diferentes objetos que queremos comparar. 
+
+--IMPORTANTE--
+**El código vamos a encontrarlo en #10 State not updating.**
+
+**--ERRORES--**
+[link | 2:51:00](https://www.youtube.com/watch?v=THCkkQ-V1-8&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=3)
+
+--Nunca debemos mutar el estado existente, no podemos realizar:
+` state.appNotifications = newValue;`
+`emit(state);`
+
+--> Esto resulta en una violación de uno de los princinpios de BLoC. En lugar de esto tenemos que realizar lo siguiente. `emit(state.copyWith(appNotifications: newValue));`
+
+--Este error anterior nos va a llevar a emitir dos stats idénticos y esto nos va a provocar errores e nuestro programa, cuando sigamos trabajando en futuras líneas de código.
+
+
+**--ERROR--**
+Un error común que se suele cometer cuando estamos trabajando con Equatable es que se olvida anotar todos las variables con la que vamos a trabajar, por lo que si olvidamos esto, no vamos a poder realizar la comparación de Objetos posteriormente de forma correcta. Debemos siempre anotar todas las propiedades que vamos a comparar
