@@ -1695,3 +1695,10 @@ Los métodos que tenemos que hacer override son fromJson y ToJson en la clase en
 
 Debemos tener en cuenta que cuando estamos usando toJson, este método va a ser llamado por cada state. FromJson va a ser llamado cada vez que la aplicación necesita almacenar datos para poder mantener el state en conjunción con nuestro HydratedBloc.
 
+--Debemos tener en cuenta que hydrated bloc usa hive para poder almacenar el state. Por lo que es muy eficiente para almacenar el state, así como para traer el state que tenemos en nuestra aplicación.
+
+
+### Debugging bloc/cubits and naming conventions
+[Link | 3:06:00](https://www.youtube.com/watch?v=THCkkQ-V1-8&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=4)
+
+
