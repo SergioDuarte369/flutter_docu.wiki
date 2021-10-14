@@ -1702,3 +1702,32 @@ Debemos tener en cuenta que cuando estamos usando toJson, este método va a ser 
 [Link | 3:06:00](https://www.youtube.com/watch?v=THCkkQ-V1-8&list=PLptHs0ZDJKt9bJOOuaOXdCLSo7ir6gfVN&index=4)
 
 
+
+# Riverpod
+## Starting concepts
+[link | Tadas Petra introduction to Riverpod](https://www.youtube.com/watch?v=ls8Jm-viQkc)
+
+Riverpod es un gestor de estado reactivo y así como también podemos usarlo para la inyeción de dependencias.
+
+--Debemos tener en cuenta que Riverpod, es una versión mejorada de la gestión de estados con Providers.
+
+Partimos de los problemas que tenemos cuando estamos trabajando con Providers, para poder entender mejor cuál es la base de Riverpod.
+
+--> Los principales problems que podemos encontrar con  Providers son:
+-Necesitamos confiar en un context cada vez que queremos usar un provider.
+-No puedes tener Providers del mismo tipo sin tener que añadir un extra de lógica en estos.
+
+**Riverpod's Documentation**
+[Riverpod's doc](https://riverpod.dev/)
+
+
+-->Debemos tener en cuenta que cuando vamos a trabajar con Riverpod, tenemos 3 opcioens:
+1-Riverpod(Para Dart): Package name: riverpod
+2-Riverpod(Para Flutter): Package name: flutter_riverpod
+3-Riverpod con Flutter y Flutter_hooks:  Package name: hooks_riverpod + flutter_riverpod.
+
+
+-Vamos a usar flutter hooks, este paquete nos ayuda a poder crear y usar todos los controller de una forma sencilla y reduciendo la cantidad de código/boilerplate que tenemos que crear para realizar ciertas funciones en nuestras aplicaciones
+[Documentación flutter_hooks](https://github.com/rrousselGit/flutter_hooks)
+
+
