@@ -1970,6 +1970,69 @@ PAra realizar la implementación de este, tenemos que realizar lo siguiente, pri
     `);`
 
 
+**ScopedProvider**
+Este es similar a un InheritedWidget, pero con la sintaxis de Riverpod. Para esto tenemos que crear un provider, igual que los demás, pero con el prefix Scoped, cuando trabajamos con ScopedProvider no solemos tener un valor inicial, por lo que en estos casos vamos a implementar un throw, para UnimplementedError();
+
+Tras esto vamos a crear 2 Widgets para mostrar este ejemplo de forma más clara. En esta caso vamos a suponer que tenemos 2 widgets y que queremos pasar cierta información del widget 1 al 2. 
+
+Esto nos va ayudar a poder pasar cierta información de un widget padre a uno hijo. En este caso hemos pasado un valor de HomePage al child que hemos pasado e el ProviderScope, DetailsPage. Tras esto en nuestro DetailsPage, hemos extends de ConsumerWidget y hemos accedido al scopedProvider que habíamos creado para poder mostrar esta información.
+
+Aquí vamos a mostrar la implementacion con código, Primero vamos a crear el scopedProvider:
+
+`final scopedNumberProvider = ScopedProvider<int>((ref) {`
+  `throw UnimplementedError();`
+`});`
+
+
+--Tras crear esto, tengo que crear 2 widgets para poder mostrar el funcionamiento de scopedWidget.En el primero voy a hacer un return dentro del Widget de ProviderScope, en donde voy a realizar un overrides de scopedNumberProvder.overrideWithValue(valor que quiero pasar). Aquí también voy a pasar en child, el widget al que quiero enviar la información. 
+
+`class HomePage extends StatelessElement {`
+  `HomePage(StatelessWidget widget) : super(widget);`
+
+  `@override`
+  `Widget build(BuildContext context) {`
+    `return ProviderScope(`
+        `overrides: [scopedNumberProvider.overrideWithValue(18)],`
+        `child: const DetailsPage());`
+  `}`
+`}`
+
+--Tras esto en el segundo Widget tengo que realizar lo siguiente. Tengo que crear la variable para hacer el watch de la variable que va a contener el scropedNumberProvider. Tras esto voy a mostrarla en un text. Aquí tenemos el código de esto:
+
+`class DetailsPage extends ConsumerWidget {`
+  `const DetailsPage({Key? key}) : super(key: key);`
+
+  `@override`
+  `Widget build(BuildContext context, ScopedReader watch) {`
+    `final myScopedNumber = watch(scopedNumberProvider);`
+    `return Container(child: Text(myScopedNumber.toString()));`
+  `}`
+`}`
+
+
+--Tras esto debemos tener en cuenta que en Riverpod vamos a tener acceso a **autodispose** y a **family**, estos son modificadores.
+
+autodispose: Va ser el encargado de realizar un dispose tanto en nuestros Future como en nuestro Stream cuando no lo estemos usando. Para poder usarlos, tenemos que realizar lo siguiente.
+
+`final myFutureProvider = FutureProvider.autoDispose<int>((ref) {`
+  `return Future.value(18);`
+`});`
+
+`final myStreamProvider = StreamProvider.autoDispose<int>((ref) {`
+  `return Stream.value(18);`
+`});`
+
+-En cuanto a family, este se usa, de igual forma como un método sobre nuestros Providers. Cuando queremos pasar valores a nuestros providers, para esto vamos a usar el modificador **family**. Para esto tenemos que definir el tipo de dato que vamos a usar, así como tenermos que darle un nombre usando los parámetros, lo hacemos al lado de ref. Tras esto, más tarde cuando estemos accediendo a este, vamos a usarlo como si fuera un método y vamos a pasarle un valor, esto hará que se sumen los valores de lo que ya hemos pasado a nuestro Stream o Future, más el valor que le estamos asignando a family. Esto lo realizamos de la siguiente forma. Este es el código para crearlo:
+
+`final myStreamProvider =`
+    `StreamProvider.autoDispose.family<int, int>((ref, familyNumber) {`
+  `return Stream.value(18 + familyNumber);`
+`});`
+
+--> Tras esto para usarlo, vamos a tener que realizar lo siguiente, debemos pasar el valor que deseamos para el family entre paréntesis como si de un método se tratara:
+
+`final numberStream = watch(myStreamProvider(18));`
+
 
 
 
@@ -1991,3 +2054,188 @@ Tanto el StreamProvider como Future Provider tienen una implementación casi id�
 **FutureProvider**
 
 Tanto el StreamProvider como Future Provider tienen una implementación casi idéntica que vamos a usar para trabajar tanto con Streams como con Futures, dependiendo de las necesidades de nuestro programa
+
+
+**ScopedProvider**
+
+
+
+**--Fin Video--**
+
+
+
+#Flutter hooks
+[link | Flutter Hooks | Robert Brunhage](https://www.youtube.com/watch?v=A1DUBgIsCv8&list=PLAdNzr8Sr88RBvzjj3_XQNFvlGRz4HLQX&index=2)
+
+
+Vamos a mostrar como trabajar con hooks en Flutter. Estos nos van a ayudar de tener que escribir menos código para realizar ciertas tareas en nuestro código. Sobretodo vamos a ver una gran reducción de código en nuestros controllers. Así como también nos ayuda a separar la lógica de nuestra aplicación de nustro UI, para así tener un código más limpio y reutilizable.
+
+Para entender por qué los hooks nos ayudan a crear programas ahorrando código y de una forma más sencilla debemos partir desde los inconvenientes o procesos más tediosos que tenemos que realizar cuando no usamos estos hooks, para así entender el por qué usarlos nos van a facilitar nuestro vida como programadores.
+
+Al trabajar con Flutter hemos trabajado con LifeCycle métodos anteriormente como son iniState y dispose. Estos nos son de gran ayuda pero también tienen ciertos inconvenientes. Uno de los problemas fundamentales que tenemos con estos es que su implementación se encuentra atada a un determinado Widget. Por lo que tenemos que crearlos en cada uno de los widgets en donde necesitamos el uso de estos.
+
+Un ejemplo de esto puede ser un animationController, el cual vamos a tener que iniciar en el initState(), tras esto vamos a tener que cerrarlo o hacer dispose en el dispose(). Incluso puede que tengamos que comprovar si se han realizado cambios usando didUpdateWidget().
+
+Esto no es un problema, el problema es cuando tenemos que replicar esto en numerosos widget. Para crear un animationController con hooks, tan sólo tendríamos que usar **useAnimationController**. Toda la lógica que necesitamos va a estar dentro de este useAnimationController.
+
+
+--Tras esto vamos a crear un timer usando un StateFullWidget y tras esto vamos a realizar la misma implementación con Hooks.
+
+Esta es la implementación con StatefullWidget:
+
+Para esto tenemos que crear un Timer. Esto lo realizamos de la siguiente forma:
+`late Timer _timer;`
+
+Tras esto tenemos que realizar la inicialización en el initState:
+
+  `@override`
+  `void initState() {`
+    `super.initState();`
+    `_timer = Timer.periodic(Duration(seconds: 1), (timer) {`
+      `setState(() {`
+        `_number = timer.tick;`
+      `});`
+    `});`
+  `}`
+
+--Siempre que usando un Timer, vamos a tener que hacer dispose de este. Así lo hemos realizado:
+
+
+  `@override`
+  `void dispose() {`
+    `_timer.cancel();`
+    `super.dispose();`
+  `}`
+
+
+--> Tras crear esto, para mostrar el valor del timer, tenemos que realizar lo siguiente, así es como vamos a mostrar el valor del timer en un Text:
+
+  `child: Text(`
+            `_number.toString(),`
+          `),`
+
+
+--De esa forma ya tendríamos un Timer creado con un StatefullWidget. Tras esto vamos a crear un timer, pero esta vez usando Hooks.
+
+Para esto vamos a crear un statelessWidget, pero tras haberlo creado, vamos a cambiar el Widget StatelessWidget por el widget HookWidget, esto nos va a permitir trabajar con Hooks.
+
+--Ahora debemos tener en cuenta que los hooks no tienen lifecycle methods, por lo que no tienen ni initState, ni dipose.
+
+-->para etner el valor inicial de nuestro timer, vamos a crear una varibale, esta va a ser una instancia de useState(valor que queremos asignar).
+
+Tras esto, nosotros no podemos usar initState. En lugar de eso vamos a usar el hook, useEffect. Aquí dentro vamos a crear el timer, así como tras esto para hacer dispose de este, lo vamos a hacer con return `timer.cancel();`. Aquí tenemos el código de cómo realizamos esto.
+
+`    useEffect(() {`
+      `final timer = Timer.periodic(Duration(seconds: 3), (timer) {`
+        `_nummberNotifier.value = timer.tick;`
+      `});`
+
+      `return timer.cancel;`
+    `});`
+
+
+Tras esto para mostrarlo en nuestra UI, tenemos que usar dentro del Text, nuestra variable que hemos creado inicialmente. _numberNotifier.value.toString(). De esta forma vamos a mostrar el valor que tiene nuestro timer, creado con hooks.
+
+
+  `child: Text(`
+            `_nummberNotifier.value.toString(),`
+          `),`
+
+
+--Aquí vamos a mostrar el código completo que hemos usado para crear el timer, usando los hooks useState y useEffect.
+
+`class HomePageHook extends HookWidget {`
+  `const HomePageHook({Key? key}) : super(key: key);`
+
+  `@override`
+  `Widget build(BuildContext context) {`
+    `final _nummberNotifier = useState(0);`
+
+    `useEffect(() {`
+      `final timer = Timer.periodic(Duration(seconds: 3), (timer) {`
+        `_nummberNotifier.value = timer.tick;`
+      `});`
+
+      `return timer.cancel;`
+    `});`
+
+    `return Scaffold(`
+        `appBar: AppBar(`
+          `title: Text("Testing Hooks"),`
+        `),`
+        `body: Center(`
+          `child: Text(`
+            `_nummberNotifier.value.toString(),`
+          `),`
+        `));`
+  `}`
+`}`
+
+
+--Ahora vamos a crear nuestro propio hook, vamos a crear un custom hook
+
+--> Para esto vamos a tener que usar un statelessWidget, tras crear este, tenemos que cambiar el Widget StatelessWidget, por un HookWidget. Esto es igual a como lo hemos realizado anteriormente. 
+
+El Custom Hook, va a realizar la misma tarea que hemos realiazdo anteriormente con el Timer, pero esta vez con un Custom Hook que vamos a crear, la lógica de este hook la tendremos en un archivo separado del principal. 
+
+Para esto vamos a crear un archivo separado, que va a ser un StatefullWidget.
+
+--Para esto tras definir nuestro statefullWidget, tenemos que crear los siguiente. Vamos a tener que cambiar en StateFullWidget, por Hook<tipo de dato>. Además tenemos que cambiar en el state y en lugar de extends de State, tenemos que hacerlo de HookState<tipo de dato, nombre de clase que hemos creado en el Statefull>.
+
+Tras haber creado esto, ahora tenemos que definir todo  lo que vamos a tener en nuestro Custom Hook. Para esto vamos a tener que crear el initHook (Esto es similar al initState, pero adaptado a nuestro Hook personalizado)
+
+Dentro de este initHook, vamos a crear el estado inicial de nuestro Timer. Tras esto tenemos que hacer dispose del timer que estamos creando. Para hacer esto, tenemos que crear un método dispose, este es exactamente igual al que se usa en cualquier StatefullWidget.
+
+--Debemos tener en cuenta que nuestro build, no va  hacer return de un Widget, este va a tener un tipo de dato de retorno, igual al tipo de dato que queremos retornar en nuestro hook, en este caso va a ser de tipo int.
+
+Finalmente, tenemos que crear una función fuera de nuestro StatefullWidget, que tiene que ser llamado con el prefijo use. Esto lo vamos a usar como convención siempre que estemos creando un hook personalizado. 
+
+Tras esto tenemos que crear un constructor para nuestro infiniteTimer dentro de nuestra clase InfiniteTimer que hace extends de Hook.
+
+Aquí tenemos el código al completo que hemos usado para crear nuestro Custom Hook.
+
+
+`import 'dart:async';`
+
+`import 'package:flutter/material.dart';`
+`import 'package:flutter_hooks/flutter_hooks.dart';`
+
+`int useInfiniteTimer(BuildContext context) {`
+  `return use(const _InfiniteTimer());`
+`}`
+
+`class _InfiniteTimer extends Hook<int> {`
+  `const _InfiniteTimer();`
+
+  `@override`
+  `__InfiniteTimerState createState() => __InfiniteTimerState();`
+`}`
+
+`class __InfiniteTimerState extends HookState<int, _InfiniteTimer> {`
+  `late Timer _timer;`
+  `int _number = 0;`
+
+  `@override`
+  `void initHook() {`
+    `super.initHook();`
+    `_timer = Timer.periodic(Duration(seconds: 1), (timer) {`
+      `setState(() {`
+        `_number = timer.tick;`
+      `});`
+    `});`
+  `}`
+
+  `@override`
+  `void dispose() {`
+    `_timer.cancel();`
+    `super.dispose();`
+  `}`
+
+  `@override`
+  `int build(BuildContext context) {`
+    `return _number;`
+  `}`
+`}`
+
+
+--Tras esto tenemos que volver a nuestro main para implementar nuestro Custom Hook
