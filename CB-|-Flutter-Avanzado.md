@@ -951,6 +951,107 @@ Todo el código y las anotaciones de esta parte, las tenemos que Código nativo.
 
 
 
+## Inmutabilidad
+Aquí vamos a ver cuales son las diferencias entre mutable e inmutables. Para esto vamos a mostrar las diferencias entre State Notifier para crear estados inmutables, y los vamos a comparar con Value Notifier, para crear estados mutables. Debemos tener en cuenta que un Objeto mutable puede ser cambiado tras este ser creado, mientras que un Objeto inmutable no puede serlo.
+
+Para esto vamos a crear un ejemplo de Mutabilidad con ValueNotifier, tras crear este ejemplo vamos a crear otro de Inmutabilidad con StateNotifier.
+
+--Aquí tenemos el código de mutabilidad con ValueNotifier, aquí podemos comporobar que vamos a poder cambiar el valor de nuestro age, así como el nombre todas las veces que queramos:
+
+`import 'package:flutter/material.dart';`
+
+`void main() {`
+  `runApp(const MyApp());`
+`}`
+
+`class MyApp extends StatelessWidget {`
+  `const MyApp({Key? key}) : super(key: key);`
+
+  `@override`
+  `Widget build(BuildContext context) {`
+    `return MaterialApp(`
+      `title: 'Flutter Demo',`
+      `theme: ThemeData(`
+        `primarySwatch: Colors.blue,`
+      `),`
+    `);`
+  `}`
+`}`
+
+`class HomePage extends StatelessWidget {`
+  `final dogValueNotifier = DogValueNotifier(Dog.initial());`
+
+  `@override`
+  `Widget build(BuildContext context) {`
+    `return Scaffold(`
+      `body: Center(`
+        `child: ValueListenableBuilder<Dog>(`
+          `valueListenable: dogValueNotifier,`
+          `builder: (context, dog, child) {`
+            `return Text("${dog.age}");`
+          `},`
+        `),`
+      `),`
+      `floatingActionButton: FloatingActionButton(`
+        `onPressed: () => dogValueNotifier.value.age++,`
+      `),`
+    `);`
+  `}`
+`}`
+
+`class DogValueNotifier extends ValueNotifier<Dog> {`
+  `DogValueNotifier(Dog dog) : super(dog);`
+
+  `void birthday() {`
+    `this.value.age++;`
+  `}`
+`}`
+
+`class Dog {`
+  `String name;`
+  `int age;`
+  `Dog({`
+    `required this.name,`
+    `required this.age,`
+  `});`
+
+  `Dog.initial()`
+      `: name = "Pepe",`
+        `age = 12;`
+`}`
 
 
+--Como hemos visto esto es mutable, por lo que podemos cambiar el estado de esto, toda las veces que queramos. Debemos tener en cuenta cómo manejar tanto la mutabilidad como la inmutabilidad, para poder decidir cuando queremos o necesitamos aplicar una u otras
 
+
+-->Aquí vamos a mostrar un ejemplo con StateNotifier e inmutables objetos. Aquí estamos mostrando cómo trabajar con objetos inmutables, así como debemos hacerlo. Esto tienen la ventaja de que no nos deja modificar su valor accediendo a sus propiedades. Para poder modificarlo vamos a tener que usar copyWith o tendremos que usar los constructores que hemos creado para la clase, en caso contrario no vamos a poder modicar el objeto.
+
+`//!Inmutble way of handling state`
+`class DogStateNotifier extends StateNotifier<Dog> {`
+  `DogStateNotifier(ImmutableDog dog) : super();`
+
+  `void birthday() {`
+    `this.state = state.copyWith(age: state.age + 1);`
+  `}`
+`}`
+
+`@immutable`
+`class ImmutableDog {`
+  `final String name;`
+  `final int age;`
+  `const ImmutableDog({`
+    `required this.name,`
+    `required this.age,`
+  `});`
+
+  `const ImmutableDog.initial()`
+      `: name = "Pepe",`
+        `age = 12;`
+
+  `ImmutableDog copyWith({String? name, int? age}) {`
+    `return ImmutableDog(`
+      `name: name ?? this.name,`
+      `age: age ?? this.age,`
+    `);`
+  `}`
+`}`
