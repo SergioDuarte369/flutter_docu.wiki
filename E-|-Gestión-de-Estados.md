@@ -1731,3 +1731,14 @@ Partimos de los problemas que tenemos cuando estamos trabajando con Providers, p
 [Documentación flutter_hooks](https://github.com/rrousselGit/flutter_hooks)
 
 
+--Debemos tener en cuenta cuando estamos creando un Provider en Riverpod, que se nos facilita el parámetro ref, esto nos va a servir para poder acceder a cualquier de los provider que creemos con Riverpod, así como poder realizar ciertas acciones con estos providers gracias al ref. Por ejemplo, podemos realizar ref.watch, y aquí podremos realizar ciertas acciones con este. Asi como podemos utilizar otros métodos.
+
+
+-Podemos realizar una división entre los diferentes tipos de Providers que tenemos cuando estamos trabajando con Riverpod:
+
+-Providers básicos: Entre estos tenemos textProvider, FutureProvider y StreamProvider .
+
+-Providers avanzados: Aquí vamos a mostrar varios que pueden modificar el state de nuestra aplicación. Entre estos tenemos stateProvider, StateNotifierPorivder y ChangeNotifierProvider. StateProvider es más básico, en cuanto a los otros, debemos tener en cuenta que en su definición van a tener una clase como el tipo de dato, así como van a tener un instancia de una clase como retorno. Esto es así para que puedan tener un State definido con ellos, asi como para poder definir ciertos eventos o métodos que van a estar unidos a la creación de estos Providers. Nosotros vamos a tener que crear dichas clases, así como realizar a implementación o creación de los eventos o métodos que queremos que tengan.
+
+
+
