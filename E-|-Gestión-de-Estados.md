@@ -1740,5 +1740,7 @@ Partimos de los problemas que tenemos cuando estamos trabajando con Providers, p
 
 -Providers avanzados: Aquí vamos a mostrar varios que pueden modificar el state de nuestra aplicación. Entre estos tenemos stateProvider, StateNotifierPorivder y ChangeNotifierProvider. StateProvider es más básico, en cuanto a los otros, debemos tener en cuenta que en su definición van a tener una clase como el tipo de dato, así como van a tener un instancia de una clase como retorno. Esto es así para que puedan tener un State definido con ellos, asi como para poder definir ciertos eventos o métodos que van a estar unidos a la creación de estos Providers. Nosotros vamos a tener que crear dichas clases, así como realizar a implementación o creación de los eventos o métodos que queremos que tengan.
 
+Debemos tener en cuenta que estas clases que tenemos que crear para nuestros providers de Riverpod, van a tener que extends StateNotifier.
+
 
 
