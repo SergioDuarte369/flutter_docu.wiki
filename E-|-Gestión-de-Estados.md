@@ -1713,6 +1713,10 @@ Riverpod es un gestor de estado reactivo y así como también podemos usarlo par
 
 Partimos de los problemas que tenemos cuando estamos trabajando con Providers, para poder entender mejor cuál es la base de Riverpod.
 
+--> Debemos tener en cuenta que Riverpod no dependen de Flutter, lo que significa que podemos hacer uso de este, sin tener que preocuparnos por el BuildContext context.
+
+
+
 --> Los principales problems que podemos encontrar con  Providers son:
 -Necesitamos confiar en un context cada vez que queremos usar un provider.
 -No puedes tener Providers del mismo tipo sin tener que añadir un extra de lógica en estos.
@@ -1743,4 +1747,247 @@ Partimos de los problemas que tenemos cuando estamos trabajando con Providers, p
 Debemos tener en cuenta que estas clases que tenemos que crear para nuestros providers de Riverpod, van a tener que extends StateNotifier.
 
 
+[Robert Brunhage | Flutter Riverpod ](https://www.youtube.com/watch?v=GVspNESSess&list=PLAdNzr8Sr88RBvzjj3_XQNFvlGRz4HLQX)
 
+--Aquí vamos a ver cómo trabajarcon **Provider, StateProvider, StateNotifierProvider, ChangeNotifierProvider, StreamProvider, FutureProvider, ScopedProvider**.
+
+
+-Para comenzar debemos importar el paquete flutter_riverpod, tras esto tenemos que envolver nuestro root de la aplicación con ProviderScope. Este va a ser el encargado de mantener el state de nuestra aplicación.
+
+**Provider**
+--Vamos a crear nuestro primer Riverpod **Provider**, este va a ser un Provider. Debemos tener en cuenta que cuando creamos un Provider, vamos a tener un parámetro llamado ref, este nos va a servir para poder acceder a otros provider en neustra aplicación. Podremos realizar lo siguiente con ref:
+
+`final otherNumber = ref.read(otherNumberProvider);`
+
+Aquí vamos a mostrar cómo sería la creación de nuestro primer Provider:
+
+`final numberProvider = Provider<int>((ref) {`
+  `return 42;`
+`});`
+
+-->Tras esto para poder leer el valor y mostrarlo en nuestra UI, vamos a realizar lo siguiente, vamos a tener que usar un widget Consumer, esto lo hacemos de la siguiente forma, dentro de la función Consumer, vamos a tener un builder que va a ser usado para crear la función que queremos mostrar, así como el Widget child. En este builder vamos a mostrar el context, watch, que va a ser nuestro ScopedReader y child(Aqu´´i vamos a mostrar un widget). Aquí vamos a mostrar todo el código que tendríamos dentro de nuestro Scaffold:
+
+`    return Scaffold(`
+      `body: Center(child: Consumer(builder: (context, watch, child) {`
+        `final number = watch(numberProvider);`
+        `return Text(number.toString());`
+      `})),`
+    `);`
+
+--Debemos tener en cuenta que este approach es correcto pero puede llevarnos en aplicaciones medianas o grandes al llamado builder hell, en donde tenemos gran cantidad de builders dentro del Widget en la UI donde queremos mostrar nuestro Provider. Para evitar esto, el paquete nos proveé un ConsumerWidget, este nos va a ayudar a tener en el build de nuestra aplicación el ScopedReader watch.
+
+Gracias a extnds del **ConsumerWidget**, esto nos ayuda a no tener que usar el Consumer dentro de nuestro Widget, y usarlo como extends. Esto nos facilita tras hacer este extends y añadir en nuestro build, ScopedReader watch, traso esto para acceder al valor tan sólo tene mos que realizar lo siguiente.
+
+Vamos a mostrar el código cómo quedaría tras estos cambios:
+
+`final numberProvider = Provider<int>((ref) {`
+  `return 42;`
+`});`
+
+`class MyHomePage extends ConsumerWidget {`
+  `@override`
+  `Widget build(BuildContext context, ScopedReader watch) {`
+    `final number = watch(numberProvider);`
+
+    `return Scaffold(`
+      `body: Center(`
+        `child: Text(`
+          `number.toString(),`
+        `),`
+      `),`
+    `);`
+  `}`
+`}`
+
+
+-->Ahora vamos a poder crear y acceder de forma más sencilla a esto. Para eso hemos creado un provider, para almacenar el valor de nuestro numberProvider. Tras esto extends de ConsumerWidget. Dentro de esto vamos a  crear una variable que va a tener un watch(providerCreado). Tras esto vamos a mostrar esta variables en un Text, para mostrar el valor en nuestra UI.
+
+
+**StateProvider**
+StateProvider es muy similar a Provider, pero este puede acceder y modificar el state del provider.
+
+Asi hemos creado el StateProvider en nuestro programa:
+`final numberStateProvider = StateProvider<int>((ref) {`
+  `return 42;`
+`});`
+
+--Tras esto hemos creado una variable que se va a encargar de hacer watch a este numberStateProvider.state, esto tenemos que crearlo dentro de nuestro Widget de la UI, dentro del build:
+
+`final numberState = watch(numberStateProvider).state;`
+
+--Tras esto hemos creado una función que se va a encargar de aumentar el valor del state del provider:
+
+`   void increment(BuildContext context) {`
+      `context.read(numberStateProvider).state++;`
+    `}`
+
+-->Tras esto para llamar esta función, lo vamos a hacer desde dentro de un floatingActionButton, ahí vamos a llamar esta función para que cuando toquemos en él, se incremente el valor de nuestro numberStateProvider:
+
+ `floatingActionButton: FloatingActionButton(`
+   `onPressed: () {`
+      `return increment(context);`
+      `},`
+
+
+**StateNotifierProvider**
+-Para poder trabajar con StateNotifierProvider, primero vamos a tener que crear una clase separada que va a ser la encargada de contener los métodos que nuestro Provider va a manejar, así como va a ser el tipo de dato que vamos a tener en nuestro Provider. También dicha clase va ser retornada como una instancia en nuestro StateNotiferProvider. Debemos tener en cuenta cuando trabajamos con StateNotifier que es inmutable, por lo que vamos a tener que realizar la modificación de este de una forma inmutable.
+
+--Aquí vamos a mostrar el código que hemos usado. Hamoe creado una clase aparte para tener la clase que vamos a pasar cuando creamos nuestro Provider. Aquí tenemos el código:
+
+`import 'package:flutter_riverpod/flutter_riverpod.dart';`
+
+`class NumbersNotifier extends StateNotifier<List<int>> {`
+  `NumbersNotifier() : super([]);`
+
+  `void add(int number) {`
+    `state = [...state, number];`
+  `}`
+
+  `void delete(int number) {`
+    `state = [`
+      `for (final loopNumber in state)`
+        `if (number != loopNumber) loopNumber,`
+    `];`
+  `}`
+`}`
+
+--Tras esto para crear el Provider, tenemos que realizar lo siguiente:
+`final numbersNotifierProvider =`
+    `StateNotifierProvider<NumbersNotifier, List<int>>((ref) {`
+  `return NumbersNotifier();`
+`});`
+
+--Tras haber creado el Provider, vamos a crear una variable que va a encargarse del watch dentro de nuestro ConsumerWidget
+
+`final numbersNotifierState = watch(numbersNotifierProvider);`
+
+--Tras haber creado esta variable, para poder mostrar el valor que este provider tiene, realizamos lo siguiente, lo vamos a mostrar en un ListView.builder:
+
+        `child: ListView.builder(`
+          `itemBuilder: (context, index) {`
+            `return Text(numbersNotifierState[index].toString(),`
+                `style: TextStyle(color: Colors.red));`
+          `},`
+          `itemCount: numbersNotifierState.length,`
+        `),`
+
+--Para poder modificar el valor que este tienen realizamos lo siguiente:
+
+`        onPressed: () {`
+          `return context.read(numbersNotifierProvider).add(6);`
+        `}`
+
+**ChangeNotifierProvider**
+Para implementarlos, tengo que crear una clase que extends ChangeNotifier. Tras esto tengo que crear las variabels y los métodos que quieromostrar después desde nuestro ChangeNotifierProvider. 
+
+Vamos a tener que crear un UnmodifiableListview para que este no pueda ser modificado desde nuestra UI.
+
+--Aquí para esto, vamos a tener que crear el siguiente código:
+
+Esto es la clase que vamos a crear para el numbers_change_notifier:
+
+`import 'dart:collection';`
+
+`import 'package:flutter/cupertino.dart';`
+
+`class NumbersChangeNotifier extends ChangeNotifier {`
+  `final List<int> _numbers = [];`
+
+  `UnmodifiableListView<int> get numbers => UnmodifiableListView(_numbers);`
+
+  `void add(int number) {`
+    `_numbers.add(number);`
+    `notifyListeners();`
+  `}`
+`}`
+
+--Tras esto tenemos que crear el provider, en este caso de tipo ChangeNotifierProvider:
+
+`final numbersChangeNotifierProvider =`
+    `ChangeNotifierProvider<NumbersChangeNotifier>((ref) {`
+  `return NumbersChangeNotifier();`
+`});`
+
+--Tras definir el ChangeNotifierProvider, tenemos que crear la varable que se va a encargar del watch, dentro del build de nuestro widget, en este caso, ConsumerWidget:
+
+`final numbersChangeNotfier = watch(numbersChangeNotifierProvider);`
+
+--Para modificar el valor en el floatingActionButton, tengo que realizar lo siguiente para modificar el valor:
+
+      `floatingActionButton: FloatingActionButton(`
+        `onPressed: () {`
+          `return context.read(numbersNotifierProvider).add(6);`
+        `},`
+        `child: Icon(Icons.add),`
+      `),`
+
+
+**StreamProvider**
+PAra realizar la implementación de este, tenemos que realizar lo siguiente, primero tenemos que crear nuestro StreamProvider:
+
+`final myStreamProvider = StreamProvider<int>((ref) {`
+  `return Stream.value(18);`
+`});`
+
+--Tras crearlos tenemos que crear la variable que va a ser la encargada de realizar el watch de este Provider:
+
+`final numberStream = watch(myStreamProvider);`
+
+-Tras esto, gracias a estar dentro de un ConsumerWidget y a estar pasando ScopedReader en el build, tan sólo tenemos que realizar lo siguiente, así quedaría la implementación dentro del Scaffold:
+
+    `return Scaffold(`
+      `body: Center(`
+        `child: numberStream.when(`
+          `data: (data) => Text(data.toString()),`
+          `loading: () => CircularProgressIndicator(),`
+          `error: (e, s) => SizedBox(),`
+        `),`
+      `),`
+    `);`
+
+**FutureProvider**
+--La implementación del FutureProvider, es exactamente igual a la del StreamProvider, tan sólo debemos tener en cuanta el diferente nombre del Provider. Lo demás todos es similar:
+
+--Creamos nuestro FutureProvider:
+`final myFutureProvider = FutureProvider<int>((ref) {`
+  `return Future.value(18);`
+`});`
+
+--Tras esto creamos la variable dentro de nuestro build:
+
+`final numberFuture = watch(myFutureProvider);`
+
+--Tras crear esta variable que se va a encargar del watch del Provider, tan sólo tengo que realizar la siguiente implementación dentro de nuestro Widget encargado del build, así quedaría nuestro Scaffold:
+
+    `return Scaffold(`
+      `body: Center(`
+        `child: numberFuture.when(`
+          `data: (data) => Text(data.toString()),`
+          `loading: () => CircularProgressIndicator(),`
+          `error: (e, s) => SizedBox(),`
+        `),`
+      `),`
+    `);`
+
+
+
+
+
+
+
+-->Recopilación:
+-Ahora hemos mostrado **Provider**, este es el encargado de mostrar un valor o un objeto
+
+**StateProvider**, proveé un valor que puede ser cambiado en el widget. Este es muy similar a Provider. también podemos usar watch aquí. También podemos definir el state. Asi como podemos modificar el state de este Provider. Para esto podemos crear funciones o métodos que se encarguen de modificar el valor del state.
+
+**StateNotifierProvider**
+Para poder trabajar con StateNotifierProvider, vamos a tener que crear una clase separada, esta se va a encargar de contener los diferentes métodos que vamos a usar en nuestro Provider, así como va a contener el tipo de dato y va a retornar una instancia de dicha clase cuando creemos nuestro StateNotifierProvider. Debemos tener en cuenta cuando trabaamos con StateNotifier que el state es inmutable, por lo que tenemos que modificar el state de una forma inmutable.
+
+**ChangeNotifierProvider** para poder realizar la implementación de este, también vamos a tener que crear una clase aparte que se va a encarga de tener el estado, así como los eventos que vamos a manejar en nuestro ChangeNotifierProvider. Cuando estamos trabajando con ChangeNotifier, debemos recordar que tenemos que llamar a notifyListeners();
+
+**StreamProvider**
+Tanto el StreamProvider como Future Provider tienen una implementación casi idéntica que vamos a usar para trabajar tanto con Streams como con Futures, dependiendo de las necesidades de nuestro programa
+
+**FutureProvider**
+
+Tanto el StreamProvider como Future Provider tienen una implementación casi idéntica que vamos a usar para trabajar tanto con Streams como con Futures, dependiendo de las necesidades de nuestro programa
