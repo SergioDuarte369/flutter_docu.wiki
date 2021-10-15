@@ -1,3 +1,28 @@
+# State Management | State Management
+Antes de entrar a mostrar las diferentes opciones que tenemos para manejar el estado de nuestras aplicaciones, debemos tener en cuenta y saber qué es el estado/state en nuestras aplicaciones.
+
+Para entender esto mejor vamos a presentar una serie de recursos para entender mejor qué es la gestión de estados, así como qué es el estado de nuestra aplicación
+
+**¿Qué es el estado/state?**
+La mejor definición para esto sería que el state es el comportamiento de una aplicación en un momento dado. Aunque debemos tener en cuenta que si preguntamos a diferentes programadores, cada uno de estos es probable que nos de una definición diferente del state.
+
+
+--Para entender mejor que es un State Manager, debemos entender qué es Flutter. Flutter es una caja de herramientas portatil para la UI. 
+
+-->Entendemos que el state management es cómo podemos meter/pasar/inyectar información al Widget Tree de Flutter. Esto se lleva a cabo realizando una comparación entre el Widget tree viejo y el nuevo. Viendo los datos que son diferentes sabemos que en caso de tener datos que difieren vamos a tener que realiar un rebuild para que los datos sean actualizados.
+
+
+
+
+--Aquí tenemos un artículo que nos explica que es el state
+[link](https://medium.com/super-declarative/understanding-state-management-and-why-you-never-will-dd84b624d0e)
+
+
+--> Aquí tenemos un vído para mostrar una guía que nos ayuda a entender qué es el State Management.
+
+
+
+
 # Provider
 ### El Widget Provider
 [link](https://meedu.app/me/course/5f01e2d1a0c908191266f5d3?section=603d27d5d7b0e7025d170139&lesson=603d2981d7b0e7025d17013b)
