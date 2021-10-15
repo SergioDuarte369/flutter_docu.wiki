@@ -2238,4 +2238,12 @@ Aquí tenemos el código al completo que hemos usado para crear nuestro Custom H
 `}`
 
 
---Tras esto tenemos que volver a nuestro main para implementar nuestro Custom Hook
+--Tras esto tenemos que volver a nuestro main para implementar nuestro Custom Hook. En nuestro main hemos creado un StatelessWidget para mostrar nuestro CustomHook. Para esto tenemos que crear un StatelessWidget y cambiar el Widget StatelessWidget por un HookWidget para poder usar Hooks dentro de este.
+
+Tras esto, tenemos que definir una variable que va a ser la encargada de almacenar una instancia de nuestro useInfiniteTimer. Debemos tener cuidado y crear esta variable dentro de nuestro build, de otra forma no vamos a poder pasar context en neusto hook, debido a que no tenemos context fuera del build y provocará un error.
+
+
+--Tenemos una gran ventaja cuando usamos Hooks, esta es que una vez que hemos creado un Hook, podemos volver a usarlo en cualquier parte de nuestra aplicación en donde lo necesitemos, y ya no tendremos que volver a crear todo el código necesario para la creación de su funcionamiento base.
+
+
+
