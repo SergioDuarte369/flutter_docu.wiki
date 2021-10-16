@@ -2088,6 +2088,17 @@ Tanto el StreamProvider como Future Provider tienen una implementaci√≥n casi id√
 **--Fin Video--**
 
 
+--Tadas Petra | Riverpod
+[link | Riverpod](https://www.youtube.com/watch?v=8qzip8tVmqU)
+
+
+
+
+
+
+
+
+
 
 #Flutter hooks
 [link | Flutter Hooks | Robert Brunhage](https://www.youtube.com/watch?v=A1DUBgIsCv8&list=PLAdNzr8Sr88RBvzjj3_XQNFvlGRz4HLQX&index=2)
