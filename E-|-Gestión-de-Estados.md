@@ -2091,6 +2091,38 @@ Tanto el StreamProvider como Future Provider tienen una implementación casi id�
 --Tadas Petra | Riverpod
 [link | Riverpod](https://www.youtube.com/watch?v=8qzip8tVmqU)
 
+--Aquí vamos a mostrar los más sencillos para que tras esto podamos usar los más avanzados y sentirnos cómodos. Para la mayoría de las tareas que vamos a crear en nuestros programas no vamos a necesitar usar lo más avanzado.
+
+--Debemos tener en cuenta que para Riverpod, tenemos 3 paquetes que podemos usar:
+
+-riverpod: Este paquete es para Dart, por lo que no necesitamos usar Flutter para trabajar con este paquete, ya que no depende de Flutter
+-flutter_riverpod: Este es el paquete básico que necesitamos para poder trabajar con Flutter.
+-hooks_riverpod:Este paquete es útil cuando sabemos trabajar con flutter_hooks bien, esto nos a va a ayudar a implementar hooks con Riverpod.
+
+
+-->Aquí vamos a ver flutter_riverpod, este es el básico, es suficiente para trabajar con flutter.
+
+Debemos tener en cuenta que flutter_riverpod, podemos dividirlo entre:
+
+-Consumer:Usado para monitorear
+
+-Providing: Aquí tenemos de 2 tipos. Para mantener el state y para proveer datos. En cuanto a mantener el state, vamos a tener:
+
+--ChangeNotifier y StateNotifier.
+
+En cuanto a proveer datos, vamos a usar:
+--Provider, Future Provider, Stream Provider, State Provider.
+
+Debemos tener en cuenta que en ambas categorías podemos tener algunos más, pero estas son las principales opciones con las que vamos a trabajar.
+
+-->Otro punto a tener en cuenta es que para mantener el state podemos usar mutable o inmutable
+
+
+
+
+
+
+
 
 
 
