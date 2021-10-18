@@ -2440,9 +2440,39 @@ En la repo Riverpod_005 vamos a tener un Tutorial.md, en el cual vamos tener las
 **--IMPORTANTE-- Debemos tener en cuenta los cambios que ha sufrido el paquete con el lanzamiento de la versión 1.0.0, para no tener errores o evitar dudas cuando estemos trabajando con este.**
 
 
+**--Johannes Milke | Riverpod**
+[link | Riverpod](https://www.youtube.com/watch?v=8H3bwxxla4Y)
+
+--Aquí vamos a mostrar el funcionamiento de los Providers de Riverpod, también vamos a mostrar los Notifiers y los Modifiers que hay en Riverpod:
+
+--IMPORTANTE-- Vamos a tener el código fuente de este proyecto aquí:
+[link](https://github.com/JohannesMilke/riverpod_providers_example)
+
+--Para tener nuestros Providers disponibles en nuestra aplicación, vamos a tener que usar ProviderScope como el root de nuestra aplicación.
+
+Los Providers son la parte más importante de Riverpod. Estos contienen un state y nos deja escuchar el state que este contiene.
+
+La forma más sencilla de definir un Provider es de la siguiente forma:
+
+`final numberProvider = Provider<int>((ref) => 42);` 
+
+Esta es la forma más sencilla que podemos tener un Provider aunque, no podemos modificar su state, tan sólo podemos acceder a él.
+
+Debemos tener en cuenta que la declaración de la variable va a estar de forma global, pero el state de nuestra aplicación va a estar disponible de forma local en el archivo en el que fue creado, en nuestro caso esto es en provider_page.dart
 
 
 
+**StateProvider**
+
+**FutureProvider**
+
+**StreamProvider**
+
+**ScopedProvider**
+
+**StateNotifierProvider**
+
+**ChangeNotifierProvider**
 
 
 
