@@ -2108,7 +2108,7 @@ _A-Consumer:_Usado para monitorear y mirar los providers y cambiar la UI en caso
 
 _B-Providing:_ Aquí tenemos de 2 tipos. Para mantener el state y para proveer datos. En cuanto a mantener el state, vamos a tener:
 
---ChangeNotifier y StateNotifier.
+--ChangeNotifierProvider y StateNotifierProvider.
 
 En cuanto a proveer datos, vamos a usar:
 --Provider, Future Provider, Stream Provider, State Provider. Dentro de estos tenemos más, pero estos son los que vamos a usar por ahora.
@@ -2124,12 +2124,290 @@ De esta forma vamos a poder entender de forma más sencilla Riverpod, ya que pod
 
 Debemos tener claro que con estos conceptos podemos crear lo que queramos en nuestras aplicaciones en el 99% de las situaciones. 
 
+`En resumen para consumir o monitorear datos vamos a usar Consumer, para mantener o modificar el state ChangeNotifierProvider o StateNofitierProvider(Para una solución inmutable). Para proveer datos Provider, FutureProvider y StreamProvider.`
+
 
 Tras esto vamos a ir a una aplicación de prueba para mostrar estos conceptos con código.
 [link | Github Example Repo](https://github.com/tadaspetra/riverpod_examples)
 
 
 En este ejemplo vamos a tener diferentes archivos para separar nuestra aplicación. Para empezar debemos tener en cuenta que tenemos que ir al yaml e instalar flutter_riverpod. 
+
+Tras esto vamos a tener 3 archivos diferentes. En Database vamos a tener el Provider, database.dart que está simulando la conexión a una base de datos que nos provee información. Aquí en database estamos proveyendo esa archivo al resto de nuestro programa, gracias a la línea:
+
+`final databaseProvider = Provider<Database>((ref) => Database());`
+
+Esto no va a ser proveído a nuestra UI. Los providers que van a mostrarse o modificar nuestra UI, vamos a tenerlos en providers.dart.
+
+En nuestros providers.dart, aquí vamos a crear los providers, para mostrar datos en la UI. Por ejemplo hemos creado userProvider, que va a ser el encargado de acceder al método getUserdata de nuestra database.dart para mostrar el nombre del usuario. Esto lo estamos realizando desde providers, aunque estamos llamando a un método de nuestra database.dart.
+
+Tras crear este método para mostrar los cambios en la UI, tenemos que usar un Consumer, que va a ser el Widget encargado de consumir los datos para mostrarlos en la UI. El Consumer, nos proveé con un builder function que va a ser la función constructora. Dentro de esta función vamosa  tener watch, para usarlo con el Provider al que queremos hacer watch, después .when  y dentro de este when vamos a tener data, error, loading, para poder crear lo que quremos mostrar en función del estado de la petición a nuestro provider.
+
+**-->IMPORTANTE--**Debemos tener en cuenta que cuando trabajamos con Providers, estamos creando un código más seguro, ya que estamos gestionando y creando la respuesta para las diferentes situaciones a las que puede enfrentrase nuestro codigo.
+
+En lugar de .when, podemos usar .map. Este va a devolvernos el objeto en concreto, en lugar de traernos el contenido de este. Cuando usamos when, nos va a traer el contenido de este objeto. También podemos usar maybeWhen, este va a darnos 2 situaciones para manejar. Cuando tenemos datos y orElse para el resto de la situaciones ya sea esperar los datos o que  tengamos un error.
+
+Aqui hemos estado trabajando con FutureProvider, para proveer datos. Tras esto ahora vamos usar StateNofierProvider. Con este vamos a poder mantener y manipular el state de nuestro programa. 
+
+Para crera un StataNotifierProvider, vamosa crear un StateNotiferPRovder, este tiene que tener una clase como tipo de dato como primer 1 y el tipo de dato que vamos a manejar como tipo de dato 2. Así como tienen que retornar una instancia de una clase. Esta clase va a tener que ser creada, tiene que extends de StateNotifier. Por lo que tenemos que crear dicha clase y dentro de esta crearemos también las diferentes situaciones o eventos que queremos aquí dentro. Aquí tenemos el código al completo para esto:
+
+`final counterController =`
+    `StateNotifierProvider<CounterNotifier, int>((ref) => CounterNotifier());`
+
+`class CounterNotifier extends StateNotifier<int> {`
+  `CounterNotifier() : super(0);`
+
+  `void add() {`
+    `state = state + 1;`
+  `}`
+
+  `void subtract() {`
+    `state = state - 1;`
+  `}`
+`}`
+
+--Para mostrarlo en la UI, vamos a usar un Consumer. Cuando estamos trabajando con StateNotifier y vamos a hacer watch, debemos tener en cuenta que con StateNotifier, no estamos trabajando con el controller en sí, si no con el state de este, por lo que tenemos que hacer `return watch(counterController.state)`. Debemos usar .state, esto es importante. Aquí tenemos el código completo:
+
+`       Consumer(`
+              `builder: (BuildContext context,`
+                  `T Function<T>(ProviderBase<Object, T>) watch, Widget child) {`
+                `return Text("Basic: " + watch(counterController).toString());`
+              `},`
+            `),`
+
+
+---Anteriormente tan sólo estamos mostrando el valor del contador, tras esto para poder modificar el counter, tenemos que crear un RaisedButton/ElevatedButton y en el onPressed, tenemos que acceder al provider que queramos y realizar la operación deseada, en nuestro caso sería aumentar y disminuir el counter, lo realizaríamos de la siguiente forma:
+
+`context.read(counterController.notifier).add();`
+`context.read(counterController.notifier).subtract();`
+
+
+--> Este state que hemos creado es sencillo de manejar, vamos a mostrar ahora un ejemplo en caso de que el state sea más complejo, en este caso vamos a crear un state asíncrono. Vamos a crear la misma situacion realizar una suma y resta, pero en este caso de forma asíncrona.
+
+Ahora en la clase que creamos para ser retornarda en nuestro StateNotifierProvider, va a tener como tipo de dato de retorno AsyncValue, este tendrá un tipo de dato de retorno. Al usar AsyncValue, nos ayuda a tener más opciones para trabajar en nuestro watch.
+
+En la creación de la clase, en el super, vamos tener AsyncLoading, esto es igual a AsyncValue.loading. Aquí podemos tener data, loading o guard.
+
+**--IMPORTANTE--**Aquí tenemos un problema, no tenemos ninguna referencia a database, para solucionar esto, vamos a usar en el retorno de la clase en nuestro StateNotifierProvider como parámetro ref.read. Ahora podemos crear un Reader dentro de la clase, así sería `final Reader read;` Tras esto vamos a poder usar dentro de los métodos que estamos creando `read(database)`, de esta forma podemos leer en la base de datos. Aquí podmeos crear un método init, que va a ser el encargado de tener el state inicial, dentro de este podemos usar read.initDatabase, para inicializar la base de datos que tenemos en database.dart, de esta forma estaremos inicializando para poder usarla en nuestra clase. Aquí también podemos realizar diferentes operaciones.
+
+Todas estas operaciones son asíncronas, por lo que tenemos que manejarlas con async/await.
+
+**--RECOMENDACION--** Para limpiar y mejorar nuestro código, podemos pasar cuando estamos haciendo ref.read como parátemros de nuestro StateNotifierProvider en el retorno de la clase que vamos a pasar el provider al que vamos a hacer read, así tras esto tan sólo creando la variables que contenga Read, vamos a tener acceso a este provider en concreto. 
+
+Aquí tenemos el código que hemos creado para esto:
+
+`final counterAsyncController =`
+    `StateNotifierProvider<CounterAsyncNotifier, AsyncValue<int>>(`
+        `(ref) => CounterAsyncNotifier(ref.read));`
+
+`class CounterAsyncNotifier extends StateNotifier<AsyncValue<int>> {`
+  `CounterAsyncNotifier(this.read) : super(AsyncLoading()) {`
+    `_init();`
+  `}`
+
+  `final Reader read;`
+
+  `void _init() async {`
+    `await read(databaseProvider).initDatabase();`
+    `state = AsyncData(0);`
+  `}`
+
+  `void add() async {`
+    `state = AsyncLoading();`
+    `int count = await read(databaseProvider).increment();`
+    `state = AsyncData(count);`
+  `}`
+
+  `void subtract() async {`
+    `state = AsyncLoading();`
+    `int count = await read(databaseProvider).decrement();`
+    `state = AsyncData(count);`
+  `}`
+`}`
+
+--Tras esto para mostrarlo en la UI, vamos a usar un Consumer. Esto lo vamos a drealizar igual que hemos hecho anteriormente pero en el return watch, tenemos que hacer watch de counterAsynccontroller.  Aquí tenemos el código del Consumer:
+
+`            Consumer(`
+              `builder: (BuildContext context,`
+                  `T Function<T>(ProviderBase<Object, T>) watch, Widget child) {`
+                `return watch(counterAsyncController).when(`
+                  `data: (int value) {`
+                    `return Text("AsyncValue: " + value.toString());`
+                  `},`
+                  `error: (Object error, StackTrace stackTrace) {`
+                    `return Text("error");`
+                  `},`
+                  `loading: () {`
+                    `return CircularProgressIndicator();`
+                  `},`
+                `);`
+              `},`
+            `),`
+
+--Tras esto para incrementar y decrementar el counter, tenemos que ir al onPressed del button y ahí vamos a crear lo siguiente para aumentar y decrementar el counter:
+
+`context.read(counterAsyncController.notifier).add();`
+`context.read(counterAsyncController.notifier).subtract();`
+
+
+--Con esto que hemos realizado anteriomente tenemos lo básico para empezar con Riverpod, también debemos tener en cuenta que renemos ciertos modificadores en Riverpod:
+
+**Riverpod modifiers:**
+_autodispose_: Esto nos ayuda a hacer dispose automático de un provider.
+
+_family:_ Nos ayuda a pasar datos en nuestros providers. Tenemos que usar un segundo parámetro en nuestro providers, ahora con el nombre del parámetro podemos crear condiciones y más eventos gracias a este. Podemos definir que en caso de tener un String en concreto, que el provider tenga un return de un dato en concreto. Aquí tenemos un ejemplo en donde estamos creando un provider y una condición, en caso de tener el parámetro igual al str vamos a tener un return, si no es así vamos a tener una consulta a la database.dart:
+
+`final userProvider =`
+    `FutureProvider.autoDispose.family<String, String>((ref, str) async {`
+  `if (str == "Tadas") {`
+    `return "Good Tadas";`
+  `}`
+  `return ref.read(databaseProvider).getUserData();`
+`});`
+
+
+--En la UI, tenemos que pasar una variable como parámetro que en caso de ser igual al str que hemos creado en el provider, vamos a devolvernos lo que hayamos creado para este:
+
+            `Consumer(`
+              `builder: (BuildContext context,`
+                  `T Function<T>(ProviderBase<Object, T>) watch, Widget child) {`
+                `return watch(userProvider("Tadas")).maybeWhen(`
+                  `data: (String value) {`
+                    `return Text(value);`
+                  `},`
+                  `orElse: () {`
+                    `return CircularProgressIndicator();`
+                  `},`
+                `);`
+              `},`
+            `),`
+
+
+
+
+**--FIN DEL VIDEO--**
+
+
+
+
+--Fun with Flutter | Riverpod tutorial--
+[link](https://www.youtube.com/watch?v=ttUNVsIl1tM&list=PLjr4ufdmNA4IjEQ6xIv_sQdyBhm2kn1Qv)
+
+La gran ventaja de Riverpod es que nos da libertad para poder realizar cosas que no podemos hacer con Providers, pero debemos tener en cuenta que esta libertad tiene un coste. En ocasiones va a ser dificil saber que widget o qué tenemos que usar en concreto en cada una de las situaciones.
+
+
+Para explorar las diferentes formas en la que podemos llevar a cabo la misma tarea con Riverpods, vamos a empezar creando una counter app, de 3 formas diferentes. Podemos encontrar el código tanto para esto como para los demás ejemplos en el siguiente repositorio.
+
+[Github Repo](https://github.com/funwithflutter/riverpod_tutorials)
+
+En este caso vamos a crear el mismo counter pero vamos a usar diferentes approach para realizarlo. Vamos a explorar cómo hacer esto con Change Notifier, State Notifier y con State Provider.
+
+El primer ejemplo que vamos a mostrar es con **ChangeNotifier**(mutable), ya que al haber usado Providers, vamos a estar familiarizados con este.
+
+--Aqui estamos extends de ConsumerWidget, esto no es totalmente necesario, pero es una forma de crearlo, al hacer esto, podemos tener en el build de la clase el parámetro ScopedReader watch, que nos va a permitir hacer watch de un Provider para poder manejarlo.
+
+También tenemos que tener en cuenta que cuando estamos creando el Provider, lo estamos haciendo de forma inmutable al declararlo como final y como una variable privada.
+
+**--IMPORTANTE--**
+Debemos tener en cuenta que para poder añadir todos nuestros Providers a nuestra aplicación, vamos a tener que usar un ProviderScope como return en nuestra root de la aplicación, este tendrá como child MaterialApp, de esta forma vamos a tener todos nuestos Providers disponibles en todo nuestro programa. Cuando usamos ProviderScope, esto nos da acceso tanto a override como a observers pero esto vamos a verlo más adelante.
+
+Debemos tener en cuenta que estamos creando en estos ejemplos los Providers en el archivo en donde vamos a usarlos, pero no necesitamos realizar esto. Podemos trabajar con un archivo para manejar y tener todos nuestros Providers juntos o podemos crearlos en donde vamos a usarlos, esto depende de nosotros y la forma de organizar nuestros proyectos.
+
+Tras esto para crear los eventos que queremos manejar con este provider, tenemos que crear. Para esto tenemos que crear una clase CounterChangeNotifier, que tiene que extedns de ChangeNotifer. Dentro de esta tenemos que crear el evento increment, debemos tener en cuenta que cuando estamos trabajando con changeNotifier, tenemos que llamar dentro de nuestros métodos a notifyListeners(), para que se actualice en todos los lugares en donde estamos usando esto. 
+
+Tras esto para watch y read el Provider, tenemos que crear dentro de nuestro widget. ref.watch(nombreProvider). Usamos **watch **para observar los cambios y mostrarlo. Hacemos ref.**read **para para poder acceder a increment de este Providers.
+
+Debemos tener en cuenta que el principla problema de ChangeNotifier es que es mutable, lo que en tareas sencillas en aplicaciones pequeñas no es un problema, pero cuando trabajemos en programas más grandes esto nos supone un problema al trackearlo. Debemos tener esto en cuenta, así como tener presente las necesidades que tenemos para trabajar con mutable o inmutable approach. El lugar para usar ChangeNotifier, es cuando no podamos trabajar con un StateNotifier.
+
+
+**StateNotifier** este es similar al anterior (ChangeNotifier). Aquí no tenemos que usar notifyListener() para actualizar nuestro métodos. También debemos tener en cuenta que cuando estamos creando un StateNotifier. Aquí cuando estamos creando el provider, en StateNotifierProvider<Clase que creamos, Counter>
+
+Debemos tener en cuenta que StateNotifier está creado para que las modificaciones de state se realicen en la clase que se ha creado para ello. Por lo que si nosotros intentamos hacer counter.state (Esto sería acceder al state de nuestro provider, esto nos va a dar un errro o advertencia, ya que al trabajar con StateNotifier queremos evitar esto. Debemos recordar que estamos trabajando con el inmutable approach al trabajar con StateNotifier).
+
+**StateProvider**. Aquí no tenemos un notifier, aquí tan sólo tenemos un state provider. Anteriormente tanto en ChangeNotifierProvider como en StateNotifierProvider teniamos que usar un Notifier (clase en donde manejábamos nuestros eventos).
+
+Aquí en lugar de hacer una llamada a un método, vamos a llamar directamente al state. Por ejemplo anteriormente para incrementar el contador, realizábamos `ref.read(counterProvider).increment()`. Ahora realizamos `ref.read(counterProvider).state++,`
+
+**--IMPORTANTE--**En todos los casos que hemos creado, estamos extends de ConsumerWidget para que sea más ensillo a la hora de mostrar nuestros Providers en la UI, en caso de no hacer esto tendríamos que usar el Widget Consumer, cuando queramos mostrar nuestros Providers en la UI, pero al hacer extends de ConsumerWidget, nos evitamos esto. 
+
+
+_-->Ahora vamos a tener la siguiente pregunta. Cuándo tenemos que usar ChangeNotifier, StateNotifier y StateProvider?_
+
+-En el caso de ChangeNotifier, este trabaja con un mutable approach, por lo que es mejor para modificar datos ya que tenemos mayor libertar y flexibilidad para hacerlo, pero esto también tiene una parte negativa y es que puede provocar que tengamos fallos al modificar datos sin querer o modificar unas datos pero no otros. El mutable state approach no es malo, pero debemos tener cuidado con este.
+
+-En el caso de StateNotifier, este trabaja con inmutable state. Para poder mostrar esto de una mejor forma, vamos a tener que evitar el tipo de dato de retorno y en su lugar, tenemos que crear una clase encargada para manejarlo. Tras esto vamos a usar la clase como tipo de dato y como retorno. Ahora dentro del CounterStateNotifier, en caso de que queramos modificar este, vamos a tener que crear una variable en la que vamos a asignar el valor a una nueva instancia de la clase pero con un cambiando el valor de este. Ya **NO** podemos acceder directamente al count o cualquier otra variable y modificar el state de forma directa como hacíamos anteriormente con ChangeNotifier. Esto es el **inmutable state approach**
+
+
+--Ahora vamos a crear más providers dentro de la clase en donde tenemos el StateProvider. Cuando estamos creando providers, tenemos el parámetro ref, este nos permite que podamos realizar diferentes funciones en nuestro providers, gracias a él vamos a poder llamar a otros providers en nuestra aplicación. Cone este ref, vamos a poder hacer watch, read y listen de nuestros Providers.
+
+--Aquí también hemos mostrado como crear providers con otros providers. 
+[link | 18:00](https://www.youtube.com/watch?v=ttUNVsIl1tM&list=PLjr4ufdmNA4IjEQ6xIv_sQdyBhm2kn1Qv)
+
+
+
+--Riverpod | Reading Providers best practices
+[link | Riverpod 2](https://www.youtube.com/watch?v=EtcJsUpvZMc&list=PLjr4ufdmNA4IjEQ6xIv_sQdyBhm2kn1Qv&index=2)
+
+--Aquí debemos tener en cuenta que tenemos diferentes formas de read a provider. tenemos que familiazarnos con estas y saber cuando tenemos que usar cada una de estas, asi como sus peculiaridades. Aquí vamos a centrarnos en las formas estandar de leer los providers. Aunque también podemos trabajar con estos con flutter_hooks pero por ahora vamos a trabajar con las formas más simples, sin usar flutter_hooks.
+
+
+Aquí vamos a tener el código de una aplicación con Todos creada con Riverpod.
+
+Para poder explorar esta aplicación de forma sencilla, hemos creado comentarios para poder ir directamente a las partes que queremos resaltar. Estos son Method, del 1 al 12.
+
+-En el método 1 vamos a tener un Consumer, para mostrar nuestro provider. Usamos el consumer para consumir nuestro provider y mostrar dentro de este consumer los cambos que vmaos a tener en la UI cuando estemos interactuando con el Provider. El Consumer es un Widget que podemos usar tanto en los statelessWidget como en los statefulWidget. Otra ventaja que tenemos al usar Consumer, es que cuando estamos trabajando con este y tenemos ciertos cambios en nuestra UI debido al Provider, tan sólo el Consumer va a ser el que se reconstruya, el resto del Widget stateless o statefull en donde se encuentre no. Esto nos ayuda a mejorar el rendimiento de nuestra aplicación.
+
+Dentro del método 1 vamos a tener 3 ejemplos diferentes tanto en statelessWidget como en un statefullWidget. Estos van a ser totalmente iguales, la implementación es exactamente igual en ambos tipos de widget.
+
+-Method 2: Aquí estamos extends de ConsumerWidget en lugar de usar stateless o statefull como extends de la clase. En la mayoría de los casos podemos usar un ConsumerWidget. Cuando lo usamos vamos a poder usar un parámetro más en nuestro build, el parámetro WidgetRef ref. Este nos ayuda a poder escuchar los cambios, así como realizar acciones en nuestros widgets. En los casos puntuales en donde necesitamos usar un statefullWidget, en esos caso vamos a usar un Consumer normal.
+
+-Method 3: Aquí estamos usando read sobre el context de nuestro widget. La diferencia entre read y watch. Read es una operación que se realiza una vez, este nos sirve para tener el último valor que tenga el provider. Mientras que watch va a controlar los cambios y en caso de haberlos va a reconstruir la UI en caso de ser necesario. 
+
+La razón para user read en las funciones es que en estos casos, la mayoría de las veces lo que queremos es escuchar y los cambios o escuchar y realizar una acción. Tenemos una regla y es que en caso de estar llamando un método, tenemos que usar read. Podemos usar varias veces read dentro de un mismo método.
+
+-Method 4: Aquí estamos usando ref para acceder dentro de nuestros Providers, estamos usando ref.watch. Debemos tener en cuenta que no podemos usar ref.read dentro de un provider. Ya que dentro de un provider usar read, en estos casos deberíamos considerar usar ChangeNotifier y StateNotifier.
+
+-Method 5: Aquí estamos usando read, para leer el state de un provider, y en función del state, vamos a realizar una acción u otra.
+
+-Method 6: 
+
+-->Aquí estamos mostrando un ejemplo en donde estamos usando el ProviderScope y estamos pasando una lista de  overrides. Podemos crear diferentes ProviderScope a lo largo de nuestra aplicación. Debemos tener en cuenta que ScopedProvider es un tipo de Provider especial que usamos para relizar ciertas acciones en nuestras aplicaciones. Un uso común de este es para evitar tener que pasar argumentos de un Provider.family en el widget tree.
+
+En el caso de la aplicación que estamos creando cada TODO, va a estar envuelto en un ProviderScope y este está usando un ScopedProvider para sobreescribir el valor de este.
+
+Debemos tener en cuent que podemos usar este ScropedProvider como un provider normal que podemos mostrarlo en nuestro Consumer, como el resto de los Providers.
+
+
+**--Riverpod 3 | FutureProvider, AsyncValue y Error Handing**
+
+[link | Riverpod tutorial 3](https://www.youtube.com/watch?v=2vcjEuIkU0g&list=PLjr4ufdmNA4IjEQ6xIv_sQdyBhm2kn1Qv&index=3)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
