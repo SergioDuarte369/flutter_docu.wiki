@@ -2383,6 +2383,78 @@ Debemos tener en cuent que podemos usar este ScropedProvider como un provider no
 [link | Riverpod tutorial 3](https://www.youtube.com/watch?v=2vcjEuIkU0g&list=PLjr4ufdmNA4IjEQ6xIv_sQdyBhm2kn1Qv&index=3)
 
 
+Aquí vamos a mostrar conceptos importantes de cómo trabajar con FutureProvider y AsyncValue.
+
+
+**FutureProvider** nos permite trabajar con código asíncrono. Aquí podemos realizar llamadas a una api o a ciertos endpoints para traer datos a nuestra programa. En estas peticiones en lugar de usarun tipo de dato primitivo, vamos a usar como tipo de dato en las llamadas AsyncValue. Un Asyncvalue es algo que nos proveé Riverpod para poder mapear sobre el estado de nuestras respuestas. **Un AsyncValue es una unión**. Las uniones nos da acceso a diferentes claseso a diferentes jerarquía de clases. Los AsyncValues pueden albergar diferentes tipos de clases de datos como son String, int, double, etc...
+
+
+--Cuando estamos mostrando nuestro FutureProvider, además de when, también vamos a tener acceso tanto a maybeMap como a Maybewhen. Estos pueden ser usados también. maybeWhen tan sólo nos proveé 3 parámetros. Uno para mostrar los datos de nuestras llamada y otro para mostrar cualquier otras situación, esto sería en caso de tener un error o mientras que está cargando los datos. En el caso de maybeMap, vamos a poder realizar un map y tan sólo vamos a tener dos opciones como teníamos en maybeWhen pero con la diferencia que estamos trabajando con un Map. 
+
+
+--Aquí en nuestro main.dart, hemos realizado un overrides de todoRepoositoryProvider.overrideWithValue(FakeTodoRepository). Esto lo hemos creado para cuando tengamos que realizar testing, pero en esta aplicación no es necesario que realicemos esto.
+
+
+--En esta aplicación vamos a tener un archivo todo_state.dart dentro de ese vamos a tener inicializados todos los Providers que vamos a tener en nuestra aplicación.
+
+--Aquí estamos usando `StateNotifer<AsyncValue<List<Todo>>>`, en los casos en donde estamos usando esto es debido a que queremos trabajar con valores de tipo Future pero no queremos crear un FutureProvider, de esta forma podemos trabajar con ellos sin la necesidad de crear un FutureProvider. Debemos profunfizar en este tema.
+
+--Tenemos una forma corta de trabajar con AsyncValue cuando estamos accediendo a los diferentes métodos de este. En lugar de crear AsyncValue.data, podemos usar AsyncData, esto se aplica igual cuando tenemos un AsyncValue.error o cuando tenemos un AsyncValue.loading. Tenemos que tener en cuenta cuando nos interesa usar un tipo de sintaxis o la otra.
+
+Aquí hemos estado mostrando como trabajar con **StateNotifier con AsyncValue.**
+
+--Debemos estar consciente de que trabajar con AsyncValue puede ser un poco complicado. 
+
+
+**ProviderListener**: Es un widget proveído por Riverpod que va a ser el encargado de escuchar los cambios en un Provider. Este es similar a un Consumer, pero este se encarga de escuchar tan sólo los cambios en el Provider. Cuando se han producido cambios en él se reconstruye la UI. El ProviderListener, va a tener un parámetro provider, en el cual tenemos que proveer el provider que queremos que este esté controlando. Tras esto tenemos una función onChange que va a ser en la que nosotros vamos a crear lo que queremos que se muestre cuando se produzca un cambio debido a la modificación o cambios en la UI debido al provider.
+
+Aquí en el onChange podemos vamos a tener diferentes argumentos, en la segunda posición podemos pasar un Statecontroller.
+
+
+--Riverpod tutorial 4 | Freezed: Unions and Data Classes
+
+[link](https://www.youtube.com/watch?v=U8_Z_O5iC8s&list=PLjr4ufdmNA4IjEQ6xIv_sQdyBhm2kn1Qv&index=4)
+
+Aquí vamos a ver cómo Freezed realza o ayuda a destacar a Riverpod.
+
+Freezed es un code generator para unions/pattern-matching/copy. Aquí vamos a mostrar cómo poder usar y cómo freezed nos va a ser útil como desarrolladores.
+
+Para trabajar con freezed tenemos que añadir el paquete freezed y build runner a las dependencias de desarrollo.
+
+[link | 4:44 | Creando un Todo con Freezed](https://www.youtube.com/watch?v=U8_Z_O5iC8s&list=PLjr4ufdmNA4IjEQ6xIv_sQdyBhm2kn1Qv&index=4)
+
+
+**--Riverpod Tutorial 5 | Whats neew in version 1.0.0**
+
+[link](https://www.youtube.com/watch?v=cmPexCDz9PA&list=PLjr4ufdmNA4IjEQ6xIv_sQdyBhm2kn1Qv&index=5)
+
+
+Aquí vamos a ver los cambios que se han producido con el lanzamiento de Riverpod 1.0.0. 
+
+En la repo Riverpod_005 vamos a tener un Tutorial.md, en el cual vamos tener las epxlicaciones de los cambios que se han producido con el lanzamiento de Riverpod 1.0.0. 
+
+--Aquí tenemos la documentación de los cambios que se han producido con el lanzamiento de la versión 1.0.0.
+[link](https://github.com/funwithflutter/riverpod_tutorials/blob/main/riverpod_005_version_1.0/Tutorial.md)
+
+
+**--IMPORTANTE-- Debemos tener en cuenta los cambios que ha sufrido el paquete con el lanzamiento de la versión 1.0.0, para no tener errores o evitar dudas cuando estemos trabajando con este.**
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
