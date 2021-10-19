@@ -21,6 +21,11 @@ La mejor definición para esto sería que el state es el comportamiento de una a
 --> Aquí tenemos un vído para mostrar una guía que nos ayuda a entender qué es el State Management.
 
 
+**Flutter State management basic**
+[link](https://codewithandrea.com/videos/flutter-state-management-basics/)
+
+
+
 
 
 # Provider
@@ -2542,11 +2547,11 @@ Aquí estamos mostrando como trabajar con un family cuando estamos usando una cl
 
 
 
-**--Flutter Riverpod | Reso coder**
-[link | Riverpod Reso Coder Tutorial](https://www.youtube.com/watch?v=atwWbkBdepE)
+**Code with Andrea | Flutter state management with Riverpod 1.0.0.**
+[link](https://www.youtube.com/watch?v=J2iFYZUabVM)
 
-
-
+**--INTERESANTE| BUENA INFO--**Leer el artículo adjunto para mayor comprensión sobre Riverpod.
+[link](https://codewithandrea.com/videos/flutter-state-management-riverpod/#what-is-a-widgetref?)
 
 
 
