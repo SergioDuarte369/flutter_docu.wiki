@@ -2460,19 +2460,95 @@ Esta es la forma más sencilla que podemos tener un Provider aunque, no podemos 
 
 Debemos tener en cuenta que la declaración de la variable va a estar de forma global, pero el state de nuestra aplicación va a estar disponible de forma local en el archivo en el que fue creado, en nuestro caso esto es en provider_page.dart
 
+Tras la creacion de este Provider, para mostrarlo en nuestra UI, en este caso vamos a usar un Widget Consumer dentro de nuestro statelessWidget.
+
+Hemos mostrado el mismo ejemplo, pero en lugar de usar un statelesswidget, vamos a usar un ConsumerWidget. Este nos ayuda a poder mostrar de forma más sencilla nuestros Providers. Para esto creamos una variable dentro de nuestro build. Tras esto podemos usar esta variable que contiene nuestro Provider para poder mostrarla en nuestra aplicación.
+
+La diferencia entre Consumer y ConsumerWidget. Es que el Consumer es más optimizado para el rendimiento debido a que sólo este se reconstruirá cuando la UI cambie. Por el contrario cuando usamos un Consumerwidget en lugar de usar un stateless o stateful, esto va a provocar que todo se recontruya cuando tenemos cambios en la UI. Además de esto cuando usamos un ConsumerWidget, vamosa a tener parámetro adicionales en el build, que nos ayudan a hacer watch en nuestros Providers.
 
 
-**StateProvider**
 
-**FutureProvider**
 
-**StreamProvider**
+**StateProvider**: Cuando trabajamos con stateProvider, tenemos la ventaja de que podemos acceder al state. ESto nos permite tanto mostrar el valor actual del state como modificarlo. Recordemos que con el Provider anterior, no podíamos realizar cambios, tan sólo mostrar el valor que tuviera. Aquí para acceder al state,  tenemos que usar el nombreProvider.state. Debemos tener en cuenta que podríamos hacer `provider.state++`. Pero esto no es recomendable hacerlo. En su lugar tendríamos que crear una variable que va a ser la encargada de hacer el read del provider y tras esto desde esa variables accedemos al state y lo modificamos. Esto quedaría de la siguiente forma.
 
-**ScopedProvider**
+`final stateProvider = StateProvider<int>((ref) => 0);`
 
-**StateNotifierProvider**
+`final provider = context.read(stateProvider);`
+`provider.state++;`
 
-**ChangeNotifierProvider**
+**--IMPORTANTE--** Cuando estamos en una pantalla y estamos usando un StateProvider en caso de que queramos mantener el state, lo creamos tal y como hemos hecho en este caso. Pero en caso de que queramos que el state se destruya cuando salgamos de la página o naveguemos a otra, para esto tenemos que usar **autoDispose**. En caso de que nosotros usemos autodispose, así quedaría la creación del Provider:
+
+`final stateProvider = StateProvider.autoDispose<int>((ref) => 0);`
+
+
+
+
+**FutureProvider**: Usamos el FutureProvider cuando tenemos que realizar una petición o una llamada a una API. En este caso hemos creado la función que queremos usar en el FutureProvider, tras esto creamos el FutureProvider y vamos a retornar en este la función que hemos creado. Tras esto para mostrarlo, tenemos que usar el nombre de la variable.when. El when nos va a proporcionar una serie de parámetros que son funciones en la que tenemos que crear las situaciones que queremos mostrar en función del estado de la petición. Estas son data, loading y error. Debemos tener en cuenta que además de tener when, vamos a tener maybeWhen, map, maybeMap y puede que algún método más para trabajar con los FutureProviders.
+
+Aquí hemos usado un ConsumerWidget, dentro del cual hemos creado una variable para hacer watch de nuestro provider. Tras esto, esta variable es la que hemos usado para mostrar los datos.
+
+Debemos tener en cuenta que Riverpod automticamente hace un cache de las peticiones, por lo que en caso de no estar interesados en este comportamiento, tenemos que usar autoDispose para que esto no ocurra. Por ejemplo, en caso de tener una petición a una API para ver el tiempo en una ciudad, esto va a hacer cache, por lo que la siguiente petición, ya tendrá los resultados de las peticiones anteriores, en caso de no estar interesado en esto, tenemos que hacer autoDispose.
+
+
+**StreamProvider**: Lo usamos para trabajar con Streams, esto es una serie de datos que obtenemos de forma asíncrona. Aquí hemos visto el método buildWhen, que va a ser el encargado de crear las diferentes situaciones en las que se puede encontrar el stream y en el comportamiento que vamos a tener en función de cada una de ellas.
+
+
+**ScopedProvider**: Creamos un ScopedProvider,en este podemos lanzar un unimplementedError. Este podemos realizar un override de su valor posteriormente. También vamos a usar un buildScroped que va a ser el encargado de contruir lo que vamos a mostrar en nuestro scopedProvider. Aquí estamos trabjando con un operador ternario, para que en caso de tener un value == null, vamos a mostrar nuestro Consumer, en caso de que el value no sea null, vamos a usar un ProviderScope, en este vamos a hacer un override del scopedProvider.
+
+
+
+[Johannes Milke | Riverpod 2](https://www.youtube.com/watch?v=vD-I1ARIMnk)
+--Aquí vamos a trabajar con los Notifiers. Debemos tener claras las diferencias entre ChangeNotifier y StateNotifier:
+
+**ChangeNotifier **tiene un state mutable, necesita que la UI se refresque de forma manual. Expone el state y es cambiable desde fuera de la clase. Usamos changeNotifier para un state mutable.
+
+**StateNotifer **tiene un state inmutable, el refresh de la UI es automático, no expone el state y no es cambiable desde fuera de la clase. Usamos StateNotifier para un inmutable state.
+
+-->Debemos tener en cuenta que un mutable o inmutable no es mejor uno que otro, pero debemos saber cuando usar cada uno, en función de cómo queremos trabajar en neustro programa.
+
+
+**ChangeNotifierProvider**: Cuando trabajamos con ChangeNotifier, tenemos que actualizar la UI, tenemos que llamar a notifyListeners para que la UI, se actualice cuando se realiza algún cambio debido a algún método. En todos los notifiers vamos a tener un método dispose, en donde podemos limpiar en caso de que nuestro state sea destruído.
+
+
+**StateNotifierProvider**: Cuando estamos trabajando con stateNotifier, debemos tener en cuenta que estamos usando un inmutable state. Por lo que no podemos modificar directamente el state. Para poder modificarlo, primero tenemos que crear una clase, que va a servir como modelo para poder modificar nuestra clase ya existente. PAra poder modificar la clase tenemos que crear un método copyWith (Aunque podemos llamarlo de otra forma, pero este es la convención). Tras esto cada vez que tengamos que realizar una modificación del state de nuestra clase, tenemos que usar el método copyWith con las propiedades que queremos modificar.
+
+Con StateNotifier, nuestra UI se actualiza de forma automática, por lo que no tenemos que usar notifyListener para que la UI se actualice.
+
+Debemos tener en cuenta que cuando trabajamos con Notifiers(Cualquier tipo de Notifiers). Tenemos que crear la clase que va a actuar como notifier. Tras esto tenemos que crear el tipo de notifier con el que queremos trabajar, y pasamos la clase que hemos creado para el notifier, como tipo de dato del notifierProvider, así como pasamos una instancia de la clase como el retorno de este notifierProvider.
+
+Para acceder al state, tenemos que hacer stateNotifierProvider.state, esto nos da acceso al state. En caso de querer acceder a los métodos que tenemos en dicho Provider, en ese caso tenemos que hacer stateNotifierProvider, y desde este vamos a tener acceso a los métodos. En ambos casos tenemos que crear una variable que sea la que albergue ambos notifierProvider dentro de ella, y usaremos dicha variable para acceder a los métodos.
+
+Debemos tener en cuenta que este notifier, también contiene el método dispose, en caso de que queramos destruirlo.
+
+
+--Otra consideración, cuando trabajamos con provider que contenga la palabra state, para hacer watch de estos, tenemos que hacer lo siguiente:
+
+`watch(provider.state);`
+ 
+En caso de no acceder al state, no vamos a estar escuchando los providers, esto aplica para los que llevan el nombre state dentro del nombre del Provider, como **StateProvider **o **StateNotifierProvider**.
+
+
+
+**-Riverpod Modifiers**
+
+**-Family Primitive**:Cuando usamos family, esto nos ayuda a pasar cierta información a nuestro Providers, en este caso, usamos `FutureProvider.family<User,String>((ref,username))`. El User es el tipo de dato que queremos de retorno y String es el tipo de dato para la información que queremos colocar dentro. Tras esto, vamos a tener el ref, que esto lo tenemos en todos los providers, pero también vamos a tener que colocar un parámetro adicional que va a representar el tipo de dato que hemos colocado como segundo parámetro en el family. Aquí podemos darle el nombre que queramos, pero debemos tener en cuenta el tipo de dato que hemos asignado a este
+
+-**Family Object Modifier**: Aquí hemos creado una clase, asi como hemos override el == operator y el hashcode. En este caso estamos trabajando con un ejemplo en donde estamos pasando una clase, en lugar de pasar un String o un tipo de dato primitivo. Aquí estamos pasando una clase que hemos creado.
+
+Aquí estamos mostrando como trabajar con un family cuando estamos usando una clase, en lugar de un dato primitivo, además estamos mostrando los datos de la llamada.
+
+
+**-AutoDispose**: Aquí estamos mostrando los efectos cuando hacemos autoDispose y cuando no lo hacemos en nuestras aplicaciones. Cuando hacemos autoDsipose, el state de nuestra aplicación se destruirá cuando salgamos de esta página. En caso de no usar autoDispose cuando salgamos de la aplicación, esta seguirá con el resultado o el state que queremos mostrar. Debemos tener en cuenta en qué situaciones nos interesa usar cache y cuando no, y en función de esto usar autoDispose o no usarlo.
+
+
+
+**--Flutter Riverpod | Reso coder**
+[link | Riverpod Reso Coder Tutorial](https://www.youtube.com/watch?v=atwWbkBdepE)
+
+
+
+
+
 
 
 
