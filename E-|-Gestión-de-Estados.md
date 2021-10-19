@@ -23,7 +23,7 @@ La mejor definición para esto sería que el state es el comportamiento de una a
 
 **Flutter State management basic**
 [link](https://codewithandrea.com/videos/flutter-state-management-basics/)
-
+--En este articulo tenemos las basees del state management, así como las formas en que podemos manejarlos usando Widgets que tenemos incorporados con Flutter para manejarlo.
 
 
 
@@ -2552,6 +2552,9 @@ Aquí estamos mostrando como trabajar con un family cuando estamos usando una cl
 
 **--INTERESANTE| BUENA INFO--**Leer el artículo adjunto para mayor comprensión sobre Riverpod.
 [link](https://codewithandrea.com/videos/flutter-state-management-riverpod/#what-is-a-widgetref?)
+
+--Debemos tener en cuenta que en el artículo escrito, falta la explicación de ProviderListener. Pero en el vídeo sí tenemos aplicado el ProviderListener.
+
 
 
 
